@@ -346,6 +346,8 @@ def compute_scale_locked_coupling(
         (r_raw_1s, peak_r, peak_scale, correlation_gain)
     """
     n = min(len(x), len(y))
+    if n < 2:
+        return 0.0, 0.0, 1, 0.0
     x_trim = x[:n]
     y_trim = y[:n]
 
@@ -354,6 +356,13 @@ def compute_scale_locked_coupling(
     std_y = float(np.std(y_trim))
     if std_x < 1e-8 or std_y < 1e-8:
         return 0.0, 0.0, 1, 0.0
+
+    # Exact nonconstant self-identity has unit correlation at every scale;
+    # avoid a platform-dependent last-bit difference in Pearson evaluation.
+    if (np.isfinite(std_x) and np.isfinite(std_y)
+            and np.isfinite(x_trim).all() and np.isfinite(y_trim).all()
+            and np.array_equal(x_trim, y_trim)):
+        return 1.0, 1.0, 1, 0.0
 
     r_1s = float(np.corrcoef(x_trim, y_trim)[0, 1])
     abs_r_1s = abs(r_1s)

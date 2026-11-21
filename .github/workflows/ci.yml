@@ -43,8 +43,8 @@ jobs:
         run: |
           npm install --global pnpm@11.25.0 --ignore-scripts
           if ($LASTEXITCODE -ne 0) { throw 'pnpm installation failed' }
-      - name: Build native CPU engines and interface
-        run: ./scripts/build.ps1 -Python python -SkipTests
+      - name: Build native CPU engines and interface with installed LLVM 20.1.8
+        run: ./scripts/build.ps1 -Python python -SkipTests -UseInstalledTools
       - name: Run isolated regressions and locked research criteria
         run: |
           ./.venv/Scripts/python.exe -B scripts/ci/checks.py --output .cache/ci/checks

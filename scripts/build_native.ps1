@@ -1,11 +1,17 @@
 # Build the PE x64 libraries and executables in native/build.
 [CmdletBinding()]
-param([string]$BuildDir = (Join-Path (Split-Path -Parent $PSScriptRoot) 'native\build'))
+param(
+    [string]$BuildDir = (Join-Path (Split-Path -Parent $PSScriptRoot) 'native\build'),
+    [switch]$UseInstalledTools
+)
 
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 $BuildDir = [IO.Path]::GetFullPath($BuildDir)
-$tools = & (Join-Path $PSScriptRoot 'setup_tools.ps1')
+. (Join-Path $PSScriptRoot 'native_toolchain.ps1')
+# Resolve before vcvars can change PATH. The opt-in requires LLVM 20.1.8 and
+# Ninja 1.13.2; default source/release builds retain pinned LLVM 23.1.6.
+$tools = Get-NativeToolchain -UseInstalledTools:$UseInstalledTools -ReportPath (Join-Path $root '.cache\ci\toolchain.json')
 $cmake = (Get-Command cmake -ErrorAction Stop).Source
 $vswhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio\Installer\vswhere.exe'
 if (!(Test-Path -LiteralPath $vswhere -PathType Leaf)) { throw 'Visual Studio Build Tools are required for source builds.' }

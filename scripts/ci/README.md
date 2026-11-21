@@ -2,6 +2,10 @@
 
 `ci.yml` runs on GitHub-hosted Windows for pushes and pull requests. It installs pinned dependencies, builds native CPU engines and the interface, runs workbench and Analysis tests in separate processes, exercises the browser interface, and verifies a context hypergraph. CPU CI intentionally hides CUDA. Its context graph is not a Jovin execution qualification.
 
+Hosted CPU CI explicitly passes `-UseInstalledTools` to use the Windows 2022 image's LLVM 20.1.8 and Ninja 1.13.2, avoiding the large LLVM archive download. Each executable is resolved from PATH before the Visual Studio environment is loaded; Chocolatey shim targets are resolved to their payloads. Any version mismatch or missing tool fails without falling back. Actual compiler, linker, and Ninja paths, full version output, and executable SHA-256 hashes are recorded in `.cache/ci/toolchain.json` and the job summary. The retained CPU evidence therefore identifies this distinct compiler profile. The [official runner image inventory](https://github.com/actions/runner-images/blob/main/images/windows/Windows2022-Readme.md) documents these installed versions.
+
+Ordinary source builds and `private-release.yml` continue to use checksum-verified LLVM 23.1.6 and Ninja 1.13.2 from `setup_tools.ps1`. The installed profile cannot be combined with `-Cuda` or `-Package`.
+
 The Layered criterion files stay locked. Their eight current failing criteria remain `false` in the reports and appear in the job summary. CI tracks that reviewed baseline while rejecting new failures, exceptions, missing criteria, and lock drift. An operationally green CI job therefore does not mean all research criteria passed.
 
 `private-release.yml` only accepts an explicit dispatch on the private repository's `main` branch. It uses the `private-release` environment and a trusted, preferably ephemeral, self-hosted runner labeled `renigma-cuda-jovin`. Protect `main`, configure that environment's deployment branch rules/reviewers as supported by the account, and restrict repository write access. Never add a pull-request trigger to this self-hosted workflow.
