@@ -214,7 +214,7 @@ def build(root, jovin_root=None, require_jovin=False):
         edges.append({'id': 'urn:renigma:he:' + sha(canonical(body)), **body})
 
     context = node('context', 'source_inventory', {'files': inventory, 'sha256': sha(canonical(inventory)),
-                   'scope': {'roots': ROOTS, 'python_ast_roots': sorted(PYTHON_AST_ROOTS)}})
+                   'scope': {'roots': list(ROOTS), 'python_ast_roots': sorted(PYTHON_AST_ROOTS)}})
     ast_ids = []
     for row in inventory:
         file_id = node('context', 'source', row)

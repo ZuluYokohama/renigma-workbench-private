@@ -80,7 +80,7 @@ def assemble(directory, executable):
             "all_research_criteria_passed": checks["all_research_criteria_passed"],
             "historical_research_baselines": references,
             "installer_validation": "Recorded separately after compilation in the release manifest and source evidence/installer-smoke.json.",
-            "clean_machine_test": {"performed": False, "reason": "A trusted self-hosted runner is not a separate clean Windows machine."},
+            "clean_machine_test": {"performed": False, "reason": "Qualification on a development workstation is not a separate clean Windows machine."},
             "requirements": "Windows x64 AVX2/FMA3; WebView2 for desktop; compatible NVIDIA driver for CUDA"}
 
 

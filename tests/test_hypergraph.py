@@ -1,5 +1,7 @@
 import json
 from pathlib import Path
+import subprocess
+import sys
 
 import pytest
 
@@ -22,6 +24,20 @@ def test_formatting_can_share_ast_but_never_reuse_raw_source_acceptance(tmp_path
     with pytest.raises(VerificationError, match='changed'):
         verify(root, old)
     assert build(root)['source_manifest_sha256'] != old['source_manifest_sha256']
+
+
+def test_cli_saved_json_roundtrip_verifies_in_a_fresh_process(tmp_path):
+    root = project(tmp_path)
+    document = root / 'evidence/context.json'
+    repository = Path(__file__).resolve().parents[1]
+    command = [sys.executable, '-B', '-m', 'verification.hypergraph']
+    built = subprocess.run([*command, 'build', '--root', str(root), '--output', str(document)],
+                           cwd=repository, capture_output=True, text=True, check=True)
+    assert json.loads(built.stdout)['status'] == 'context_only'
+    assert read_json(document) == build(root)
+    checked = subprocess.run([*command, 'verify', '--root', str(root), '--document', str(document)],
+                             cwd=repository, capture_output=True, text=True, check=True)
+    assert json.loads(checked.stdout)['passed'] is True
 
 
 def test_ast_preserves_semantics_and_never_executes_submitted_module(tmp_path):
