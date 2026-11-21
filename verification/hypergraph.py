@@ -20,6 +20,8 @@ ROOTS = ('backend', 'frontend', 'native', 'scripts', 'tests', 'verification',
 IGNORED = {'.git', '.cache', '.venv', 'node_modules', '__pycache__', '.pytest_cache',
            'outputs', '.pnpm-store'}
 PYTHON_AST_ROOTS = {'backend', 'scripts', 'verification'}
+REQUIRED_NATIVE_GATES = {'renigma': {'native_cpu', 'python_ffi', 'native_ast', 'process_trace', 'network_trace'},
+                         'spatial': {'native_cpu', 'cli', 'native_ast', 'process_trace', 'network_trace'}}
 MAX_DOCUMENT_BYTES = 128 * 1024 * 1024
 MAX_AST_BYTES = 2 * 1024 * 1024
 MAX_SOURCE_BYTES = 100 * 1024 * 1024
@@ -238,6 +240,9 @@ def build(root, jovin_root=None, require_jovin=False):
         for name in ('renigma', 'spatial'):
             try:
                 record = _jovin_component(root, directory / name, inventory)
+                present = {gate['id'] for gate in record['gates']}
+                record['gates'].extend({'id': gate, 'status': 'blocked', 'reason': 'Required workbench gate omitted by the enrolled native plan'}
+                                       for gate in sorted(REQUIRED_NATIVE_GATES[name] - present))
                 imported.append(record)
                 for gate in record['gates']:
                     gates.append({**gate, 'id': name + ':' + gate['id']})

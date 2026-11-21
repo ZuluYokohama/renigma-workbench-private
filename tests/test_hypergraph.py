@@ -80,6 +80,20 @@ def test_missing_jovin_evidence_cannot_clear_native_or_ast_gates(tmp_path):
         verify(root, document, require_jovin=True)
 
 
+def test_weaker_enrollment_cannot_omit_required_ffi_and_native_gates(tmp_path, monkeypatch):
+    root = project(tmp_path)
+    def weaker(*args):
+        return {'gates': [{'id': name, 'status': 'passed'} for name in ('native_ast', 'process_trace', 'network_trace')],
+                'receipts': [], 'compiler_graph': None, 'runtime_graph': None, 'compiler_profile_note': 'test profile'}
+    monkeypatch.setattr('verification.hypergraph._jovin_component', weaker)
+    document = build(root, root / '.cache/weaker-enrollment', require_jovin=True)
+    assert not document['harness_qualified']
+    statuses = {gate['id']: gate['status'] for gate in document['gates']}
+    assert statuses['renigma:python_ffi'] == 'blocked'
+    assert statuses['spatial:cli'] == 'blocked'
+    assert statuses['renigma:native_cpu'] == 'blocked'
+
+
 def test_unsealed_edits_and_ambiguous_json_are_rejected(tmp_path):
     root = project(tmp_path)
     document = build(root)
