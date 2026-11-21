@@ -1,0 +1,56 @@
+name: Fresh Windows installer qualification
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Published release to test
+        required: true
+        default: v0.1.0-ci.1
+        type: string
+      require_signature:
+        description: Require a trusted timestamped Authenticode signature
+        required: true
+        default: true
+        type: boolean
+permissions:
+  contents: read
+jobs:
+  clean-install:
+    if: github.event.repository.private == true
+    runs-on: windows-2022
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Download exact private release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.tag }}
+          RELEASE_REPO: ${{ github.repository }}
+        run: |
+          if($env:RELEASE_TAG -notmatch '^v?[A-Za-z0-9][A-Za-z0-9._-]{0,79}$'){throw 'Invalid tag'}
+          New-Item -ItemType Directory -Path .cache/download -Force | Out-Null
+          gh release download "$env:RELEASE_TAG" --repo "$env:RELEASE_REPO" --pattern release-manifest.json --pattern '*-Setup.exe' --dir .cache/download
+          if($LASTEXITCODE -ne 0){throw 'Private release download failed'}
+      - name: Install and exercise published binary
+        env:
+          REQUIRE_SIGNATURE: ${{ inputs.require_signature }}
+        run: |
+          $manifest=Get-Content .cache/download/release-manifest.json -Raw | ConvertFrom-Json
+          $rows=@($manifest.artifacts|Where-Object {$_.file -match '^RenigmaWorkbench-[A-Za-z0-9._-]+-Setup\.exe$'})
+          if($rows.Count -ne 1 -or $manifest.private -ne $true){throw 'Invalid installer manifest'}
+          $require=$env:REQUIRE_SIGNATURE -eq 'true'
+          ./scripts/ci/clean_install.ps1 -Installer (Join-Path .cache/download $rows[0].file) -ExpectedSha256 $rows[0].sha256 -RequireSignature:$require
+      - name: Preserve independent installation evidence
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: fresh-windows-install-${{ github.run_id }}
+          path: .cache/clean-install/
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 30
