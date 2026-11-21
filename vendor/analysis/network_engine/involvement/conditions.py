@@ -130,6 +130,10 @@ class ConditionClassifierConfig:
     debounce_ticks: int = 1
 
 
+# Frozen numeric thresholds are safe to share across scalar ticks.
+_DEFAULT_CONDITION_CLASSIFIER_CONFIG = ConditionClassifierConfig()
+
+
 @dataclass(frozen=True)
 class ConditionEvent:
     """Diagnostic record of a continuous condition alert interval."""
@@ -210,7 +214,7 @@ def classify_condition_state(
         - "Pack-Off Loading"
         - "Stick-Slip Shock"
     """
-    cfg = config or ConditionClassifierConfig()
+    cfg = config or _DEFAULT_CONDITION_CLASSIFIER_CONFIG
 
     # False alarm suppression during pipe connection make/break:
     if activity_state is not None:
