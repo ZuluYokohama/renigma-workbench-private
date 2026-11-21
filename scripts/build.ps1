@@ -1,10 +1,11 @@
-param([string]$Python='python', [switch]$Cuda, [switch]$Package, [switch]$SkipTests)
+param([string]$Python='python', [switch]$Cuda, [switch]$Package, [switch]$SkipTests, [switch]$UseInstalledTools)
 $ErrorActionPreference='Stop'
+if($UseInstalledTools -and ($Cuda -or $Package)){throw 'The installed-toolchain profile is for hosted CPU verification; GPU and package builds require pinned tools.'}
 $root=Split-Path -Parent $PSScriptRoot
 Push-Location -LiteralPath $root
 try {
     & "$PSScriptRoot\bootstrap.ps1" -Python $Python
-    & "$PSScriptRoot\build_native.ps1"
+    & "$PSScriptRoot\build_native.ps1" -UseInstalledTools:$UseInstalledTools
     if($Cuda){& "$PSScriptRoot\build_gpu.ps1"; & "$PSScriptRoot\stage_cuda.ps1"}
     $pnpm=Get-Command pnpm -ErrorAction Stop
     Push-Location -LiteralPath "$root\frontend"

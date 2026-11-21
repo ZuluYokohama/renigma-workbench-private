@@ -13,16 +13,28 @@ $ninjaVersion = '1.13.2'
 $downloadDir = Join-Path $ToolRoot 'downloads'
 New-Item -ItemType Directory -Path $ToolRoot,$downloadDir -Force | Out-Null
 
+function Write-ToolProgress([string]$Message) {
+    Write-Host "[$([DateTime]::UtcNow.ToString('o'))] [setup_tools] $Message"
+}
+
 function Get-PinnedArchive([string]$Name, [string]$Uri, [string]$Sha256) {
     $archive = Join-Path $downloadDir $Name
-    if ((Test-Path -LiteralPath $archive -PathType Leaf) -and
-        ((Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash -eq $Sha256)) {
-        return $archive
+    if (Test-Path -LiteralPath $archive -PathType Leaf) {
+        Write-ToolProgress "Verifying cached $Name SHA-256 (expected $Sha256)."
+        $actual = (Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash
+        Write-ToolProgress "Cached $Name SHA-256: $actual."
+        if ($actual -eq $Sha256) { return $archive }
     }
     $download = "$archive.download"
+    $timer = [Diagnostics.Stopwatch]::StartNew()
+    Write-ToolProgress "Downloading $Name from $Uri to $download."
     & curl.exe --fail --location --retry 3 --silent --show-error --output $download $Uri
     if ($LASTEXITCODE -ne 0) { throw "Download failed for $Name (exit $LASTEXITCODE)." }
-    if ((Get-FileHash -LiteralPath $download -Algorithm SHA256).Hash -ne $Sha256) {
+    Write-ToolProgress "Downloaded $Name ($((Get-Item -LiteralPath $download).Length) bytes) in $([Math]::Round($timer.Elapsed.TotalSeconds,1)) seconds."
+    Write-ToolProgress "Verifying downloaded $Name SHA-256 (expected $Sha256)."
+    $actual = (Get-FileHash -LiteralPath $download -Algorithm SHA256).Hash
+    Write-ToolProgress "Downloaded $Name SHA-256: $actual."
+    if ($actual -ne $Sha256) {
         throw "SHA-256 mismatch for $Name."
     }
     Move-Item -LiteralPath $download -Destination $archive -Force
@@ -47,12 +59,16 @@ if ($InstallerOnly) {
         }
         $nsisArchive = Get-PinnedArchive @nsisSource
         New-Item -ItemType Directory -Path $nsisRoot -Force | Out-Null
+        $unpackTimer = [Diagnostics.Stopwatch]::StartNew()
+        Write-ToolProgress "Unpacking NSIS $nsisVersion from $nsisArchive to $nsisRoot."
         & tar.exe -xf $nsisArchive -C $nsisRoot
         if ($LASTEXITCODE -ne 0 -or !(Test-Path -LiteralPath $nsis -PathType Leaf)) {
             throw "Portable NSIS extraction failed (exit $LASTEXITCODE)."
         }
+        Write-ToolProgress "Unpacked NSIS $nsisVersion in $([Math]::Round($unpackTimer.Elapsed.TotalSeconds,1)) seconds."
         [IO.File]::WriteAllText($marker, $bundleSha, [Text.UTF8Encoding]::new($false))
     }
+    Write-ToolProgress "Pinned NSIS $nsisVersion ready at $nsis."
     return [pscustomobject]@{Nsis = $invoker; NsisBinary = $nsis; NsisVersion = $nsisVersion; NsisArchiveSha256 = $bundleSha}
 }
 
@@ -66,8 +82,11 @@ if (!(Test-Path -LiteralPath $clang -PathType Leaf) -or !(Test-Path -LiteralPath
         Sha256 = '16af05919cf36958dfb4ddaa4fc4d9d4ff577f5daeb76bc112ea49cd8ced82b2'
     }
     $clangArchive = Get-PinnedArchive @clangSource
+    $unpackTimer = [Diagnostics.Stopwatch]::StartNew()
+    Write-ToolProgress "Unpacking LLVM $clangVersion from $clangArchive to $ToolRoot."
     & tar.exe -xf $clangArchive -C $ToolRoot
     if ($LASTEXITCODE -ne 0) { throw "LLVM extraction failed (exit $LASTEXITCODE)." }
+    Write-ToolProgress "Unpacked LLVM $clangVersion in $([Math]::Round($unpackTimer.Elapsed.TotalSeconds,1)) seconds."
 }
 
 $ninjaRoot = Join-Path $ToolRoot "ninja-$ninjaVersion"
@@ -80,8 +99,11 @@ if (!(Test-Path -LiteralPath $ninja -PathType Leaf)) {
     }
     $ninjaArchive = Get-PinnedArchive @ninjaSource
     New-Item -ItemType Directory -Path $ninjaRoot -Force | Out-Null
+    $unpackTimer = [Diagnostics.Stopwatch]::StartNew()
+    Write-ToolProgress "Unpacking Ninja $ninjaVersion from $ninjaArchive to $ninjaRoot."
     & tar.exe -xf $ninjaArchive -C $ninjaRoot
     if ($LASTEXITCODE -ne 0) { throw "Ninja extraction failed (exit $LASTEXITCODE)." }
+    Write-ToolProgress "Unpacked Ninja $ninjaVersion in $([Math]::Round($unpackTimer.Elapsed.TotalSeconds,1)) seconds."
 }
 
 foreach ($executable in @($clang,$lld,$ninja)) {
@@ -90,6 +112,7 @@ foreach ($executable in @($clang,$lld,$ninja)) {
     }
 }
 
+Write-ToolProgress "Pinned LLVM $clangVersion and Ninja $ninjaVersion ready at $ToolRoot."
 [pscustomobject]@{
     Clang = $clang
     Lld = $lld
