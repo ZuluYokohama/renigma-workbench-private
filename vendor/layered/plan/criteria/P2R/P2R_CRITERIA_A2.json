@@ -1,0 +1,57 @@
+{
+ "id": "P2R_CRITERIA_A2",
+ "version": "P2R-v1-A1-A2",
+ "status": "locked by its own lock line in criteria/P2R/P2R_CRITERIA_A2_LOCK.txt",
+ "amends": {
+  "files": {
+   "criteria/P2R/P2R_CRITERIA.json": "daa05adaebe6437077c4f21a00dbac56771361052caae318171575ddc51ccc71",
+   "criteria/P2R/P2R_CRITERIA_A1.json": "4200b0228b83035ee68b7f99be06555d36405117b89d18a0f5c31bc1dc6d4c2b"
+  },
+  "note": "The original file, A1 and their locks are untouched. Every rule not named here stays exactly as locked in P2R-v1 + A1 (A1a, A1b and A1c stay in force; A1d is replaced by A2a)."
+ },
+ "approved": "Blake, card answer t52s13, 5:22 PM CT 3 Nov 2026: 'Check how ingest handles header nulls now, draft the data-quality flagging (nulls, sentinels, repeated values, clipping) as its own gated item, and also lock A2 and re-run P2R.' Content of A2a/A2b as relayed with that approval: r_count limit c/sqrt(n) from the Kolmogorov law at a 1% family-wise false-fail rate; R_scale with the change-straddling details left out of both E_j and E_hat_j, A1c K_MIN = 8 kept.",
+ "post_hoc": true,
+ "post_hoc_note": "Written AFTER the P2R-v1 + A1 practice evaluation (evidence/P2R/P2R_PRACTICE_EVAL_A1.json sha256 695cd36e6f7030cd1a96f224543926cf091b3e3ca266fddea3724c552e098206) failed P2R.4 on N1 r_count (0.02302 on one seed, n 5996) and C36w R_scale (0.3816 on one seed). Those FAILs, and the P2R-v1 FAILs, stay on record and are never re-labelled. Both A2 rules were chosen knowing those results. A2 changes one limit form and one measurement definition; no detector code, penalty rule or multiplier (gaps 3.0, scale 2.0, relation 2.0) is changed. Locked before any re-run under A2.",
+ "amendments": {
+  "A2a_P2R.4_r_count_limit": {
+   "replaces": "A1d (R_count <= 0.02 on every seed of every family)",
+   "applies_to": "P2R.4 r_count on every seed of every family (all 10 families, change and no-change), practice and held-out runs alike. P2R.5 (A1a, A1b) is unchanged.",
+   "rule": "A seed passes iff r_count * sqrt(n) <= c(m), n = number of items in that seed's series (length of its time array), m = number of seeds of that family in the run being judged. The family passes iff every seed passes.",
+   "c_of_m": "c(m) = Q^-1(p_m) with p_m = 1 - (1 - 0.01)^(1/m), Q = survival function of the Kolmogorov distribution (scipy.stats.kstwobign.sf). Then P(at least one of m independent null seeds fails) = 1 - (1 - p_m)^m = 0.01 exactly under the asymptotic law.",
+   "values": {
+    "family_wise_false_fail_rate": 0.01,
+    "practice_m": 60,
+    "heldout_m": 60,
+    "p_60": 0.00016749156927908793,
+    "c_60": 2.166532335459986,
+    "check": "1 - (1 - Q(c_60))^60 = 0.010000000000003 (scipy 1.18.1)",
+    "limit_examples_for_reference": {"n=2000": 0.048445, "n=6000": 0.027970, "n=30000": 0.012508},
+    "harness_constant": "c is computed in the harness from FWER = 0.01 and m with scipy.stats.kstwobign.isf and checked against c_60 to 1e-12 relative"
+   },
+   "basis": [
+    "1. For a segment of k items whose gaps are independent and identically distributed (the no-change model of the gaps part), the item count against time, N(t), centred on the straight line through its first and last items, is a tied-down empirical process. max |N_hat(t_i) - i| / sqrt(k) converges to the Kolmogorov distribution (sup of a Brownian bridge), Q(x) = 2 sum_{r>=1} (-1)^(r-1) exp(-2 r^2 x^2).",
+    "2. With one gap segment (n = k) this gives r_count * sqrt(n) ~ Kolmogorov. Evidence on record: evidence/P2R/RCA_N1_RCOUNT.json, KS test of r_count*sqrt(n) on the 60 N1 practice seeds against kstwobign, D 0.083, p 0.77; Monte Carlo at n 6000 gave per-seed P(r_count > 0.02) 0.0166 +- 0.0009 vs asymptotic 0.01646.",
+    "3. With several gap segments, r_count * sqrt(n) = max_s K_s sqrt(k_s / n); each term is a Kolmogorov variable scaled by sqrt(k_s/n) < 1. The single-segment law is used as the reference; it is an approximation there, disclosed, not fitted.",
+    "4. 1% family-wise is a convention fixed in advance of the A2 run (Blake's direction); it is not taken from practice results. No other value of the rate was tried."
+   ],
+   "disclosure": "Chosen after the N1 result (worst seed r_count 0.02302 at n 5996, i.e. r_count*sqrt(n) = 1.78). The rule also changes the limit for the other nine families; their per-seed n was not inspected for this choice."
+  },
+  "A2b_P2R.4_R_scale_same_coefficients": {
+   "replaces": "the E_j and E_hat_j definitions used by A1c (A1c's level rule and K_MIN = 8 are kept)",
+   "rule": "For level j (detail support L2 = 2^(j+1) items) and scale-part segments [a, b): C_s = { k : ceil(a / L2) <= k < floor(b / L2) } (details fully inside segment s), C = union of C_s. E_j = mean of d_k^2 over k in C. E_hat_j = sum_s (b - a) * mean_{k in C_s} d_k^2 / sum_s (b - a). A change-straddling detail (support crossing a change) is in no C_s, hence in neither E_j nor E_hat_j. Details that cross the end of the stream are not stored and are in neither.",
+   "level_rule": "Unchanged from A1c: a level is scored iff every segment has |C_s| >= K_MIN = 8 and E_j > 0. R_scale = max over scored levels of |log2 E_hat_j - log2 E_j|. If no level is scored on a seed, R_scale on that seed is a FAIL.",
+   "limit": "R_scale <= 0.25 (unchanged)",
+   "reason": "Compare like with like: both sides average the same coefficients. Under A1 the straddling detail sat in E_j only; on the failing seed it held 25.9% of level j=8's energy (evidence/P2R/RCA_C36W_RSCALE_A1.json).",
+   "disclosure": "Post hoc: chosen after seeing the A1 practice diagnosis. The A2b value on practice seeds was not computed before this lock."
+  }
+ },
+ "unchanged": [
+  "P2R.1-P2R.3, P2R.5 (A1a, A1b), P2R.10-P2R.13, extras, and the r_value and r_relation limits of P2R.4",
+  "Penalty rule and the tuned multipliers; no re-tuning",
+  "Practice seed list (seed_list_sha256 244aa7ee6cfa02e7c81ee510ad15df8f5cd86c703d6e998f6dcd894e7f426def)",
+  "Held-out rule: single look at the fresh sealed set (file sha256 c79d378322bfdede7e043497a10facfa9296e330f42ab153988b09e4c26871da), only if every practice criterion passes under P2R-v1 + A1 + A2; FREEZE before the look; never re-run; a FAIL goes failed -> rca and is never re-labelled",
+  "Old P2 sealed set (file sha256 454286d59176a801e524549251f970e4b0ff2d622eacce3579c92cb5094ab12c) untouched, never opened",
+  "Post-hoc disclosures of A1 (two-stage search; online-mode parameters) still apply"
+ ],
+ "reported_not_judged": "The harness also reports r_count against the old 0.02 limit and R_scale under the P2R-v1 and A1 definitions, for comparison only."
+}

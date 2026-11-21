@@ -1,0 +1,9 @@
+# PLAN lock (step PL8). Never edited; any change goes in a new addendum lock.
+locked_at_ct: 2026-11-03T12:54:13-06:00
+approver: Blake (message pt48u, 12:50 PM CT 3 Nov 2026)
+sha256 c05ff1694972242b244d1529aef10fee6fccfec3d5ec6fbfa92213a9e1943e8e  PLAN.md
+sha256 4e51a34abbaac77cd235a54f6fa11378b1a10f0d9775db99995b6cdd2d728d56  PHASES.md
+sha256 4a1853b4618051a1e4e67be1b90682e4cb631722ea9d5d800603811b95bc416d  phases.json
+sha256 872ccfe6b764024ba9a18e50ea3e87276e57b38f343423683f4e60e7c4fac528  system_network.json
+sha256 0f0c00256ee4623370efbdc5d7477ecb0cf1289181e3f0835969d1acf16e3b64  system_network.svg
+sha256-structure 6f00429716bc794cfe503a72c65baa21c0141d84d15b7ee570e16729e6933522  phases.json  (live fields removed: current_state,state,evidence,status,sha256_lock,locked_at_ct,proposed,result)

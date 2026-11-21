@@ -1,0 +1,72 @@
+name: Qualified private Windows release
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Version tag for the draft private release
+        required: true
+        type: string
+        default: v0.1.0
+
+permissions:
+  contents: read
+
+concurrency:
+  group: workbench-private-release
+  cancel-in-progress: false
+
+jobs:
+  qualify-and-package:
+    if: github.event.repository.private == true && github.ref == 'refs/heads/main'
+    runs-on: [self-hosted, Windows, X64, renigma-cuda-jovin]
+    environment: private-release
+    timeout-minutes: 90
+    permissions:
+      contents: write
+    defaults:
+      run:
+        shell: pwsh
+    env:
+      JOVIN_PYTHON: ${{ vars.JOVIN_PYTHON }}
+      JOVIN_NATIVE_IMAGE: ${{ vars.JOVIN_NATIVE_IMAGE }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12.10'
+          architecture: x64
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24.22.1'
+          package-manager-cache: false
+      - name: Install pinned pnpm
+        run: |
+          npm install --global pnpm@11.25.0 --ignore-scripts
+          if ($LASTEXITCODE -ne 0) { throw 'pnpm installation failed' }
+      - name: Build, execute, verify with Jovin, and test installation
+        id: qualification
+        run: ./scripts/ci/release.ps1 -Python python
+      - name: Create draft release in this private repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_REPO: ${{ github.repository }}
+          RELEASE_TAG: ${{ inputs.tag }}
+        run: |
+          ./.venv/Scripts/python.exe -B scripts/publish_private_release.py --repo "$env:RELEASE_REPO" --tag "$env:RELEASE_TAG" --jovin-python "$env:JOVIN_PYTHON" --draft
+          if ($LASTEXITCODE -ne 0) { throw 'Private draft release publication failed' }
+      - name: Retain qualification summaries
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: private-release-evidence-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            evidence/ci/
+            dist/release-manifest.json
+            dist/release-integrity.json
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 30

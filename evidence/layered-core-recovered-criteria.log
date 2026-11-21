@@ -1,0 +1,45 @@
+criteria files: ['PREREGISTERED_CRITERIA.json', 'PREREGISTERED_CRITERIA_ADDENDUM_dynamics.json', 'PREREGISTERED_CRITERIA_ADDENDUM_intervals.json', 'PREREGISTERED_CRITERIA_ADDENDUM_relation_nodes.json', 'PREREGISTERED_CRITERIA_ADDENDUM_relations.json', 'PREREGISTERED_CRITERIA_ADDENDUM_weights_multiscale.json'] hashes match lock: True
+PASS  C1_reindex_roundtrip  {"max_s_err": 0.0, "max_t_err": 5.684341886080802e-14}
+PASS  C2_interval_classes  {"accuracy": 1.0, "increasing_flagged": 0}
+PASS  C3_time_never_lost  {"max_err": 0.0, "rows": 5}
+PASS  C4_quaternion_norm  {"max_norm_err": 2.220446049250313e-16}
+PASS  C5_manifold_violation  {}
+PASS  C6_unit_errors  {"slot_mismatch_raises": true, "m_plus_s_raises": true}
+PASS  C7_unit_scale_invariance  {"max_diff": 3.3306690738754696e-16}
+PASS  C8_range_saturation  {"out_of_bound_raises": true, "a": {"precision": 1.0, "recall": 1.0, "n_true": 4}, "w": {"precision": 1.0, "recall": 1.0, "n_true": 1}, "b": {"precision": 1.0, "recall": 1.0, "n_true": 0}}
+PASS  C9_time_axis  {"non_increasing": true, "nan_t": true, "inf_value": true, "below_floor": true}
+PASS  C10_causal_order  {"cycle_raises": true, "same_stream_backward_raises": true, "mismatches_of_200": 0}
+PASS  C11_clock_mismatch  {}
+PASS  C12_fusion_accuracy  {"fused_rms_deg": 0.788161968824346, "rate_only_rms_deg": 8.815952073089075, "disclosure": "range-exceeding bursts at t=2 s and 3 s lie inside the excluded first 20%"}
+PASS  C13_json_schema  {"errors": {"selected_index_instance.json": [], "nine_axis_instance.json": []}, "missing_unit_rejected": true}
+FAIL  C14_no_domain_words  {"hits": ["fractal_relationship_search.py:216", "full_context_omnibus_engine.py:12", "las_drilling_bridge.py:2", "las_drilling_bridge.py:5", "las_drilling_bridge.py:6", "las_drilling_bridge.py:24", "las_drilling_bridge.py:107", "las_drilling_bridge.py:152", "maximally_oriented_knowledge_map.py:7", "
+PASS  C15_laplacian_energy  {"rel_err": 1.1283731282637967e-13, "asym": 0.0, "min_eig": -6.912776530099539e-16, "nodes": 324}
+PASS  C16_radius_localization  {"radius_section": 0.0, "nonzero_edges(k->k+1)": [19, 20]}
+PASS  C17_selected_index_edges  {"agree_frac": 1.0}
+PASS  C18_relation_unit_and_sigma  {"mixed_dims_raises": true, "missing_sigma_raises": true}
+PASS  C19_smooth_limit  {"err": [4.166637291969089e-06, 1.0416659336209833e-06], "ratio": 3.9999746151678854}
+PASS  C20a_shift_exact  {"identical": true, "n_edges": 11396}
+PASS  C20b_shift_float  {"edge_sets_identical": true, "max_tick_diff": 0, "max_rel_stat_diff": 0.0}
+PASS  C21_rescale  {"edge_sets_identical": true, "max_tick_dev": 2, "max_weight_diff": 9.89543627039069e-08, "max_rel_stat_diff": 5.9595206105765475e-09}
+PASS  C22_interval_matrix_bruteforce  {}
+FAIL  C23_isi_controls  {"poisson": {"cv": 1.012098724947381, "burstiness": 0.006012987731353653, "lv": 1.003898368801662}, "periodic": {"cv": 0.0, "burstiness": -1.0}, "alternating": {"burstiness": -0.010245149440426283, "lv": 2.88236447407117}}
+FAIL  C24_crossings  {"n_up": 12, "max_err_s": 1.9230763648181437e-09, "note": "t=0 lies exactly on the level with no previous sample; by the stated convention it is not an event"}
+PASS  C25a_cycle  {"levels": [{"n_nodes": 64, "n_edges": 64, "degree_mean": 2.0, "degree_cv": 0.0, "degree_min": 2.0, "degree_max": 2.0}, {"n_nodes": 64, "n_edges": 64, "degree_mean": 2.0, "degree_cv": 0.0, "degree_min": 2.0, "degree_max": 2.0}, {"n_nodes": 64, "n_edges": 64, "degree_mean": 2.0, "degree_cv": 0.0, "de
+PASS  C25b_regular  {"degrees": [[3.0, 3.0], [4.0, 4.0], [6.0, 6.0], [10.0, 10.0]], "repeat": [true, true, true], "note": "trivially expected for regular graphs"}
+PASS  C25c_star_negative  {"level1": {"n_nodes": 30, "n_edges": 435, "degree_mean": 29.0, "degree_cv": 0.0, "degree_min": 29.0, "degree_max": 29.0}, "repeat": {"repeat": false, "ks": 0.967741935483871, "dcv": 2.6473256946083032}}
+PASS  C25d_identities  {"degree_identity": true, "edge_count_identity": true, "E_L": 5410}
+PASS  C25e_cap  {"capped": true, "edges_per_level": [911, 5410]}
+PASS  C26_dual  {"relation_graph": true, "event_graph": true, "relation_nodes": 6001}
+PASS  C27a_coarsen_positive  {"cv": [0.9967906040027418, 0.9916546819693766, 0.9816953836983047, 0.9630923951212252, 0.9250044310958122], "repeat": [{"repeat": true, "ks": 0.01096062170620582, "dcv": 0.0051359220333654365}, {"repeat": true, "ks": 0.01954726003732871, "dcv": 0.009959298271071781}, {"repeat": true, "ks": 0.040295
+PASS  C27b_coarsen_negative  {"cv": [1.0023184251680468, 0.7077226346448884, 0.4983584823983192, 0.35544021301451934], "repeat": [{"repeat": false, "ks": 0.13949976926789132, "dcv": 0.29459579052315854}, {"repeat": false, "ks": 0.12499543613093056, "dcv": 0.20936415224656912}, {"repeat": false, "ks": 0.10298610342316562, "dcv":
+PASS  C29_smooth_drift  {"max_F_err": 0.014456902786460057, "rms_dF_err": 0.002609945170241391, "changes": 0, "all_present": true}
+FAIL  C30_abrupt  {"changes": [{"index": 101, "t_rel": 105.5, "size": 2.3303924197242827}], "disappear": [{"t_rel": 101.0}], "appear": [], "energy_ratio": 222.15217371712853}
+FAIL  C31_scaling_stable  {"beta_min": 0.8543519435350984, "beta_max": 1.171559810532771, "beta_std": 0.08590349975236038, "changes": [{"index": 10, "t_rel": 125.0, "size": 0.5470078715385527}]}
+PASS  C32_scaling_regime  {"changes": [{"index": 15, "t_rel": 175.0, "size": -1.0611958448158725}], "beta": [0.926, 0.978, 0.933, 1.057, 1.029, 0.978, 0.87, 0.988, 0.981, 0.948, 1.026, 0.958, 0.976, 1.228, 1.319, 0.702, 0.712, 0.754, 0.754, 0.702, 0.712, 0.754, 0.702, 0.702, 0.754, 0.754, 0.702]}
+PASS  C33_dynamic_shift  {"max_F_diff": 0.0}
+PASS  C34_weights  {"flags_exact": true, "physical_ok": true, "observed_ok": true, "relation_weights_ok": true}
+PASS  C35_haar  {"alpha_white": -1.0056385424352654, "alpha_walk": 0.9909380072747007}
+PASS  C36_agree  {"classification": "aligned", "scale_changes_t": [195.0], "relation_changes_t": [185.0], "nearest_gap_s": 10.0, "series_corr_exploratory": 0.9659926880672876}
+FAIL  C36_disagree_relation_only  {"classification": "aligned", "scale_changes_t": [215.0], "relation_changes_t": [195.0], "nearest_gap_s": 20.0, "series_corr_exploratory": -0.2074545414409894}
+PASS  C36_disagree_scale_only  {"classification": "not_aligned", "scale_changes_t": [195.0], "relation_changes_t": [], "nearest_gap_s": null, "series_corr_exploratory": 0.2062219779629271}
+{"lock_hashes_match": true, "passed": 37, "failed": 6, "failed_list": ["C14_no_domain_words", "C23_isi_controls", "C24_crossings", "C30_abrupt", "C31_scaling_stable", "C36_disagree_relation_only"]}

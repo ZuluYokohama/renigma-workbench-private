@@ -1,0 +1,12 @@
+src/orbitlock_cislunar_v6.c:215:13:ol_ks_project	8	static
+src/orbitlock_cislunar_v6.c:86:13:ol_battin_third_body	80	static
+src/orbitlock_cislunar_v6.c:432:12:ol_cholesky6.isra	160	dynamic,bounded
+src/orbitlock_cislunar_v6.c:31:6:orbitlock_default_env	8	static
+src/orbitlock_cislunar_v6.c:50:6:orbitlock_moon_ephem	96	static
+src/orbitlock_cislunar_v6.c:230:13:ol_ks_rhs	704	dynamic,bounded
+src/orbitlock_cislunar_v6.c:258:13:ol_ks_rk4_step	800	static
+src/orbitlock_cislunar_v6.c:359:13:ol_bary_cowell_rhs	496	static
+src/orbitlock_cislunar_v6.c:273:5:orbitlock_propagate_ks	864	dynamic,bounded
+src/orbitlock_cislunar_v6.c:406:5:orbitlock_propagate_cowell_rk4	768	dynamic,bounded
+src/orbitlock_cislunar_v6.c:458:6:orbitlock_ctx_init	8	static
+src/orbitlock_cislunar_v6.c:483:5:orbitlock_step_angles_od	3360	dynamic,bounded

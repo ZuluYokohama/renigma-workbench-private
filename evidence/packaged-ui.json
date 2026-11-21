@@ -1,0 +1,133 @@
+{
+  "status": "pass",
+  "version": "0.1.0",
+  "base_url": "http://127.0.0.1:8770",
+  "started_utc": "2026-11-20T23:43:26.097595+00:00",
+  "finished_utc": "2026-11-20T23:43:45.598598+00:00",
+  "frozen_executable": {
+    "path": "dist/RenigmaWorkbench/RenigmaWorkbench.exe",
+    "sha256": "72938d04ca389b401cb742dabf7ef9c48a34a793ce984a9cb2ef0b7ca3dd14eb"
+  },
+  "browser_test": {
+    "path": "tests/ui_workbench.py",
+    "sha256": "7b569f609d0b7bcf8c990eca6f4632b7f4b3b3c37e948274a12da32982a2fd13",
+    "exit_code": 0
+  },
+  "cases": [
+    {
+      "engine": "layered",
+      "operation": "run",
+      "requested": "auto",
+      "used": "cpu",
+      "id": "357894690dd74246a087937e2d63e1b0",
+      "status": "completed",
+      "device": null,
+      "precision": "float64"
+    },
+    {
+      "engine": "analysis",
+      "operation": "precision",
+      "requested": "cpu",
+      "used": "cpu",
+      "id": "088b321a29204ec8af31122dfc6be6dd",
+      "status": "completed",
+      "device": null,
+      "precision": "float64"
+    },
+    {
+      "engine": "analysis",
+      "operation": "precision",
+      "requested": "gpu",
+      "used": "gpu",
+      "id": "c87df785c3a44ddbaafa56352a33f2f8",
+      "status": "completed",
+      "device": 0,
+      "precision": "float64"
+    },
+    {
+      "engine": "renigma",
+      "operation": "walkforward",
+      "requested": "auto",
+      "used": "cpu",
+      "id": "e5736c0274fa4e0f8f62d6f85770d31c",
+      "status": "completed",
+      "device": null,
+      "precision": "float64"
+    },
+    {
+      "engine": "renigma",
+      "operation": "orbitlock",
+      "requested": "auto",
+      "used": "cpu",
+      "id": "5821b00925694beca4b38b7f7b59b6e2",
+      "status": "completed",
+      "device": null,
+      "precision": "float64"
+    },
+    {
+      "engine": "renigma",
+      "operation": "veriseam",
+      "requested": "auto",
+      "used": "cpu",
+      "id": "c21caf5ec6b0451b96e807433ede8263",
+      "status": "completed",
+      "device": null,
+      "precision": "float64"
+    },
+    {
+      "engine": "spatial",
+      "operation": "run",
+      "requested": "auto",
+      "used": "cpu",
+      "id": "c4c86c71061b4317a5952e4da1b899c0",
+      "status": "completed",
+      "device": null,
+      "precision": "float64"
+    },
+    {
+      "engine": "planar",
+      "operation": "run",
+      "requested": "cpu",
+      "used": "cpu",
+      "id": "8533c246b77346289a8e1c8764a71c99",
+      "status": "completed",
+      "device": null,
+      "precision": "float64"
+    },
+    {
+      "engine": "planar",
+      "operation": "run",
+      "requested": "gpu",
+      "used": "gpu",
+      "id": "6004920cbb3f49ffab2bbea22e962dd1",
+      "status": "completed",
+      "device": 0,
+      "precision": "float64"
+    },
+    {
+      "engine": "planar",
+      "operation": "verify",
+      "requested": "gpu",
+      "used": "gpu",
+      "id": "d8a8a47ae7a0498e9a3b89ef51873e06",
+      "status": "completed",
+      "device": 0,
+      "precision": "float64"
+    }
+  ],
+  "ui_checks": [
+    "Exact submitted job identity and terminal state",
+    "Layered relationship graph and relation timeline scrub, play, and pause",
+    "CSV upload preview",
+    "Evidence ZIP download",
+    "CPU and GPU backend labels",
+    "Native adaptive search, OrbitLock and VeriSeam",
+    "Spatial trajectory playback using actual physical timestamps",
+    "Planar CUDA close-pass verification",
+    "Keyboard tab navigation",
+    "150% and 200% device-scale canvas backing sizes",
+    "No horizontal overflow at the tested viewport",
+    "No JavaScript errors or external requests on the main smoke page"
+  ],
+  "stdout": "Workbench browser smoke passed. GPU workflow: True"
+}

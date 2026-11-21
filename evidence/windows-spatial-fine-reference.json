@@ -1,0 +1,7 @@
+{
+  "passed": true,
+  "macrostep": 0.005,
+  "checkpoints": 4501,
+  "max_position_error": "3.42681011497489414738988e-12",
+  "final_position_error": "2.63875941739949760775435e-13"
+}

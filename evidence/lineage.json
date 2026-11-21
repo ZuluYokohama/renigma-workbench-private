@@ -1,0 +1,24 @@
+{
+  "spatial": {
+    "reference_location": "D:\\three-body-c11-lab\\evidence\\reference",
+    "original_archive": "nodal_symplectic_3body_c11.zip",
+    "evidence_scope": "Independent 106/122 digit Cartesian reference and physical-clock repairs",
+    "sha256": "94ee383e026c6a49329829f5de4ff42faba0f1b433471f2d8117c3ecda886640",
+    "repaired_source_files": [
+      {
+        "path": "include/nodal_symplectic_abi.h",
+        "sha256": "e3e6be472c3c8da9e4de3e113ecc548f788d5ab0a50a496982c230d21bac7787"
+      },
+      {
+        "path": "src_c/nodal_symplectic_3body.c",
+        "sha256": "8e56bab8ff0b2cbddea305fe8d1c080decfe274d30ac3a7ff9c3165d5f7b2c5e"
+      }
+    ]
+  },
+  "planar": {
+    "evidence_scope": "Frozen heldout study, distinct from spatial KS/LogH engine",
+    "runtime_domain": "equal-mass planar zero-velocity slice",
+    "local_snapshot": "D:\\three-body-jovin-holdout\\out\\public-stage",
+    "commit": "f2a786696be58666b7387c73d5a3b5ef5a488ac8"
+  }
+}

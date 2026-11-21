@@ -1,0 +1,7 @@
+grid_1_p13: 128 trajectories, 56,654,972 force evaluations, 14.16 s
+grid_1_p14: 128 trajectories, 71,396,328 force evaluations, 18.16 s
+grid_2_p13: 128 trajectories, 52,272,056 force evaluations, 12.62 s
+grid_2_p14: 128 trajectories, 67,213,964 force evaluations, 16.27 s
+grid_3_p13: 128 trajectories, 53,507,876 force evaluations, 12.48 s
+grid_3_p14: 128 trajectories, 67,050,300 force evaluations, 15.68 s
+{"gates": {"live_strict_gpu_agreement": true, "frozen_adaptive_boundary_rescore": true}, "pooled": {"frozen_adaptive_boundary": {"agreement": 0.9119064318616951, "cases": 215, "matches": 199}, "frozen_uniform_boundary": {"agreement": 0.785509828824901, "cases": 215, "matches": 190}, "archived_strict_agreement": {"agreement": 0.9881268949235289, "cases": 383, "matches": 375}, "live_strict_agreement": {"agreement": 0.9881268949235289, "cases": 383, "matches": 375}, "live_vs_archived_label_changes": 0}, "evidence": "D:\\renigma-workbench\\evidence\\planar-fatbin-replay\\replay.json"}

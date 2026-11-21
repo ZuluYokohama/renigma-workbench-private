@@ -1,0 +1,57 @@
+{
+ "phase": "P0",
+ "title": "Baseline freeze: pre-registered exit criteria",
+ "confidential": "Proprietary to Blake Jones. Do not publish.",
+ "written_ct": "2026-11-03 (CT), before any P0 run",
+ "source": "phases.json v0.2, phase P0, criteria.checks (covered by PLAN_LOCK.txt). The rule text of P0.1, P0.2, P0.3 and P0.R is copied verbatim; the 'measure' and 'pass_if' fields fix how each is judged before any run.",
+ "approval": "Blake, message pt48u, 12:50 PM CT 3 Nov 2026: 'well that gives us an opportunity to yield what is needed to make it conform to what we expect to have in the end. lets proceed.' (approves the S8/PL8 locks and starting P0). The P0 exit gate also needs Blake to confirm the baseline AFTER the run (check P0.B).",
+ "baseline": "HEAD of the local repo C:\\Users\\DEVn-1\\MathPhysicsLab\\network-engine after the P0 commits; base commit 6efba84",
+ "expected_from_record": {
+  "note": "From phases.json current_state (recorded before P0). Not re-tuned.",
+  "kernel": "15 pass / 0 fail",
+  "core": "38 pass / 5 fail: C23_isi_controls, C24_crossings, C30_abrupt, C31_scaling_stable, C36_disagree_relation_only",
+  "ingest": "57 pass / 0 fail",
+  "viewer_smoke": "10 pass / 0 fail"
+ },
+ "environment": "CPU only: CUDA_VISIBLE_DEVICES='' and PYTHONPATH unset for every run; engine venv .venv (Python 3.12.10); ruff 0.17.3 and mypy 2.4.1 from a separate dev-tools venv C:\\Users\\DEVn-1\\MathPhysicsLab\\.devtools-venv",
+ "checks": [
+  {
+   "id": "P0.1",
+   "rule": "Re-run of all four suites reproduces the recorded results byte-for-byte in their summaries",
+   "measure": "Run A: the four suites (kernel, core preregistered, ingest, viewer smoke) in the working repo. Run B: the same four in a fresh 'git clone' of the local repo at the baseline commit, in a temp folder, with core.autocrlf=false and the untracked private/ criteria folder copied in. Summary per suite = kernel {lock_verified, n_pass, n_fail, pass per criterion}; core {summary block, pass per criterion}; ingest and viewer {PASS/FAIL per named check}. Raw result JSONs and stdout logs are also compared byte-for-byte and reported as 'byte-identical' or 'identical only after removing volatile fields'.",
+   "pass_if": "Summary A == summary B == expected_from_record for all four suites."
+  },
+  {
+   "id": "P0.2",
+   "rule": "lock_hashes_match true and kernel lock_verified true",
+   "measure": "core summary.lock_hashes_match and every value of kernel lock_verified, in run A and run B.",
+   "pass_if": "All true in both runs."
+  },
+  {
+   "id": "P0.3",
+   "rule": "git status clean after the baseline commit",
+   "measure": "'git status --porcelain' (ignored files excluded) right after the baseline commit and again after the final P0 commit.",
+   "pass_if": "Empty output both times."
+  },
+  {
+   "id": "P0.R",
+   "rule": "RULES_BASELINE.json recorded and hashed; counts match a re-run of ruff, mypy and tools/p10_scan.py",
+   "measure": "tools/p0_baseline.py rules in the working repo writes RULES_BASELINE.json; its sha256 goes in BASELINE_LOCK.txt; the same command is re-run in the clean clone.",
+   "pass_if": "File present, hash recorded, and every count identical in the re-run."
+  },
+  {
+   "id": "P0.M",
+   "rule": "MANIFEST.sha256 of all tracked files (outputs/ excluded) verifies with 0 mismatches",
+   "added": "Added at pre-registration from the P0 task instruction (MANIFEST + 'verify must show 0 sha256 mismatches' rule in phases.json); not in the phases.json v0.2 check list.",
+   "measure": "Manifest = sha256 of the committed bytes of each tracked file at the baseline commit; checked against the files of the clean clone (checked out with core.autocrlf=false).",
+   "pass_if": "0 mismatches."
+  },
+  {
+   "id": "P0.B",
+   "rule": "Blake confirms the baseline",
+   "measure": "Blake's own words after he has seen the P0 results.",
+   "pass_if": "Recorded confirmation. Not a machine check."
+  }
+ ],
+ "decision_rule": "If P0.1, P0.2, P0.3, P0.R and P0.M all pass, P0 goes to 'gated' (waiting for P0.B). It goes to 'passed' only when Blake confirms the baseline. If any machine check fails, P0 goes to 'failed' with the root cause recorded, and P1 does not start. Violations found by ruff/mypy/p10_scan are recorded, not fixed, in P0."
+}

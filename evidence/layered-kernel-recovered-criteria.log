@@ -1,0 +1,32 @@
+PASS  K1_reproduce_example1
+PASS  K2_reproduce_example2
+PASS  K3_reproduce_dynamics_variance_linegraph
+PASS  K4_operator_properties
+FAIL  K5_determinism_and_mode_hash
+PASS  K6_cli_roundtrip
+PASS  K7a_two_modes_index_vs_clock
+PASS  K7b_two_modes_weight_basis
+PASS  K7c_two_modes_events
+PASS  K7d_two_modes_windows
+PASS  K8_invalid_modes_refused
+FAIL  K9_core_untouched
+PASS  K10_null_vs_zero
+D:\renigma-workbench\vendor\layered\src\network_engine\multiscale.py:55: RuntimeWarning: divide by zero encountered in log2
+  V = np.log2(np.array(s["haar_variance"]))
+D:\renigma-workbench\vendor\layered\src\network_engine\multiscale.py:58: RuntimeWarning: invalid value encountered in subtract
+  slope = (V[:, j + 1] - V[:, j]) / (np.log2(Ls[j + 1]) - np.log2(Ls[j]))
+D:\renigma-workbench\vendor\layered\src\network_engine\multiscale.py:63: RuntimeWarning: divide by zero encountered in log2
+  A, B = np.log2(np.array(series[i]["haar_variance"])), np.log2(np.array(series[k]["haar_variance"]))
+D:\renigma-workbench\.venv\Lib\site-packages\numpy\_core\_methods.py:191: RuntimeWarning: invalid value encountered in subtract
+  x = asanyarray(arr - arrmean)
+D:\renigma-workbench\vendor\layered\src\network_engine\multiscale.py:55: RuntimeWarning: divide by zero encountered in log2
+  V = np.log2(np.array(s["haar_variance"]))
+D:\renigma-workbench\vendor\layered\src\network_engine\multiscale.py:58: RuntimeWarning: invalid value encountered in subtract
+  slope = (V[:, j + 1] - V[:, j]) / (np.log2(Ls[j + 1]) - np.log2(Ls[j]))
+D:\renigma-workbench\vendor\layered\src\network_engine\multiscale.py:63: RuntimeWarning: divide by zero encountered in log2
+  A, B = np.log2(np.array(series[i]["haar_variance"])), np.log2(np.array(series[k]["haar_variance"]))
+D:\renigma-workbench\.venv\Lib\site-packages\numpy\_core\_methods.py:191: RuntimeWarning: invalid value encountered in subtract
+  x = asanyarray(arr - arrmean)
+PASS  K11_conditional_gating
+PASS  K12_async_interval_alignment
+lock: {'KERNEL_CRITERIA.json': True, 'KERNEL_CRITERIA_ADDENDUM_availability.json': True} pass=13 fail=2

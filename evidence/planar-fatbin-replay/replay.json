@@ -1,0 +1,172 @@
+{
+  "purpose": "Fresh packaged CUDA strict validation against frozen independent binary128 labels. Adaptive and uniform maps are rescored from the archive.",
+  "horizon": 50.0,
+  "close_separation": 0.001,
+  "device": {
+    "used": "gpu",
+    "device": 0,
+    "name": "NVIDIA GeForce RTX 5070",
+    "compute_capability": "12.0",
+    "library": "CuPy",
+    "precision": "float64",
+    "accelerated_operations": [
+      "planar-levi-civita-strict"
+    ]
+  },
+  "binary_sha256": "b1b3a60c82e01614fe061904ce17dc3110665fb13d98e1592c5a778448ed7a46",
+  "archived_binary_sha256": "d146e760990908fb65ed6272c5315660927155a5cf65ed0b80cfcafa67439f14",
+  "input_sha256": {
+    "cohort.csv": "fcbfa7c47e8c3819abe29e5a0e74fa39657842a0aa324322c92dc5872e161301",
+    "protocol.json": "80b1bf9fb3d13bf424a6788b4b1ac206be86a70d0dcbc6f276b80a598675537a",
+    "scoring_centers.csv": "2129c884e329bd9ab95fd204936afa0144fe58c95c3c6d867d7f83daf832b5bb",
+    "strict_gpu_predictions.csv": "11f3b6f6bbb6f7b55e9e61a5b82eac0598b2f0c8b28d224d069b67ebde0c33de",
+    "oracle/labels.csv": "9326f318d85c21405af4b6adff2e5780e37656e4604efe7dad21b9b6edcdbeed",
+    "oracle/manifest.json": "dae459a205dd0f2ea5bba93098e3cec843e3caa24c1a3c497f87bcac7361b61a",
+    "summary.json": "23ba4dec0daf0b2bf5b4c0b9d174d2ab6dc24d90622bbc63bcec59f1af4f6da6",
+    "grid_1/outcome_grids.npz": "a6e5f89e9b5b69bb6dd4bcdeb72b33538cf03a96492ac0629e28b0f04aff09ae",
+    "grid_2/outcome_grids.npz": "c61ffa459363bdd565b449b8b0f35763404656a81fc11394d59df8e2fbac48f5",
+    "grid_3/outcome_grids.npz": "b468b00979b7f1d98ad22f63fe81783ecca0d267ca131f19e8d3c2e69ce665bc"
+  },
+  "source_sha256": "3e44fb26fbb78b711e8f291115a204d8e3412d194283f5318861e3a717f6dd5c",
+  "strict_predictions_sha256": "11f3b6f6bbb6f7b55e9e61a5b82eac0598b2f0c8b28d224d069b67ebde0c33de",
+  "scored_centers_sha256": "0a7f9bd9671a67b0c66cbb9b846e984da38869db54d2836562bf765a1f7f6542",
+  "strict_timing_by_grid_and_tier": [
+    {
+      "grid": 1,
+      "tier": "p13",
+      "seconds": 14.162590700027067,
+      "force_evaluations": 56654972
+    },
+    {
+      "grid": 1,
+      "tier": "p14",
+      "seconds": 18.158036099979654,
+      "force_evaluations": 71396328
+    },
+    {
+      "grid": 2,
+      "tier": "p13",
+      "seconds": 12.615269499947317,
+      "force_evaluations": 52272056
+    },
+    {
+      "grid": 2,
+      "tier": "p14",
+      "seconds": 16.267294299963396,
+      "force_evaluations": 67213964
+    },
+    {
+      "grid": 3,
+      "tier": "p13",
+      "seconds": 12.48102970002219,
+      "force_evaluations": 53507876
+    },
+    {
+      "grid": 3,
+      "tier": "p14",
+      "seconds": 15.680110100016464,
+      "force_evaluations": 67050300
+    }
+  ],
+  "pooled": {
+    "frozen_adaptive_boundary": {
+      "agreement": 0.9119064318616951,
+      "cases": 215,
+      "matches": 199
+    },
+    "frozen_uniform_boundary": {
+      "agreement": 0.785509828824901,
+      "cases": 215,
+      "matches": 190
+    },
+    "archived_strict_agreement": {
+      "agreement": 0.9881268949235289,
+      "cases": 383,
+      "matches": 375
+    },
+    "live_strict_agreement": {
+      "agreement": 0.9881268949235289,
+      "cases": 383,
+      "matches": 375
+    },
+    "live_vs_archived_label_changes": 0
+  },
+  "grids": [
+    {
+      "grid": 1,
+      "frozen_adaptive_boundary": {
+        "agreement": 0.966234595643021,
+        "cases": 74,
+        "matches": 69
+      },
+      "frozen_uniform_boundary": {
+        "agreement": 0.7724649336518674,
+        "cases": 74,
+        "matches": 65
+      },
+      "archived_strict_agreement": {
+        "agreement": 0.9967327117919922,
+        "cases": 128,
+        "matches": 125
+      },
+      "live_strict_agreement": {
+        "agreement": 0.9967327117919922,
+        "cases": 128,
+        "matches": 125
+      },
+      "live_vs_archived_label_changes": 0
+    },
+    {
+      "grid": 2,
+      "frozen_adaptive_boundary": {
+        "agreement": 0.9662125179366559,
+        "cases": 69,
+        "matches": 65
+      },
+      "frozen_uniform_boundary": {
+        "agreement": 0.9493187769049838,
+        "cases": 69,
+        "matches": 63
+      },
+      "archived_strict_agreement": {
+        "agreement": 0.9687159286408499,
+        "cases": 127,
+        "matches": 123
+      },
+      "live_strict_agreement": {
+        "agreement": 0.9687159286408499,
+        "cases": 127,
+        "matches": 123
+      },
+      "live_vs_archived_label_changes": 0
+    },
+    {
+      "grid": 3,
+      "frozen_adaptive_boundary": {
+        "agreement": 0.8378579364226069,
+        "cases": 72,
+        "matches": 65
+      },
+      "frozen_uniform_boundary": {
+        "agreement": 0.6961796222628391,
+        "cases": 72,
+        "matches": 62
+      },
+      "archived_strict_agreement": {
+        "agreement": 0.9989109039306641,
+        "cases": 128,
+        "matches": 127
+      },
+      "live_strict_agreement": {
+        "agreement": 0.9989109039306641,
+        "cases": 128,
+        "matches": 127
+      },
+      "live_vs_archived_label_changes": 0
+    }
+  ],
+  "gates": {
+    "live_strict_gpu_agreement": true,
+    "frozen_adaptive_boundary_rescore": true
+  }
+}

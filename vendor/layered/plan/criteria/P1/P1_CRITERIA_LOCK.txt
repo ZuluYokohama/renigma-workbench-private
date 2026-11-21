@@ -1,0 +1,2 @@
+# P1_CRITERIA.json lock. Never edited; changes go in an addendum with its own lock line.
+462a5d726768e3b17e2f3bed82e371d192465ff890b995e60857ea56bf156fb5  P1_CRITERIA.json  locked 2026-11-03T13:24:31-06:00 by Blake (card answer t48s3, 1:07 PM CT 3 Nov 2026)

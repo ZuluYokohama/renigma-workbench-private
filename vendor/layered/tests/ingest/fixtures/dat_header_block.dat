@@ -1,0 +1,15 @@
+SYNTHETIC TEST FIXTURE - title line (not client data)
+Receiver Version: 0.0
+Pressure Transducer Max: 1
+Pulse Width: 1
+ModeNumber=1
+SSN=1, TSN=2
+Data Type: synthetic
+Start Time: 2026-01-01-00.00.00
+
+1.5
+2.5
+-0.5
+3.25
+4.0
+5.0

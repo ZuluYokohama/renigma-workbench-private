@@ -1,0 +1,57 @@
+{
+ "phase": "P1",
+ "title": "Failure triage (no tuning): pre-registered exit criteria",
+ "confidential": "Proprietary to Blake Jones. Do not publish.",
+ "written_ct": "2026-11-03 (CT), before any P1 analysis run",
+ "source": "phases.json v0.2, phase P1 (covered by PLAN_LOCK.txt). The rule text of P1.1 and P1.2 and the rules_gate is copied verbatim; 'measure' and 'pass_if' fix how each is judged before analysis. P1.3 and P1.4 are added at lock time from the P1 task instruction (no tuning, no engine changes, amendments inactive).",
+ "approval": "Blake, card answer t48s3, 1:07 PM CT 3 Nov 2026: 'I confirm the P0 baseline. Start P1 with your defaults for the small items.' The P1 exit gate also needs Blake to approve each decision (check P1.B).",
+ "baseline": "tag p0-baseline-r1 (commit 55b3ed6) of the local repo C:\\Users\\DEVn-1\\MathPhysicsLab\\network-engine",
+ "prior_knowledge": "Before this lock: the P0 run A results of the 5 failures, private/docs/DESIGN.md section 7 (known limitations) and the test and detector code had been read. No P1 diagnostic had been run.",
+ "failures": ["C23_isi_controls", "C24_crossings", "C30_abrupt", "C31_scaling_stable", "C36_disagree_relation_only"],
+ "disposition_vocabulary": {
+  "root_cause": ["criterion set wrong", "method weakness", "test data"],
+  "decision": ["amend: new pre-registered version with rationale, inactive until Blake approves", "keep the criterion; fix the method in P2", "retire with rationale"],
+  "maps_to_phases_json": "fix code = keep + fix method in P2; amend criterion as post hoc = amend; accept as limitation = retire"
+ },
+ "checks": [
+  {
+   "id": "P1.1",
+   "rule": "Each of C23, C24, C30, C31, C36_disagree_relation_only has a disposition with cited evidence",
+   "measure": "One decision record per failure in plan/evidence/P1/ (DR_<id>.md) with: the locked criterion text quoted, with the sha256 of the locked file it comes from; the observed numbers; a root cause from the vocabulary; a decision from the vocabulary with its rationale; and evidence entries as 'path  sha256'. FAILURE_REGISTER.md lists all 5. tools/p1_gate.py re-hashes every cited file.",
+   "pass_if": "All 5 records present with every field, and every cited sha256 equals the file's bytes."
+  },
+  {
+   "id": "P1.2",
+   "rule": "Original locked criteria files remain byte-identical (hash check)",
+   "measure": "lock_criteria.py verify on private/criteria/core/CRITERIA_LOCK.txt, private/criteria/kernel/KERNEL_CRITERIA_LOCK.txt and criteria/P0/P0_CRITERIA_LOCK.txt, at the start of P1 and at the gate.",
+   "pass_if": "0 mismatches both times."
+  },
+  {
+   "id": "P1.3",
+   "rule": "No tuning and no engine change in P1",
+   "added": "Added at lock time from the P1 task instruction.",
+   "measure": "git diff p0-baseline-r1 -- src tests is empty at the gate; the pre-registered suite re-run at the gate gives preregistered_results.json byte-identical to evidence/P0r1 run C (sha256 df31bd84...); diagnostics use only the existing test generators and seeds (no new seeds).",
+   "pass_if": "Empty diff, identical bytes, and the diagnostic script contains no new seed values."
+  },
+  {
+   "id": "P1.4",
+   "rule": "Criterion amendments are new versioned files and not active",
+   "added": "Added at lock time from the P1 task instruction.",
+   "measure": "Every amendment is a new file criteria/P1/amendments/<id>_v2.json with status 'draft, inactive' and a post hoc label; nothing under private/criteria changes; no file under src/ or tests/ refers to criteria/P1/amendments.",
+   "pass_if": "All three conditions hold."
+  },
+  {
+   "id": "P1.R",
+   "rule": "ruff check + mypy --strict --warn-unreachable on new/touched files: zero new findings; tools/p10_scan.py counts (recursion, unbounded while, >60-line functions, >6 params) do not rise vs RULES_BASELINE.json (SPEC S4, R10 ratchet)",
+   "measure": "New/touched code files in P1: plan/tools/p1_diag.py and plan/tools/p1_gate.py. ruff with plan/tools/ruff.toml and mypy --strict --warn-unreachable from the dev-tools venv on those files; p0_baseline.py rules on the repo (target src/network_engine) for the p10 counts.",
+   "pass_if": "0 ruff and 0 mypy findings on the new files; p10 counts equal or below RULES_BASELINE.json."
+  },
+  {
+   "id": "P1.B",
+   "rule": "Register complete and every disposition approved by Blake.",
+   "measure": "Blake's own words on each decision and on each amendment draft.",
+   "pass_if": "Recorded approval. Not a machine check."
+  }
+ ],
+ "decision_rule": "If P1.1, P1.2, P1.3, P1.4 and P1.R pass, P1 goes to 'gated' (waiting for P1.B). It goes to 'passed' only when Blake approves every decision. If a machine check fails, P1 goes to 'failed' with the root cause recorded. P2 does not start before P1 passed."
+}

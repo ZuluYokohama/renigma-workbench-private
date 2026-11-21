@@ -1,0 +1,11 @@
+# PLAN lock addendum. Never edited; any change goes in a new addendum lock.
+locked_at_ct: 2026-11-03T14:12:04-06:00
+approver: Blake (card answer t52s2, 2:04 PM CT 3 Nov 2026)
+reason: Amendment 1: add state 'rescoped' (rca->rescoped->drafted, FAIL kept on record) and P2 addendum P2R, approved by Blake t52s2; no phase, goal, gate or dependency changed
+supersedes: PLAN_LOCK.txt a6af1779f2cf02b7beeea157765aa134afa3cf534270b32643ae0ca7ec638774
+sha256 c05ff1694972242b244d1529aef10fee6fccfec3d5ec6fbfa92213a9e1943e8e  PLAN.md
+sha256 bcb8421aaf7d1d9a5a2f8a3159c2eaa11c2abc2594fe2674d241237498d7205c  PHASES.md
+sha256 fda4987f622efa56807ed1b56cfe5e58c47b5c51aac71f87af24de494c44e860  phases.json
+sha256 872ccfe6b764024ba9a18e50ea3e87276e57b38f343423683f4e60e7c4fac528  system_network.json
+sha256 0f0c00256ee4623370efbdc5d7477ecb0cf1289181e3f0835969d1acf16e3b64  system_network.svg
+sha256-structure 04feb911cb2d6f2b80bb64874c64fd3fca8e382010f24416d7fcc0fb6c3d3949  phases.json  (live fields removed: current_state,state,evidence,status,sha256_lock,locked_at_ct,proposed,result)

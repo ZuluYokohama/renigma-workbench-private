@@ -1,0 +1,41 @@
+{
+  "format": "jovin-harness.native-plan.v1",
+  "objective": "Compile renigma as C11 and run its enrolled fixture and interface checks.",
+  "configure_args": [
+    "-GNinja",
+    "-DCMAKE_BUILD_TYPE=Release"
+  ],
+  "artifacts": [
+    "build/librenigma.so",
+    "build/renigma_sanity"
+  ],
+  "checks": [
+    {
+      "id": "renigma_fixture",
+      "argv": [
+        "{project}/build/renigma_sanity"
+      ],
+      "expected_exit": 0
+    },
+    {
+      "id": "renigma_exports",
+      "argv": [
+        "/usr/local/bin/python",
+        "-I",
+        "-B",
+        "{project}/check_renigma_ffi.py",
+        "{project}/build/librenigma.so",
+        "{project}/renigma.def"
+      ],
+      "expected_exit": 0
+    }
+  ],
+  "gate_checks": {
+    "native_cpu": [
+      "renigma_fixture"
+    ],
+    "python_ffi": [
+      "renigma_exports"
+    ]
+  }
+}

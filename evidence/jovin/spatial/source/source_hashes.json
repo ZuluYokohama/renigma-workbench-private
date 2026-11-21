@@ -1,0 +1,37 @@
+[
+  {
+    "original": "vendor/spatial/src_c/nodal_symplectic_3body.c",
+    "sha256": "5240587fa346ac3e817f4dc61bedcc670883946c4a0ce71dcc257b87b0bba4d0",
+    "path": "src_c/nodal_symplectic_3body.c"
+  },
+  {
+    "original": "vendor/spatial/include/nodal_symplectic_abi.h",
+    "sha256": "e3e6be472c3c8da9e4de3e113ecc548f788d5ab0a50a496982c230d21bac7787",
+    "path": "include/nodal_symplectic_abi.h"
+  },
+  {
+    "original": "vendor/spatial/include/nodal_platform_clock.h",
+    "sha256": "8a46bd207de16387cd2622e158830eae9cbbe1fbc23c8e9e72b377b244dfe5c9",
+    "path": "include/nodal_platform_clock.h"
+  },
+  {
+    "original": "native/spatial/runner.c",
+    "sha256": "b0216591b22deeea3820949ccb4b3b1a4dac2ddcdf4b38124e6caf65379b8b5f",
+    "path": "driver/runner.c"
+  },
+  {
+    "original": "native/spatial/regression.c",
+    "sha256": "f1f9d138f3c07bc3a01a196995390752fa65e50394833bf40e2ce167ea1211af",
+    "path": "driver/regression.c"
+  },
+  {
+    "original": "native/jovin/spatial.CMakeLists.txt",
+    "sha256": "f7c1ae3eca31fbebf4f9c916dd7844e9b2abc004c672e9b795c2c2f1951d4767",
+    "path": "CMakeLists.txt"
+  },
+  {
+    "original": "native/jovin/check_spatial_cli.py",
+    "sha256": "6a2561adff18ef34dcbd568fe0163ee850ab013412011d2202a8838a5f76be5d",
+    "path": "check_spatial_cli.py"
+  }
+]

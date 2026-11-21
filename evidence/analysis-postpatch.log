@@ -1,0 +1,32 @@
+........................................................................ [  6%]
+........................................................................ [ 12%]
+........................................................................ [ 18%]
+........................................................................ [ 24%]
+........................................................................ [ 30%]
+........................................................................ [ 36%]
+........................................................................ [ 42%]
+........................................................................ [ 48%]
+........................................................................ [ 54%]
+........................................................................ [ 61%]
+........................................................................ [ 67%]
+........................................................................ [ 73%]
+........................................................................ [ 79%]
+........................................................................ [ 85%]
+........................................................................ [ 91%]
+........................................................................ [ 97%]
+...........................                                              [100%]
+============================== warnings summary ===============================
+tests/e2e/test_tier2_boundaries.py::TestF06_SyntheticBenchmarkBoundaries::test_f06_b01_zero_sample_dataset
+  D:\renigma-workbench\.venv\Lib\site-packages\numpy\_core\_methods.py:223: RuntimeWarning: Degrees of freedom <= 0 for slice
+    ret = _var(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+
+tests/e2e/test_tier2_boundaries.py::TestF06_SyntheticBenchmarkBoundaries::test_f06_b01_zero_sample_dataset
+  D:\renigma-workbench\.venv\Lib\site-packages\numpy\_core\_methods.py:181: RuntimeWarning: invalid value encountered in divide
+    arrmean = um.true_divide(arrmean, div, out=arrmean,
+
+tests/e2e/test_tier2_boundaries.py::TestF06_SyntheticBenchmarkBoundaries::test_f06_b01_zero_sample_dataset
+  D:\renigma-workbench\.venv\Lib\site-packages\numpy\_core\_methods.py:215: RuntimeWarning: invalid value encountered in scalar divide
+    ret = ret.dtype.type(ret / rcount)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1179 passed, 3 warnings in 10.41s

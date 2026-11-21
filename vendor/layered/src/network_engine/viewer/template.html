@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'">
+<title>Network Engine · results viewer</title>
+<style>/*CSS*/</style></head>
+<body>
+<header>
+  <b>Network Engine · results viewer</b>
+  <label>Run <select id="run"></select></label>
+  <span id="banner"></span>
+  <label>View <select id="view">
+    <option value="overview">Overview: what takes part in what</option>
+    <option value="points">Level 0–1: points and their links (current window)</option>
+    <option value="variability">Variability by scale</option>
+    <option value="levels">Higher levels</option>
+  </select></label>
+  <input id="search" placeholder="find an item…">
+  <span class="grow"></span><span class="muted">offline · nothing leaves this file</span>
+</header>
+<main>
+  <aside id="list"></aside>
+  <section id="center"><div id="graph"></div><div id="legend"></div></section>
+  <aside id="detail"><div class="muted pad">Click any item in the list or the picture to see what it takes part in, how much it counts over time, when it is present or missing, and where it changes.</div></aside>
+</main>
+<footer>
+  <button id="play" title="play / pause">▶</button>
+  <input id="scrub" type="range" min="0" max="0" value="0">
+  <span id="wlabel"></span>
+  <label><input type="checkbox" id="follow" checked> picture follows the window</label>
+</footer>
+<script>/*PLOTLY*/</script>
+<script>/*CYTOSCAPE*/</script>
+<script>const RUNS = /*DATA*/;</script>
+<script>/*APP*/</script>
+</body></html>

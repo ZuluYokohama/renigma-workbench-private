@@ -1,0 +1,185 @@
+135 INFO: PyInstaller: 6.16.0, contrib hooks: 2026.10
+135 INFO: Python: 3.12.10
+157 INFO: Platform: Windows-11-10.0.26300-SP0
+157 INFO: Python environment: D:\renigma-workbench\.venv
+129 WARNING: Failed to collect submodules for 'webview.platforms.android' because importing 'webview.platforms.android' raised: ModuleNotFoundError: No module named 'jnius'
+D:\renigma-workbench\.venv\Lib\site-packages\cupyx\jit\_interface.py:247: FutureWarning: cupyx.jit.rawkernel is experimental. The interface can change in the future.
+  cupy._util.experimental('cupyx.jit.rawkernel')
+5976 INFO: Module search paths (PYTHONPATH):
+['D:\\renigma-workbench',
+ 'C:\\Users\\DEVn-1\\AppData\\Local\\Programs\\Python\\Python312\\python312.zip',
+ 'C:\\Users\\DEVn-1\\AppData\\Local\\Programs\\Python\\Python312\\DLLs',
+ 'C:\\Users\\DEVn-1\\AppData\\Local\\Programs\\Python\\Python312\\Lib',
+ 'C:\\Users\\DEVn-1\\AppData\\Local\\Programs\\Python\\Python312',
+ 'D:\\renigma-workbench\\.venv',
+ 'D:\\renigma-workbench\\.venv\\Lib\\site-packages',
+ 'D:\\renigma-workbench',
+ 'D:\\renigma-workbench']
+6377 INFO: Appending 'binaries' from .spec
+6377 INFO: Appending 'datas' from .spec
+6522 INFO: checking Analysis
+6686 INFO: Building because excludes changed
+6686 INFO: Looking for Python shared library...
+6686 INFO: Using Python shared library: C:\Users\DEVn-1\AppData\Local\Programs\Python\Python312\python312.dll
+6686 INFO: Running Analysis Analysis-00.toc
+6686 INFO: Target bytecode optimization level: 0
+6686 INFO: Initializing module dependency graph...
+6686 INFO: Initializing module graph hook caches...
+6700 INFO: Analyzing modules for base_library.zip ...
+7769 INFO: Processing standard module hook 'hook-encodings.py' from 'D:\\renigma-workbench\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+9070 INFO: Processing standard module hook 'hook-pickle.py' from 'D:\\renigma-workbench\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+9820 INFO: Processing standard module hook 'hook-heapq.py' from 'D:\\renigma-workbench\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+10160 INFO: Caching module dependency graph...
+10190 INFO: Analyzing D:\renigma-workbench\workbench.py
+10244 INFO: Processing standard module hook 'hook-numpy.py' from 'D:\\renigma-workbench\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+10475 INFO: Processing standard module hook 'hook-platform.py' from 'D:\\renigma-workbench\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+10572 INFO: Processing standard module hook 'hook-sysconfig.py' from 'D:\\renigma-workbench\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+11336 INFO: Processing standard module hook 'hook-difflib.py' from 'D:\\renigma-workbench\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+11491 INFO: Processing standard module hook 'hook-multiprocessing.util.py' from 'D:\\renigma-workbench\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+11554 INFO: Processing standard module hook 'hook-xml.py' from 'D:\\renigma-workbench\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+11711 INFO: Processing standard module hook 'hook-_ctypes.py' from 'D:\\renigma-workbench\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+12217 INFO: Processing standard module hook 'hook-psutil.py' from 'D:\\renigma-workbench\\.venv\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+12578 INFO: Processing pre-safe-import-module hook 'hook-typing_extensions.py' from 'D:\\renigma-workbench\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+12583 INFO: SetuptoolsInfo: initializing cached setuptools info...
+13902 INFO: Processing standard module hook 'hook-setuptools.py' from 'D:\\renigma-workbench\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+13912 INFO: Processing pre-safe-import-module hook 'hook-distutils.py' from 'D:\\renigma-workbench\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+13935 INFO: Processing pre-safe-import-module hook 'hook-jaraco.functools.py' from 'D:\\renigma-workbench\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+13935 INFO: Setuptools: 'jaraco.functools' appears to be a setuptools-vendored copy - creating alias to 'setuptools._vendor.jaraco.functools'!
+13942 INFO: Processing pre-safe-import-module hook 'hook-more_itertools.py' from 'D:\\renigma-workbench\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+13946 INFO: Setuptools: 'more_itertools' appears to be a setuptools-vendored copy - creating alias to 'setuptools._vendor.more_itertools'!
+14045 INFO: Processing standard module hook 'hook-_osx_support.py' from 'D:\\renigma-workbench\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+14058 INFO: Processing pre-safe-import-module hook 'hook-packaging.py' from 'D:\\renigma-workbench\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+14306 INFO: Processing pre-safe-import-module hook 'hook-jaraco.text.py' from 'D:\\renigma-workbench\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+14306 INFO: Setuptools: 'jaraco.text' appears to be a setuptools-vendored copy - creating alias to 'setuptools._vendor.jaraco.text'!
+14316 INFO: Processing standard module hook 'hook-setuptools._vendor.jaraco.text.py' from 'D:\\renigma-workbench\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+14318 INFO: Processing pre-safe-import-module hook 'hook-importlib_resources.py' from 'D:\\renigma-workbench\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+14318 INFO: Processing pre-safe-import-module hook 'hook-jaraco.context.py' from 'D:\\renigma-workbench\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+14318 INFO: Setuptools: 'jaraco.context' appears to be a setuptools-vendored copy - creating alias to 'setuptools._vendor.jaraco.context'!
+14595 INFO: Processing pre-safe-import-module hook 'hook-tomli.py' from 'D:\\renigma-workbench\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+14596 INFO: Setuptools: 'tomli' appears to be a setuptools-vendored copy - creating alias to 'setuptools._vendor.tomli'!
+15092 INFO: Processing pre-safe-import-module hook 'hook-wheel.py' from 'D:\\renigma-workbench\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+15093 INFO: Setuptools: 'wheel' appears to be a setuptools-vendored copy - creating alias to 'setuptools._vendor.wheel'!
+15271 INFO: Processing standard module hook 'hook-scipy.py' from 'D:\\renigma-workbench\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+15919 INFO: Processing standard module hook 'hook-pycparser.py' from 'D:\\renigma-workbench\\.venv\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+16635 INFO: Processing standard module hook 'hook-scipy.linalg.py' from 'D:\\renigma-workbench\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+16743 INFO: Processing standard module hook 'hook-scipy.special._ufuncs.py' from 'D:\\renigma-workbench\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+16852 INFO: Processing standard module hook 'hook-scipy.special._ellip_harm_2.py' from 'D:\\renigma-workbench\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+17149 INFO: Processing standard module hook 'hook-scipy.spatial._ckdtree.py' from 'D:\\renigma-workbench\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+18134 INFO: Processing standard module hook 'hook-scipy.sparse.csgraph.py' from 'D:\\renigma-workbench\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+18466 INFO: Processing standard module hook 'hook-scipy.spatial.transform.rotation.py' from 'D:\\renigma-workbench\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+19307 INFO: Processing standard module hook 'hook-scipy.stats._stats.py' from 'D:\\renigma-workbench\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+21299 INFO: Processing standard module hook 'hook-uvicorn.py' from 'D:\\renigma-workbench\\.venv\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+22300 INFO: Processing standard module hook 'hook-pydantic.py' from 'D:\\renigma-workbench\\.venv\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+22986 INFO: Processing standard module hook 'hook-zoneinfo.py' from 'D:\\renigma-workbench\\.venv\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+23654 INFO: Processing standard module hook 'hook-anyio.py' from 'D:\\renigma-workbench\\.venv\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+24575 INFO: Processing standard module hook 'hook-webview.py' from 'D:\\renigma-workbench\\.venv\\Lib\\site-packages\\webview\\__pyinstaller'
+24884 INFO: Processing pre-safe-import-module hook 'hook-gi.py' from 'D:\\renigma-workbench\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+24986 INFO: Processing standard module hook 'hook-clr.py' from 'D:\\renigma-workbench\\.venv\\Lib\\site-packages\\pythonnet\\_pyinstaller'
+25000 INFO: Processing standard module hook 'hook-clr_loader.py' from 'D:\\renigma-workbench\\.venv\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+25104 INFO: Processing standard module hook 'hook-xml.etree.cElementTree.py' from 'D:\\renigma-workbench\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+25157 INFO: Analyzing hidden import 'backend.engine_ops'
+25188 INFO: Analyzing hidden import 'graphlib'
+25192 INFO: Analyzing hidden import 'uvicorn.loops.auto'
+25194 INFO: Analyzing hidden import 'uvicorn.protocols.http.auto'
+25195 INFO: Analyzing hidden import 'uvicorn.protocols.websockets.auto'
+25196 INFO: Analyzing hidden import 'uvicorn.lifespan.on'
+25200 INFO: Analyzing hidden import 'scipy.signal'
+25521 INFO: Analyzing hidden import 'networkx'
+27166 INFO: Processing standard module hook 'hook-py.py' from 'D:\\renigma-workbench\\.venv\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+36445 INFO: Processing standard module hook 'hook-xml.dom.domreg.py' from 'D:\\renigma-workbench\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+38009 INFO: Analyzing hidden import 'jsonschema'
+38009 INFO: Processing standard module hook 'hook-jsonschema.py' from 'D:\\renigma-workbench\\.venv\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+38206 INFO: Processing standard module hook 'hook-jsonschema_specifications.py' from 'D:\\renigma-workbench\\.venv\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+38250 INFO: Analyzing hidden import 'webview.__pyinstaller'
+38250 INFO: Analyzing hidden import 'webview.__pyinstaller.hook-webview'
+38265 INFO: Processing pre-safe-import-module hook 'hook-importlib_metadata.py' from 'D:\\renigma-workbench\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+38265 INFO: Setuptools: 'importlib_metadata' appears to be a setuptools-vendored copy - creating alias to 'setuptools._vendor.importlib_metadata'!
+38282 INFO: Processing standard module hook 'hook-setuptools._vendor.importlib_metadata.py' from 'D:\\renigma-workbench\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+38301 INFO: Processing pre-safe-import-module hook 'hook-zipp.py' from 'D:\\renigma-workbench\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+38302 INFO: Setuptools: 'zipp' appears to be a setuptools-vendored copy - creating alias to 'setuptools._vendor.zipp'!
+38324 INFO: Processing standard module hook 'hook-win32ctypes.core.py' from 'D:\\renigma-workbench\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+39415 INFO: Analyzing hidden import 'webview._version'
+39415 INFO: Analyzing hidden import 'cupy._core._carray'
+39415 INFO: Analyzing hidden import 'cupy._core._cub_reduction'
+39420 INFO: Analyzing hidden import 'cupy._core._fusion_kernel'
+39420 INFO: Analyzing hidden import 'cupy._core._fusion_op'
+39428 INFO: Analyzing hidden import 'cupy._core._fusion_optimization'
+39431 INFO: Analyzing hidden import 'cupy._core._fusion_trace'
+39431 INFO: Analyzing hidden import 'cupy._core._routines_sorting'
+39431 INFO: Analyzing hidden import 'cupy._core._ufuncs'
+39432 INFO: Analyzing hidden import 'cupy._core.flags'
+39432 INFO: Analyzing hidden import 'cupy._core.new_fusion'
+39432 INFO: Analyzing hidden import 'cupy._core.numpy_allocator'
+39432 INFO: Analyzing hidden import 'cupy.cuda.cutensor'
+39433 INFO: Analyzing hidden import 'cupy.cuda.nccl'
+39434 INFO: Analyzing hidden import 'cupy.cuda.nvtx'
+39434 INFO: Analyzing hidden import 'cupy.testing'
+39542 INFO: Analyzing hidden import 'cupy.testing._condition'
+39543 INFO: Analyzing hidden import 'cupy.testing._hypothesis'
+39548 INFO: Analyzing hidden import 'cupy.testing._protocol_helpers'
+39549 INFO: Analyzing hidden import 'cupy_backends.cuda._softlink'
+39549 INFO: Analyzing hidden import 'cupy_backends.cuda.api._driver_enum'
+39549 INFO: Analyzing hidden import 'cupy_backends.cuda.api._runtime_enum'
+39549 INFO: Analyzing hidden import 'cupy_backends.cuda.stream'
+39549 INFO: Analyzing hidden import 'cupyx._texture'
+39554 INFO: Analyzing hidden import 'cupyx.distributed'
+39590 INFO: Analyzing hidden import 'cupyx.distributed.array'
+39646 INFO: Analyzing hidden import 'cupyx.scipy._lib'
+39646 INFO: Analyzing hidden import 'cupyx.scipy._lib._util'
+39646 INFO: Analyzing hidden import 'cupyx.scipy.interpolate'
+39864 INFO: Analyzing hidden import 'cupyx.scipy.linalg'
+39888 INFO: Analyzing hidden import 'cupyx.scipy.ndimage'
+40035 INFO: Analyzing hidden import 'cupyx.scipy.signal'
+40323 INFO: Analyzing hidden import 'cupyx.scipy.sparse.csgraph'
+40325 INFO: Analyzing hidden import 'cupyx.scipy.stats'
+40365 INFO: Analyzing hidden import 'cupyx.signal'
+40379 INFO: Analyzing hidden import 'cupyx.tools'
+40384 INFO: Analyzing hidden import 'cupyx.tools._generate_wheel_metadata'
+40386 INFO: Analyzing hidden import 'cupyx.tools._hipsparse_stub_mapper'
+40392 INFO: Analyzing hidden import 'cupyx.tools.install_library'
+40400 INFO: Analyzing hidden import 'cuda.pathfinder._optional_cuda_import'
+40401 INFO: Analyzing hidden import 'pythonnet._pyinstaller'
+40402 INFO: Analyzing hidden import 'pythonnet._pyinstaller.hook-clr'
+40403 INFO: Processing module hooks (post-graph stage)...
+40531 WARNING: Hidden import "pycparser.lextab" not found!
+40531 WARNING: Hidden import "pycparser.yacctab" not found!
+40650 WARNING: Hidden import "tzdata" not found!
+40696 WARNING: Hidden import "scipy.special._cdflib" not found!
+40779 INFO: Performing binary vs. data reclassification (5849 entries)
+41179 INFO: Looking for ctypes DLLs
+41379 INFO: Analyzing run-time hooks ...
+41392 INFO: Including run-time hook 'pyi_rth_inspect.py' from 'D:\\renigma-workbench\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+41394 INFO: Including run-time hook 'pyi_rth_multiprocessing.py' from 'D:\\renigma-workbench\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+41395 INFO: Including run-time hook 'pyi_rth_pkgutil.py' from 'D:\\renigma-workbench\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+41397 INFO: Including run-time hook 'pyi_rth_setuptools.py' from 'D:\\renigma-workbench\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+41593 INFO: Creating base_library.zip...
+41610 INFO: Looking for dynamic libraries
+D:\renigma-workbench\.venv\Lib\site-packages\cupyx\jit\_interface.py:247: FutureWarning: cupyx.jit.rawkernel is experimental. The interface can change in the future.
+  cupy._util.experimental('cupyx.jit.rawkernel')
+44677 INFO: Extra DLL search directories (AddDllDirectory): ['D:\\renigma-workbench\\.venv\\Lib\\site-packages\\numpy.libs', 'C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v13.5\\bin', 'C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v13.5\\bin\\x64', 'D:\\renigma-workbench\\.venv\\Lib\\site-packages\\scipy.libs']
+44677 INFO: Extra DLL search directories (PATH): []
+46767 WARNING: Library not found: could not resolve 'cuTENSORMg.dll', dependency of 'D:\\renigma-workbench\\.venv\\Lib\\site-packages\\cupy_backends\\cuda\\libs\\cutensor.cp312-win_amd64.pyd'.
+46768 WARNING: Library not found: could not resolve 'cuTENSOR.dll', dependency of 'D:\\renigma-workbench\\.venv\\Lib\\site-packages\\cupy_backends\\cuda\\libs\\cutensor.cp312-win_amd64.pyd'.
+46872 INFO: Warnings written to D:\renigma-workbench\.cache\freeze\package\warn-package.txt
+47094 INFO: Graph cross-reference written to D:\renigma-workbench\.cache\freeze\package\xref-package.html
+47379 INFO: checking PYZ
+47432 INFO: checking PKG
+47439 INFO: Building because toc changed
+47439 INFO: Building PKG (CArchive) RenigmaWorkbench.pkg
+47467 INFO: Building PKG (CArchive) RenigmaWorkbench.pkg completed successfully.
+47468 INFO: Bootloader D:\renigma-workbench\.venv\Lib\site-packages\PyInstaller\bootloader\Windows-64bit-intel\run.exe
+47468 INFO: checking EXE
+47477 INFO: Building because toc changed
+47477 INFO: Building EXE from EXE-00.toc
+47478 INFO: Copying bootloader EXE to D:\renigma-workbench\.cache\freeze\package\RenigmaWorkbench.exe
+47515 INFO: Copying icon to EXE
+47551 INFO: Copying 0 resources to EXE
+47551 INFO: Embedding manifest in EXE
+47586 INFO: Appending PKG archive to EXE
+47648 INFO: Fixing EXE headers
+47930 INFO: Building EXE from EXE-00.toc completed successfully.
+48022 INFO: checking COLLECT
+48095 INFO: Removing dir D:\renigma-workbench\dist\RenigmaWorkbench
+48743 INFO: Building COLLECT COLLECT-00.toc
+51806 INFO: Building COLLECT COLLECT-00.toc completed successfully.
+51922 INFO: Build complete! The results are available in: D:\renigma-workbench\dist

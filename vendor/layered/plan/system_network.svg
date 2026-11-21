@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1580" height="800" viewBox="0 0 1580 800" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3c4043"/></marker></defs>
+<rect width="1580" height="800" fill="#ffffff"/>
+<text x="20" y="26" font-size="18" font-weight="700" fill="#202124">Network engine: how input becomes output</text>
+<line x1="300.0" y1="158" x2="300.0" y2="250" stroke="#9aa0a6" stroke-dasharray="2 4"/>
+<line x1="495.0" y1="158" x2="495.0" y2="250" stroke="#9aa0a6" stroke-dasharray="2 4"/>
+<line x1="690.0" y1="158" x2="690.0" y2="250" stroke="#9aa0a6" stroke-dasharray="2 4"/>
+<line x1="885.0" y1="158" x2="885.0" y2="250" stroke="#9aa0a6" stroke-dasharray="2 4"/>
+<line x1="1080.0" y1="158" x2="1080.0" y2="250" stroke="#9aa0a6" stroke-dasharray="2 4"/>
+<line x1="1275.0" y1="158" x2="1275.0" y2="250" stroke="#9aa0a6" stroke-dasharray="2 4"/>
+<line x1="1470.0" y1="158" x2="1470.0" y2="250" stroke="#9aa0a6" stroke-dasharray="2 4"/>
+<path d="M190,292.0 L215,292.0" fill="none" stroke="#3c4043" stroke-width="2" marker-end="url(#ar)"/>
+<path d="M385,292.0 L410,292.0" fill="none" stroke="#3c4043" stroke-width="2" marker-end="url(#ar)"/>
+<path d="M580,292.0 L605,292.0" fill="none" stroke="#3c4043" stroke-width="2" marker-end="url(#ar)"/>
+<path d="M775,292.0 L800,292.0" fill="none" stroke="#3c4043" stroke-width="2" marker-end="url(#ar)"/>
+<path d="M970,292.0 L995,292.0" fill="none" stroke="#3c4043" stroke-width="2" marker-end="url(#ar)"/>
+<path d="M1165,292.0 L1190,292.0" fill="none" stroke="#3c4043" stroke-width="2" marker-end="url(#ar)"/>
+<path d="M1360,292.0 L1385,292.0" fill="none" stroke="#3c4043" stroke-width="2" marker-end="url(#ar)"/>
+<path d="M1080.0,334 L1080.0,560" fill="none" stroke="#3c4043" stroke-width="2" marker-end="url(#ar)"/>
+<text x="1088.0" y="447.0" font-size="12" fill="#3c4043" text-anchor="middle">run result</text>
+<path d="M1165,602.0 L1190,602.0" fill="none" stroke="#3c4043" stroke-width="2" marker-end="url(#ar)"/>
+<path d="M1360,602.0 L1385,602.0" fill="none" stroke="#3c4043" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#ar)"/>
+<path d="M1275.0,334 C1275.0,452.0 1215.0,452.0 970,452.0" fill="none" stroke="#c5221f" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#ar)"/>
+<text x="1182.5" y="444.0" font-size="12" fill="#c5221f" text-anchor="middle">feedback</text>
+<path d="M800,452.0 C690.0,452.0 690.0,452.0 690.0,334" fill="none" stroke="#c5221f" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#ar)"/>
+<path d="M495.0,560 L690.0,334" fill="none" stroke="#3c4043" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#ar)"/>
+<text x="503.0" y="447.0" font-size="12" fill="#3c4043" text-anchor="middle">swap in later</text>
+<path d="M885.0,334 L690.0,560" fill="none" stroke="#3c4043" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#ar)"/>
+<rect x="215" y="40" width="1340" height="46" rx="10" fill="#e8f0fe" stroke="#1a73e8" stroke-width="2"/>
+<text x="229" y="59" font-size="14" font-weight="700" fill="#202124">Network contract bus (versioned, SemVer)</text>
+<text x="229" y="77" font-size="12" fill="#3c4043">one shared schema + the 5 states: ABSENT, GATED_OFF, ACTIVE, OUT_OF_RANGE, REFUSED</text>
+<text x="1541" y="59" font-size="11" font-weight="700" fill="#1a73e8" text-anchor="end">DESIGNED · P3</text>
+<rect x="215" y="112" width="1340" height="46" rx="10" fill="#fef7e0" stroke="#e37400" stroke-width="2"/>
+<text x="229" y="131" font-size="14" font-weight="700" fill="#202124">Precision &amp; provenance lane</text>
+<text x="229" y="149" font-size="12" fill="#3c4043">float64 reference, error bounds, bit-depth and source hashes ride along every hop</text>
+<text x="1541" y="131" font-size="11" font-weight="700" fill="#e37400" text-anchor="end">IDEA · P4</text>
+<rect x="20" y="250" width="170" height="84" rx="10" fill="#f1f3f4" stroke="#5f6368" stroke-width="2"/>
+<text x="30" y="270" font-size="14" font-weight="700" fill="#202124">Data in</text>
+<text x="30" y="289" font-size="12" fill="#3c4043">files, logs, streams</text>
+<text x="30" y="305" font-size="12" fill="#3c4043">from any field</text>
+<text x="30" y="324" font-size="11" font-weight="700" fill="#5f6368">INPUT</text>
+<rect x="215" y="250" width="170" height="84" rx="10" fill="#e6f4ea" stroke="#1e8e3e" stroke-width="2"/>
+<text x="225" y="270" font-size="14" font-weight="700" fill="#202124">Intake (M1)</text>
+<text x="225" y="289" font-size="12" fill="#3c4043">parse, units, gaps</text>
+<text x="225" y="305" font-size="12" fill="#3c4043">absent stays absent</text>
+<text x="225" y="324" font-size="11" font-weight="700" fill="#1e8e3e">BUILT · H2</text>
+<rect x="410" y="250" width="170" height="84" rx="10" fill="#e6f4ea" stroke="#1e8e3e" stroke-width="2"/>
+<text x="420" y="270" font-size="14" font-weight="700" fill="#202124">Index &amp; weights (M2)</text>
+<text x="420" y="289" font-size="12" fill="#3c4043">time / progress index</text>
+<text x="420" y="305" font-size="12" fill="#3c4043">value -&gt; share of range</text>
+<text x="420" y="324" font-size="11" font-weight="700" fill="#1e8e3e">BUILT · H2</text>
+<rect x="605" y="250" width="170" height="84" rx="10" fill="#e6f4ea" stroke="#1e8e3e" stroke-width="2"/>
+<text x="615" y="270" font-size="14" font-weight="700" fill="#202124">Relations (M3)</text>
+<text x="615" y="289" font-size="12" fill="#3c4043">kernel: what moves</text>
+<text x="615" y="305" font-size="12" fill="#3c4043">together; 15/15 checks</text>
+<text x="615" y="324" font-size="11" font-weight="700" fill="#1e8e3e">BUILT · H1</text>
+<rect x="800" y="250" width="170" height="84" rx="10" fill="#e6f4ea" stroke="#1e8e3e" stroke-width="2"/>
+<text x="810" y="270" font-size="14" font-weight="700" fill="#202124">Multiscale (M4)</text>
+<text x="810" y="289" font-size="12" fill="#3c4043">short vs long stretches</text>
+<text x="810" y="305" font-size="12" fill="#3c4043">character of each signal</text>
+<text x="810" y="324" font-size="11" font-weight="700" fill="#1e8e3e">BUILT · H1</text>
+<rect x="995" y="250" width="170" height="84" rx="10" fill="#e6f4ea" stroke="#1e8e3e" stroke-width="2"/>
+<text x="1005" y="270" font-size="14" font-weight="700" fill="#202124">Dynamics &amp; state (M5)</text>
+<text x="1005" y="289" font-size="12" fill="#3c4043">links form, fade, break</text>
+<text x="1005" y="305" font-size="12" fill="#3c4043">change finder untuned</text>
+<text x="1005" y="324" font-size="11" font-weight="700" fill="#1e8e3e">BUILT · P1 P2</text>
+<rect x="1190" y="250" width="170" height="84" rx="10" fill="#e8f0fe" stroke="#1a73e8" stroke-width="2"/>
+<text x="1200" y="270" font-size="14" font-weight="700" fill="#202124">Telemetry out (M7)</text>
+<text x="1200" y="289" font-size="12" fill="#3c4043">weights, states, events</text>
+<text x="1200" y="305" font-size="12" fill="#3c4043">Arrow IPC / MCAP</text>
+<text x="1200" y="324" font-size="11" font-weight="700" fill="#1a73e8">DESIGNED · P5</text>
+<rect x="1385" y="250" width="170" height="84" rx="10" fill="#e6f4ea" stroke="#1e8e3e" stroke-width="2"/>
+<text x="1395" y="270" font-size="14" font-weight="700" fill="#202124">Viewer &amp; listeners</text>
+<text x="1395" y="289" font-size="12" fill="#3c4043">live readers of the</text>
+<text x="1395" y="305" font-size="12" fill="#3c4043">telemetry stream</text>
+<text x="1395" y="324" font-size="11" font-weight="700" fill="#1e8e3e">BUILT · H2</text>
+<rect x="800" y="410" width="170" height="84" rx="10" fill="#fef7e0" stroke="#e37400" stroke-width="2"/>
+<text x="810" y="430" font-size="14" font-weight="700" fill="#202124">Two-view alignment</text>
+<text x="810" y="449" font-size="12" fill="#3c4043">memory vs surface</text>
+<text x="810" y="465" font-size="12" fill="#3c4043">network, drift</text>
+<text x="810" y="484" font-size="11" font-weight="700" fill="#e37400">IDEA · P6</text>
+<rect x="995" y="560" width="170" height="84" rx="10" fill="#fef7e0" stroke="#e37400" stroke-width="2"/>
+<text x="1005" y="580" font-size="14" font-weight="700" fill="#202124">Security</text>
+<text x="1005" y="599" font-size="12" fill="#3c4043">sign, encrypt, rotate</text>
+<text x="1005" y="615" font-size="12" fill="#3c4043">keys (NIST 800-57)</text>
+<text x="1005" y="634" font-size="11" font-weight="700" fill="#e37400">IDEA · P7</text>
+<rect x="1190" y="560" width="170" height="84" rx="10" fill="#e6f4ea" stroke="#1e8e3e" stroke-width="2"/>
+<text x="1200" y="580" font-size="14" font-weight="700" fill="#202124">Export &amp; API (M8)</text>
+<text x="1200" y="599" font-size="12" fill="#3c4043">.netpkg, API v0 built</text>
+<text x="1200" y="615" font-size="12" fill="#3c4043">stable v1 designed</text>
+<text x="1200" y="634" font-size="11" font-weight="700" fill="#1e8e3e">BUILT · P8</text>
+<rect x="1385" y="560" width="170" height="84" rx="10" fill="#fef7e0" stroke="#e37400" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="1395" y="580" font-size="14" font-weight="700" fill="#202124">Model handoff</text>
+<text x="1395" y="599" font-size="12" fill="#3c4043">graph / language</text>
+<text x="1395" y="615" font-size="12" fill="#3c4043">model reads the package</text>
+<text x="1395" y="634" font-size="11" font-weight="700" fill="#e37400">IDEA · L2</text>
+<rect x="410" y="560" width="170" height="84" rx="10" fill="#e8f0fe" stroke="#1a73e8" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="420" y="580" font-size="14" font-weight="700" fill="#202124">Future C core</text>
+<text x="420" y="599" font-size="12" fill="#3c4043">same contract,</text>
+<text x="420" y="615" font-size="12" fill="#3c4043">faster kernel</text>
+<text x="420" y="634" font-size="11" font-weight="700" fill="#1a73e8">DESIGNED · L1</text>
+<rect x="605" y="560" width="170" height="84" rx="10" fill="#fef7e0" stroke="#e37400" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="615" y="580" font-size="14" font-weight="700" fill="#202124">Spectral view</text>
+<text x="615" y="599" font-size="12" fill="#3c4043">single-band picture</text>
+<text x="615" y="615" font-size="12" fill="#3c4043">(a representation)</text>
+<text x="615" y="634" font-size="11" font-weight="700" fill="#e37400">IDEA · R1</text>
+<text x="20" y="700" font-size="13" font-weight="700" fill="#202124">Key</text>
+<rect x="70" y="686" width="22" height="16" rx="3" fill="#e6f4ea" stroke="#1e8e3e" stroke-width="2"/>
+<text x="100" y="700" font-size="12" fill="#202124">BUILT: code + tests in network-engine/</text>
+<rect x="370" y="686" width="22" height="16" rx="3" fill="#e8f0fe" stroke="#1a73e8" stroke-width="2"/>
+<text x="400" y="700" font-size="12" fill="#202124">DESIGNED: written down, not coded</text>
+<rect x="670" y="686" width="22" height="16" rx="3" fill="#fef7e0" stroke="#e37400" stroke-width="2"/>
+<text x="700" y="700" font-size="12" fill="#202124">IDEA: direction only</text>
+<line x1="970" y1="695" x2="1010" y2="695" stroke="#3c4043" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="1018" y="700" font-size="12" fill="#202124">later / optional path</text>
+<line x1="1200" y1="695" x2="1240" y2="695" stroke="#c5221f" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="1248" y="700" font-size="12" fill="#202124">feedback loop</text>
+<text x="20" y="734" font-size="12" fill="#5f6368">Labels after the dot are phase IDs from phases.json. Dotted taps: every module reads and writes through the contract bus. Confidential, Blake Jones.</text>
+</svg>

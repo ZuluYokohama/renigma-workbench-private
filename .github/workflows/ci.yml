@@ -1,0 +1,76 @@
+name: Windows CPU and source verification
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: workbench-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  windows-cpu:
+    if: github.event.repository.private == true
+    runs-on: windows-2022
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: pwsh
+    env:
+      CUDA_VISIBLE_DEVICES: '-1'
+      WORKBENCH_REQUIRE_GPU: '0'
+      PYTHONNOUSERSITE: '1'
+      PLAYWRIGHT_BROWSERS_PATH: ${{ github.workspace }}/.cache/playwright
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12.10'
+          architecture: x64
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24.22.1'
+          package-manager-cache: false
+      - name: Install pinned pnpm
+        run: |
+          npm install --global pnpm@11.25.0 --ignore-scripts
+          if ($LASTEXITCODE -ne 0) { throw 'pnpm installation failed' }
+      - name: Build native CPU engines and interface
+        run: ./scripts/build.ps1 -Python python -SkipTests
+      - name: Run isolated regressions and locked research criteria
+        run: |
+          ./.venv/Scripts/python.exe -B scripts/ci/checks.py --output .cache/ci/checks
+          if ($LASTEXITCODE -ne 0) { throw 'Regression qualification failed' }
+      - name: Install browser used by GUI tests
+        run: |
+          ./.venv/Scripts/python.exe -m playwright install chromium
+          if ($LASTEXITCODE -ne 0) { throw 'Browser installation failed' }
+      - name: Exercise the offline GUI and all CPU workflows
+        run: |
+          ./.venv/Scripts/python.exe -B scripts/ci/ui_smoke.py --output .cache/ci/browser
+          if ($LASTEXITCODE -ne 0) { throw 'Browser qualification failed' }
+      - name: Build and verify context hypergraph
+        run: |
+          ./.venv/Scripts/python.exe -B -m verification.hypergraph build --root . --output .cache/ci/context-hypergraph.json
+          if ($LASTEXITCODE -ne 0) { throw 'Context graph build failed' }
+          ./.venv/Scripts/python.exe -B -m verification.hypergraph verify --root . --document .cache/ci/context-hypergraph.json
+          if ($LASTEXITCODE -ne 0) { throw 'Context graph verification failed' }
+      - name: Retain private verification evidence
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: windows-cpu-evidence-${{ github.sha }}
+          path: |
+            .cache/ci/
+            evidence/workbench-tests.xml
+          include-hidden-files: true
+          retention-days: 14
+          if-no-files-found: error

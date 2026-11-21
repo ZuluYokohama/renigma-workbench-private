@@ -1,0 +1,158 @@
+[
+  {
+    "component": "renigma",
+    "path": "python/renigma_sdk.py",
+    "archive_sha256": "c80bfa1e9ef41161c455e72e72663ecdf7d16a578adee54d5414b2d40af6f6d4",
+    "current_sha256": "c4e8c092317df5dd2b9dd0689ff2733b5777823d773e149911265b5dfa6734f0"
+  },
+  {
+    "component": "layered",
+    "path": "private/criteria/core/CRITERIA_LOCK.txt",
+    "archive_sha256": null,
+    "current_sha256": "cc034faf39b04faa55bf74bcba2076dedbdf89e03b59b339490a745665117862"
+  },
+  {
+    "component": "layered",
+    "path": "private/criteria/core/PREREGISTERED_CRITERIA.json",
+    "archive_sha256": null,
+    "current_sha256": "55311ab8ed304455fb5c24fef3661e573137d48624fed82ec6efed0614c4cb55"
+  },
+  {
+    "component": "layered",
+    "path": "private/criteria/core/PREREGISTERED_CRITERIA_ADDENDUM_dynamics.json",
+    "archive_sha256": null,
+    "current_sha256": "f58f411ac0bdb9bfa8c1ddbfa1cc74af30e09f53ad622ab7055b173b633a0f8e"
+  },
+  {
+    "component": "layered",
+    "path": "private/criteria/core/PREREGISTERED_CRITERIA_ADDENDUM_intervals.json",
+    "archive_sha256": null,
+    "current_sha256": "de4a545cd781942c9a02f802aadfa0eb3a126338786b3b05be48348864c03f03"
+  },
+  {
+    "component": "layered",
+    "path": "private/criteria/core/PREREGISTERED_CRITERIA_ADDENDUM_relations.json",
+    "archive_sha256": null,
+    "current_sha256": "b430e1bb760c1280f0d136dd1fff1d1c3fadf3bd08860824e0dd97ebc0c99dc8"
+  },
+  {
+    "component": "layered",
+    "path": "private/criteria/core/PREREGISTERED_CRITERIA_ADDENDUM_relation_nodes.json",
+    "archive_sha256": null,
+    "current_sha256": "c6aecb7131e0bdc4776a692738d7e39f1ab3a97bb3d325c6586a062365ac0474"
+  },
+  {
+    "component": "layered",
+    "path": "private/criteria/core/PREREGISTERED_CRITERIA_ADDENDUM_weights_multiscale.json",
+    "archive_sha256": null,
+    "current_sha256": "4876270dd9804e9e6b9ffad41a5e31f7d07c7d3d73451bfd3d489b29df437d1f"
+  },
+  {
+    "component": "layered",
+    "path": "private/criteria/kernel/KERNEL_CRITERIA.json",
+    "archive_sha256": null,
+    "current_sha256": "0c2a839abc87b095a1ec3b07fadbdde90a805e0f941deeca9adb6e8c7368a51e"
+  },
+  {
+    "component": "layered",
+    "path": "private/criteria/kernel/KERNEL_CRITERIA_ADDENDUM_availability.json",
+    "archive_sha256": null,
+    "current_sha256": "e83a13b973443bb1efb7620280e2cf4b97bf6354c5c4aa41d06da9f5dd50ecb7"
+  },
+  {
+    "component": "layered",
+    "path": "private/criteria/kernel/KERNEL_CRITERIA_LOCK.original.txt",
+    "archive_sha256": null,
+    "current_sha256": "45a7189dddac23f1b49fba39815c7354af85bf371ea3e52335892f3bb1042313"
+  },
+  {
+    "component": "layered",
+    "path": "private/criteria/kernel/KERNEL_CRITERIA_LOCK.txt",
+    "archive_sha256": null,
+    "current_sha256": "f2fd7c83c2c4e5ac7f331170e1927983d591771a81337adb5c0dbd111c3fd948"
+  },
+  {
+    "component": "layered",
+    "path": "src/network_engine/dynamics.py",
+    "archive_sha256": "77dde8375cc35dff2984a1803ad58fdaa605b6e51806217b0b9c8808225d2ce6",
+    "current_sha256": "048ab088d19bca5e205bb2f0b32faf3003fc7195adfe0fdc74032a5dc9b8525d"
+  },
+  {
+    "component": "layered",
+    "path": "src/network_engine/multiscale.py",
+    "archive_sha256": "1f5c6abf8f64f286c2daa73fd812fda1673011b3dee2168da1401b1bcdc3d538",
+    "current_sha256": "be33020949c62572d4bcfebde7c88389bf866b3a8d2cb5f7613cd002bef9df23"
+  },
+  {
+    "component": "analysis",
+    "path": ".pytest_cache/.gitignore",
+    "archive_sha256": null,
+    "current_sha256": "e7c6bb30148cf667606dcd63e7ca77acaa3cfb0c8303bf09e6419e1e1669dc6d"
+  },
+  {
+    "component": "analysis",
+    "path": ".pytest_cache/CACHEDIR.TAG",
+    "archive_sha256": null,
+    "current_sha256": "37dc88ef9a0abeddbe81053a6dd8fdfb13afb613045ea1eb4a5c815a74a3bde4"
+  },
+  {
+    "component": "analysis",
+    "path": ".pytest_cache/README.md",
+    "archive_sha256": null,
+    "current_sha256": "420e808d79a6c25d3cda0af33bc4782314a14949866682c68ce8149e89b66b70"
+  },
+  {
+    "component": "analysis",
+    "path": "network_engine/__main__.py",
+    "archive_sha256": null,
+    "current_sha256": "f4f8579a47e55366bd367993fc4270ff101c99efbe983aaa1e7f73e2b2c88815"
+  },
+  {
+    "component": "analysis",
+    "path": "network_gui/reeves_demo.py",
+    "archive_sha256": null,
+    "current_sha256": "ff4bc44da25be494c9ce96ab5a71025dd3cee2e49d2d6ebeecf94d158bd21d70"
+  },
+  {
+    "component": "analysis",
+    "path": "network_gui/tk_desktop.py",
+    "archive_sha256": "6f8c0c6cfdb4a6b3af3167c8d8fc257d6249832d4691b5ab7a5d20583804aea8",
+    "current_sha256": "32e7382440b6080a9362faf7bcd09642a53946b9b111695cec7938d865c48d36"
+  },
+  {
+    "component": "analysis",
+    "path": "network_gui/web_bridge.py",
+    "archive_sha256": "fa156d4d105aa710d6b0d76483c67cec66813f8099180b87961e2aa0d45ed91e",
+    "current_sha256": "558c14ccf8b73e84c7e79758fecceca6507e7508424377337ccc7cca36d58eb0"
+  },
+  {
+    "component": "analysis",
+    "path": ".pytest_cache/v/cache/lastfailed",
+    "archive_sha256": null,
+    "current_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+  },
+  {
+    "component": "analysis",
+    "path": ".pytest_cache/v/cache/nodeids",
+    "archive_sha256": null,
+    "current_sha256": "1712a365e508f2fa62c2cee2d6e4e9fe01a13549e59dadce1228d7cbb5fe55c3"
+  },
+  {
+    "component": "analysis",
+    "path": ".pytest_cache/v/cache/stepwise",
+    "archive_sha256": null,
+    "current_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "component": "analysis",
+    "path": "network_engine/affinity/precision.py",
+    "archive_sha256": "1a120255d657e9c889b9f1e090904967d93e1f11dcf91874e700a7d0a5cb6bd4",
+    "current_sha256": "be4e429292bd00f28f261fcf127031d7ccfa7aeb6c69666a4f1103b354b0a773"
+  },
+  {
+    "component": "analysis",
+    "path": "network_gui/controllers/loader.py",
+    "archive_sha256": "0070eb08e504298e3ee056596c46422289ea43db7d5db7644a1aa52a7ab15d9c",
+    "current_sha256": "5e3228757d15cd04f8a274e41948b0596296182e78375f5d6072d29151d80a9c"
+  }
+]

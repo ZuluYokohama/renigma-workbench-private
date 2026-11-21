@@ -1,0 +1,13 @@
+{
+  "title": "Addendum 2 after design steer (interval-first core: events, interval matrices, ISI statistics). Written and locked BEFORE any test run.",
+  "data_policy": "SYNTHETIC only, fixed seeds.",
+  "design_note": "Event times are quantized to int64 ticks of a declared resolution (default 1e-9 s). Intervals are integer tick differences, so integer-tick shifts are exactly invariant; real-valued shifts of raw float times can move a quantized time by at most 1 tick.",
+  "criteria": {
+    "C20a_shift_exact": "Shifting all event ticks by an integer number of ticks (+1234567890123): interval matrices (pairs and tick values), event-graph edges and weights, ISI statistics, and mark-consistency energy are bitwise identical.",
+    "C20b_shift_float": "Shifting raw float sample times by c = 1234.5678 s before event extraction: every interval differs by <= 1 tick; event-graph edge set identical; ISI statistics (CV, burstiness, LV) within 1e-6 relative.",
+    "C21_rescale": "Rescaling raw float times by a = 2.0 (window scaled by a): every interval satisfies |D' - a*D| <= 2 ticks; edge set identical; with default kernel timescale (median ISI) edge weights within 1e-6 absolute; CV, burstiness, LV within 1e-6 relative.",
+    "C22_interval_matrix_correct": "On 3 random event sets (n=500 each, seed fixed), sparse interval matrix entries equal brute-force O(n^2) enumeration of pairs with 0 < D <= W (causal mode) and |D| <= W, i != j (symmetric mode): identical pair sets and values.",
+    "C23_isi_statistics_SYNTHETIC": "Poisson process (rate 10/s, n=20000): |CV-1| < 0.03, |B| < 0.02, |LV-1| < 0.05. Strictly periodic events: CV < 1e-6 and |B+1| < 1e-6. Alternating short/long ISI process (0.01 s, 1.0 s, with n=2000): B > 0.3 and LV > 1.5.",
+    "C24_crossing_events": "Threshold-crossing events of sin(2 pi f t), f = 1.3 Hz, sampled irregularly (dt in [0.5, 1.5] ms) over 10 s: number of up-crossings of level 0 equals 13; crossing times within 1e-6 s of k/f (linear interpolation error bound for this sampling)."
+  }
+}

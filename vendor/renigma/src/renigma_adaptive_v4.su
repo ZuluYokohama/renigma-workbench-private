@@ -1,0 +1,10 @@
+src/renigma_adaptive_v4.c:76:13:rn_hyper_mul4	8	static
+src/renigma_adaptive_v4.c:90:13:rn_hyper_mul8	224	static
+src/renigma_adaptive_v4.c:104:13:rn_hyper_mul16	416	static
+src/renigma_adaptive_v4.c:118:13:rn_hyper_mul32	832	static
+src/renigma_adaptive_v4.c:288:8:renigma_ctx_sizeof	8	static
+src/renigma_adaptive_v4.c:292:6:renigma_default_objective	8	static
+src/renigma_adaptive_v4.c:325:9:renigma_engine_init	32	static
+src/renigma_adaptive_v4.c:372:9:renigma_engine_step	8448	dynamic,bounded
+src/renigma_adaptive_v4.c:823:9:renigma_run_walkforward_ex	38880	dynamic,bounded
+src/renigma_adaptive_v4.c:965:9:renigma_run_walkforward	32	dynamic,bounded

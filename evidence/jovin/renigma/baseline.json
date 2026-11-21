@@ -1,0 +1,148 @@
+{
+  "status": "enrolled",
+  "passed": false,
+  "acceptance_status": "blocked",
+  "gates": [
+    {
+      "id": "inventory",
+      "status": "passed",
+      "reason": "All scoped files are hashed and assigned."
+    },
+    {
+      "id": "native_cpu",
+      "status": "blocked",
+      "reason": "No valid native CPU result receipt was supplied for the current source snapshot."
+    },
+    {
+      "id": "python_ffi",
+      "status": "blocked",
+      "reason": "No current native FFI result was supplied; static Python analysis cannot verify the ABI."
+    }
+  ],
+  "execution_layers": [
+    [
+      "native_c_inputs"
+    ],
+    [
+      "python_inputs"
+    ],
+    [
+      "native_build"
+    ]
+  ],
+  "project_id": "renigma-workbench-renigma-native",
+  "source_manifest_sha256": "65d853fd63b1a1417bb92108e394419500cd2fc2497363aff084d1579c6ebbfa",
+  "receipt_id": "20261120T230322Z-7d9e115efcd3",
+  "receipt_sha256": "e7cd8db27d3c84de55b0eecc744a20a831c538c8fba98d0bafacfecb970211a8",
+  "file_count": 15,
+  "snapshot": {
+    "files": [
+      {
+        "path": "CMakeLists.txt",
+        "sha256": "2d3ee871aee42869a1aa1e453412170f36e5f3d21a871806ad59e411decf10e1",
+        "bytes": 694,
+        "partition": "native_build",
+        "language": "build"
+      },
+      {
+        "path": "check_renigma_ffi.py",
+        "sha256": "129a5a85497bd9e7cc4d2babfcea6386dbf32adf2b755b0a1410ed81786cbf49",
+        "bytes": 1398,
+        "partition": "python_inputs",
+        "language": "python"
+      },
+      {
+        "path": "include/orbitlock_cislunar_v6.h",
+        "sha256": "b023ae3c4d6f043b07bfeac87d5a2dacd970770a8c36f0720de8574882ea7719",
+        "bytes": 5165,
+        "partition": "native_c_inputs",
+        "language": "cpp"
+      },
+      {
+        "path": "include/renigma_adaptive_v4.h",
+        "sha256": "856d0d9c733895fd48fd92e28aac1437f4c919c4ab7ee01bf62d655734468d16",
+        "bytes": 7093,
+        "partition": "native_c_inputs",
+        "language": "cpp"
+      },
+      {
+        "path": "include/veriseam_gate_v3.h",
+        "sha256": "650f45eb55c76035872f634f1db76b6ae08f91d57c5030a51fcbc95df1125127",
+        "bytes": 3731,
+        "partition": "native_c_inputs",
+        "language": "cpp"
+      },
+      {
+        "path": "native_plan.json",
+        "sha256": "f2990a48b879eb0bfa6a85757cef571ee612538b83c410dfa98c5e9636f07727",
+        "bytes": 879,
+        "partition": "native_build",
+        "language": "build"
+      },
+      {
+        "path": "renigma.def",
+        "sha256": "636f641abe3bbaf29e92e37cfa4c2c977d60134b0481fc586ed02e0e3bdc9446",
+        "bytes": 418,
+        "partition": "native_build",
+        "language": "build"
+      },
+      {
+        "path": "sdk/renigma_sdk.py",
+        "sha256": "c4e8c092317df5dd2b9dd0689ff2733b5777823d773e149911265b5dfa6734f0",
+        "bytes": 17522,
+        "partition": "python_inputs",
+        "language": "python"
+      },
+      {
+        "path": "sdk/veriseam_sdk.py",
+        "sha256": "b3a42273d9f4fffd2caefbe1123a8adcbd2626332590fa9e07989bed28ddb266",
+        "bytes": 15359,
+        "partition": "python_inputs",
+        "language": "python"
+      },
+      {
+        "path": "source_hashes.json",
+        "sha256": "30e37d10b0c0099c336af472d061c6bb9a813c9cf101ce7914bd06adf92142d3",
+        "bytes": 2493,
+        "partition": "native_build",
+        "language": "build"
+      },
+      {
+        "path": "src/orbitlock_cislunar_v6.c",
+        "sha256": "5698d8c65bb9e1f403b4cd2781618e7e4b3bf2d49dac6b15498db1694417af57",
+        "bytes": 28959,
+        "partition": "native_c_inputs",
+        "language": "cpp"
+      },
+      {
+        "path": "src/renigma_adaptive_v4.c",
+        "sha256": "95b475821a82aa5920b21fe0311fc2b2de3d9fc3e02ecec4d54331156998538c",
+        "bytes": 40350,
+        "partition": "native_c_inputs",
+        "language": "cpp"
+      },
+      {
+        "path": "src/veriseam_gate_v3.c",
+        "sha256": "57707011880398ca25e4d1163391f43a69e12833756be6e1ff053f0d46b27bb2",
+        "bytes": 17070,
+        "partition": "native_c_inputs",
+        "language": "cpp"
+      },
+      {
+        "path": "tests/run_renigma_v4_suite.py",
+        "sha256": "b6c22f3301ebe3321e5602da0d1f3b02e87b4e675ce08ab26006394b5c94b153",
+        "bytes": 7553,
+        "partition": "python_inputs",
+        "language": "python"
+      },
+      {
+        "path": "tests/test_asan_ubsan.c",
+        "sha256": "b47e90f200ff0505466a898a747f1704b449a859d8bdb32a6b04a5010da388c1",
+        "bytes": 2179,
+        "partition": "native_c_inputs",
+        "language": "cpp"
+      }
+    ]
+  },
+  "note": "This project inspection did not execute source or artifacts. Static projections and historical evidence do not establish functional or hardware acceptance; linked runtime evidence must satisfy required gates."
+}

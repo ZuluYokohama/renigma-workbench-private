@@ -1,0 +1,7 @@
+Frozen workbench browser smoke on http://127.0.0.1:8770
+Executable SHA-256   72938d04ca389b401cb742dabf7ef9c48a34a793ce984a9cb2ef0b7ca3dd14eb
+Browser test SHA-256 7b569f609d0b7bcf8c990eca6f4632b7f4b3b3c37e948274a12da32982a2fd13
+Started 2026-11-20T23:43:26.097595+00:00
+Finished 2026-11-20T23:43:45.598598+00:00
+Workbench browser smoke passed. GPU workflow: True
+10 required API job cases corroborated from this execution. See packaged-ui.json.

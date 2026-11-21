@@ -1,0 +1,300 @@
+{
+ "width": 1580,
+ "height": 800,
+ "nodes": [
+  {
+   "id": "contract",
+   "x": 215,
+   "y": 40,
+   "w": 1340,
+   "h": 46,
+   "status": "DESIGNED",
+   "future": false,
+   "title": "Network contract bus (versioned, SemVer)",
+   "line1": "one shared schema + the 5 states: ABSENT, GATED_OFF, ACTIVE, OUT_OF_RANGE, REFUSED",
+   "line2": "",
+   "phases": "P3"
+  },
+  {
+   "id": "prov",
+   "x": 215,
+   "y": 112,
+   "w": 1340,
+   "h": 46,
+   "status": "IDEA",
+   "future": false,
+   "title": "Precision & provenance lane",
+   "line1": "float64 reference, error bounds, bit-depth and source hashes ride along every hop",
+   "line2": "",
+   "phases": "P4"
+  },
+  {
+   "id": "data",
+   "x": 20,
+   "y": 250,
+   "w": 170,
+   "h": 84,
+   "status": "SOURCE",
+   "future": false,
+   "title": "Data in",
+   "line1": "files, logs, streams",
+   "line2": "from any field",
+   "phases": ""
+  },
+  {
+   "id": "intake",
+   "x": 215,
+   "y": 250,
+   "w": 170,
+   "h": 84,
+   "status": "BUILT",
+   "future": false,
+   "title": "Intake (M1)",
+   "line1": "parse, units, gaps",
+   "line2": "absent stays absent",
+   "phases": "H2"
+  },
+  {
+   "id": "index",
+   "x": 410,
+   "y": 250,
+   "w": 170,
+   "h": 84,
+   "status": "BUILT",
+   "future": false,
+   "title": "Index & weights (M2)",
+   "line1": "time / progress index",
+   "line2": "value -> share of range",
+   "phases": "H2"
+  },
+  {
+   "id": "relate",
+   "x": 605,
+   "y": 250,
+   "w": 170,
+   "h": 84,
+   "status": "BUILT",
+   "future": false,
+   "title": "Relations (M3)",
+   "line1": "kernel: what moves",
+   "line2": "together; 15/15 checks",
+   "phases": "H1"
+  },
+  {
+   "id": "multi",
+   "x": 800,
+   "y": 250,
+   "w": 170,
+   "h": 84,
+   "status": "BUILT",
+   "future": false,
+   "title": "Multiscale (M4)",
+   "line1": "short vs long stretches",
+   "line2": "character of each signal",
+   "phases": "H1"
+  },
+  {
+   "id": "dyn",
+   "x": 995,
+   "y": 250,
+   "w": 170,
+   "h": 84,
+   "status": "BUILT",
+   "future": false,
+   "title": "Dynamics & state (M5)",
+   "line1": "links form, fade, break",
+   "line2": "change finder untuned",
+   "phases": "P1 P2"
+  },
+  {
+   "id": "tele",
+   "x": 1190,
+   "y": 250,
+   "w": 170,
+   "h": 84,
+   "status": "DESIGNED",
+   "future": false,
+   "title": "Telemetry out (M7)",
+   "line1": "weights, states, events",
+   "line2": "Arrow IPC / MCAP",
+   "phases": "P5"
+  },
+  {
+   "id": "view",
+   "x": 1385,
+   "y": 250,
+   "w": 170,
+   "h": 84,
+   "status": "BUILT",
+   "future": false,
+   "title": "Viewer & listeners",
+   "line1": "live readers of the",
+   "line2": "telemetry stream",
+   "phases": "H2"
+  },
+  {
+   "id": "align",
+   "x": 800,
+   "y": 410,
+   "w": 170,
+   "h": 84,
+   "status": "IDEA",
+   "future": false,
+   "title": "Two-view alignment",
+   "line1": "memory vs surface",
+   "line2": "network, drift",
+   "phases": "P6"
+  },
+  {
+   "id": "sec",
+   "x": 995,
+   "y": 560,
+   "w": 170,
+   "h": 84,
+   "status": "IDEA",
+   "future": false,
+   "title": "Security",
+   "line1": "sign, encrypt, rotate",
+   "line2": "keys (NIST 800-57)",
+   "phases": "P7"
+  },
+  {
+   "id": "export",
+   "x": 1190,
+   "y": 560,
+   "w": 170,
+   "h": 84,
+   "status": "BUILT",
+   "future": false,
+   "title": "Export & API (M8)",
+   "line1": ".netpkg, API v0 built",
+   "line2": "stable v1 designed",
+   "phases": "P8"
+  },
+  {
+   "id": "model",
+   "x": 1385,
+   "y": 560,
+   "w": 170,
+   "h": 84,
+   "status": "IDEA",
+   "future": true,
+   "title": "Model handoff",
+   "line1": "graph / language",
+   "line2": "model reads the package",
+   "phases": "L2"
+  },
+  {
+   "id": "ccore",
+   "x": 410,
+   "y": 560,
+   "w": 170,
+   "h": 84,
+   "status": "DESIGNED",
+   "future": true,
+   "title": "Future C core",
+   "line1": "same contract,",
+   "line2": "faster kernel",
+   "phases": "L1"
+  },
+  {
+   "id": "spec",
+   "x": 605,
+   "y": 560,
+   "w": 170,
+   "h": 84,
+   "status": "IDEA",
+   "future": true,
+   "title": "Spectral view",
+   "line1": "single-band picture",
+   "line2": "(a representation)",
+   "phases": "R1"
+  }
+ ],
+ "edges": [
+  {
+   "from": "data",
+   "to": "intake",
+   "label": "",
+   "style": "solid"
+  },
+  {
+   "from": "intake",
+   "to": "index",
+   "label": "",
+   "style": "solid"
+  },
+  {
+   "from": "index",
+   "to": "relate",
+   "label": "",
+   "style": "solid"
+  },
+  {
+   "from": "relate",
+   "to": "multi",
+   "label": "",
+   "style": "solid"
+  },
+  {
+   "from": "multi",
+   "to": "dyn",
+   "label": "",
+   "style": "solid"
+  },
+  {
+   "from": "dyn",
+   "to": "tele",
+   "label": "",
+   "style": "solid"
+  },
+  {
+   "from": "tele",
+   "to": "view",
+   "label": "",
+   "style": "solid"
+  },
+  {
+   "from": "dyn",
+   "to": "sec",
+   "label": "run result",
+   "style": "solid"
+  },
+  {
+   "from": "sec",
+   "to": "export",
+   "label": "",
+   "style": "solid"
+  },
+  {
+   "from": "export",
+   "to": "model",
+   "label": "",
+   "style": "dashed"
+  },
+  {
+   "from": "tele",
+   "to": "align",
+   "label": "feedback",
+   "style": "feedback"
+  },
+  {
+   "from": "align",
+   "to": "relate",
+   "label": "",
+   "style": "feedback"
+  },
+  {
+   "from": "ccore",
+   "to": "relate",
+   "label": "swap in later",
+   "style": "dashed"
+  },
+  {
+   "from": "multi",
+   "to": "spec",
+   "label": "",
+   "style": "dashed"
+  }
+ ]
+}

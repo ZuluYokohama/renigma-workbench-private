@@ -1,0 +1,58 @@
+{
+ "id": "P2R_CRITERIA_A1",
+ "version": "P2R-v1-A1",
+ "status": "locked by its own lock line in criteria/P2R/P2R_CRITERIA_A1_LOCK.txt",
+ "amends": {
+  "file": "criteria/P2R/P2R_CRITERIA.json",
+  "sha256": "daa05adaebe6437077c4f21a00dbac56771361052caae318171575ddc51ccc71",
+  "note": "The original file and its lock are untouched. Every rule not named here stays exactly as locked in P2R-v1."
+ },
+ "approved": "Blake, card answer t52s7, 4:31 PM CT 3 Nov 2026: 'Yes: apply the absolute floor, a rounding-aware limit for the time-rounding transform, and score only well-populated scale levels. Keep the 2% count limit and investigate that seed. Then re-run practice and do the held-out look if it passes.'",
+ "post_hoc": true,
+ "post_hoc_note": "Written AFTER the P2R-v1 practice evaluation (evidence/P2R/P2R_PRACTICE_EVAL.json sha256 45669b586c7ae09e214f9fd79f07a359c257fe0a0ae713a69f794ab143f083b7) failed P2R.4 and P2R.5. Those FAILs stay on record and are never re-labelled. A1 changes measurement definitions only; no limit value and no detector parameter (penalty multipliers gaps 3.0, scale 2.0, relation 2.0) is changed. Locked before any re-run.",
+ "amendments": {
+  "A1a_P2R.5_tolerance": {
+   "rule": "Every reconstruction-metric comparison in P2R.5 (r_count, r_scale, r_value, and every element of the r_relation list) passes iff |m_transformed - m_ref| <= max(1e-9 * |m_ref|, 1e-12). The 1e-12 absolute floor now applies for every reference value, not only when the reference is exactly 0.",
+   "unchanged": "Changepoint indices of every part must still equal the untransformed run exactly. Presence of a metric must match (defined in both runs or in neither)."
+  },
+  "A1b_P2R.5_r_count_time_rounding": {
+   "applies_to": "r_count under the time transform t -> 1e-3 * t + 1e6 * u only (harness label 't*0.001+1e+06u'); all other transforms use A1a only.",
+   "limit": "|r_count' - r_count| <= max(1e-9 * |r_count|, 1e-12) + 2 * rho(t') + TIE_ULPS * max(rho(t), rho(t')), TIE_ULPS = 4 (engine constant slicing/slice.py, the r_count zeroing quantum)",
+   "rho": "rho(t) = ulp(max_i |t_i|) * max over gap segments [a, b) with b - a >= 2 and S = t[b-1] - t[a] > 0 of (b - 1 - a) / S, divided by n. ulp = numpy.spacing. Segments are the (identical) gap-part change indices of the run. rho is the change in r_count caused by moving one item time by one ulp of the largest time.",
+   "derivation": [
+    "1. Inside a segment, N_hat(t_i) = a + (k - 1) (t_i - t_a) / S with k = b - a. Its partial derivatives are (k-1)/S for t_i, -(k-1)(1-f)/S for t_a and -(k-1) f / S for t_{b-1}, f = (t_i - t_a)/S in [0, 1]; their absolute values sum to at most 2 (k-1)/S.",
+   "2. t' = 1e-3 * t + c with c = 1e6 * u computed once. Rounding of c is the same for every item and cancels in t_i - t_a and S. The product rounds with error <= ulp(M')/2 and the sum with error <= ulp(M')/2, M' = max |t'|, so each t'_i is within delta = ulp(M') of the exact transform of t_i.",
+   "3. Hence |N_hat'(t'_i) - N_hat_exact| <= 2 (k-1) ulp(M') / S' per item, and since max|.| is 1-Lipschitz, the raw deviation max over items and segments, divided by n, moves by at most 2 rho(t').",
+   "4. r_count sets a segment's deviation to 0 when it is <= the quantum TIE_ULPS * ulp(M) (k-1)/S (in items). If a segment is zeroed in one run and not in the other, the difference is at most the larger quantum plus step 3: TIE_ULPS * max(rho(t), rho(t')) added to 2 rho(t').",
+   "5. Remaining floating-point error of the subtraction, division and multiplication inside r_count is a few eps relative to (k-1)/n <= 1, i.e. below 1e-14, which the A1a 1e-12 floor covers.",
+   "6. The exact transform leaves N_hat unchanged (it is affine-invariant: ratios of time differences), so the only difference between runs is rounding. The bound uses only float64 constants, the engine constant TIE_ULPS and the run's own times; nothing is fitted to practice results."
+   ]
+  },
+  "A1c_P2R.4_R_scale_levels": {
+   "rule": "R_scale = max over SCORED stored levels j of |log2 E_hat_j - log2 E_j| (definitions of E_j and E_hat_j unchanged from P2R-v1). A level j is scored iff every segment [a, b) of the scale-part partition (so each side of every scale change) holds at least K_MIN fully contained Haar details at that level, count = floor(b / 2^(j+1)) - ceil(a / 2^(j+1)), and the level has nonzero energy.",
+   "K_MIN": 8,
+   "no_level_rule": "If no stored level is scored on a seed, R_scale on that seed is a FAIL (not skipped).",
+   "choice_of_K_MIN": "Dimensionless count, fixed here before the re-run. 8 = 2^3 is the minimum count proposed when Blake approved A1; it is a convention, not derived from results. Disclosure: the level that failed in P2R-v1 practice had 14 details in total (about 7 per segment), so K_MIN = 8 is chosen knowing it excludes that level. For reference only, the chi-square sampling spread of one segment's log2 energy from m Gaussian details, sqrt(2/m)/ln 2, is 0.72 at m = 8; K_MIN does not by itself guarantee R_scale <= 0.25."
+  },
+  "A1d_N1_r_count_limit": {
+   "rule": "R_count <= 0.02 on every seed of every family, N1 included: UNCHANGED from P2R-v1 (Blake t52s7: 'Keep the 2% count limit and investigate that seed')."
+  }
+ },
+ "unchanged": [
+  "All limits of P2R.1-P2R.13",
+  "Penalty rule and the tuned multipliers; no re-tuning",
+  "Practice seed list (seed_list_sha256 244aa7ee6cfa02e7c81ee510ad15df8f5cd86c703d6e998f6dcd894e7f426def)",
+  "Held-out rule: single look at the fresh sealed set (file sha256 c79d378322bfdede7e043497a10facfa9296e330f42ab153988b09e4c26871da), only if every practice criterion passes under P2R-v1 + A1; FREEZE before the look; never re-run; a FAIL goes failed -> rca",
+  "Old P2 sealed set (file sha256 454286d59176a801e524549251f970e4b0ff2d622eacce3579c92cb5094ab12c) untouched, never opened"
+ ],
+ "disclosures_post_hoc": [
+  {
+   "item": "Two-stage search in slicing/search.py (dyadic pre-aggregation grid with at most EXACT_POSITIONS = 2048 candidate positions, then an exact search in a neighbourhood of NEAR_STEPS = 2 grid steps around each change).",
+   "note": "Engine design choice made during the P2R build, after development runs on practice seeds; not specified in P2R-v1. In force since commit 6868f29, before tuning (b16f3f9). Disclosed as post hoc; unchanged by A1."
+  },
+  {
+   "item": "Online-mode parameters in slicing/online.py (PRIOR_ALPHA = 10, hazard_items = 100000, max_run = 2048, confirm_items = 20, confirm rule: run between confirm and 2*confirm items crossing posterior 1/2).",
+   "note": "Set during the P2R build after development runs on practice seeds; the online mode is optional and not judged by P2R.1-P2R.13. Disclosed as post hoc; unchanged by A1."
+  }
+ ]
+}

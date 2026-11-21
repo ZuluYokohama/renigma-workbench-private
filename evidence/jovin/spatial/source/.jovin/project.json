@@ -1,0 +1,49 @@
+{
+  "format": "jovin-harness.project.v1",
+  "project_id": "renigma-workbench-spatial-native",
+  "objective": "Bind spatial Linux C11 fixture execution to the exact workbench source snapshot.",
+  "exclude": [
+    ".jovin"
+  ],
+  "partitions": [
+    {
+      "depends_on": [],
+      "id": "native_c_inputs",
+      "paths": [
+        "src_c/nodal_symplectic_3body.c",
+        "include/nodal_symplectic_abi.h",
+        "include/nodal_platform_clock.h",
+        "driver/runner.c",
+        "driver/regression.c"
+      ],
+      "language": "cpp"
+    },
+    {
+      "depends_on": [
+        "native_c_inputs"
+      ],
+      "id": "python_inputs",
+      "paths": [
+        "check_spatial_cli.py"
+      ],
+      "language": "python"
+    },
+    {
+      "depends_on": [
+        "python_inputs"
+      ],
+      "id": "native_build",
+      "paths": [
+        "CMakeLists.txt",
+        "native_plan.json",
+        "source_hashes.json"
+      ],
+      "language": "build"
+    }
+  ],
+  "required_gates": [
+    "inventory",
+    "native_cpu",
+    "cli"
+  ]
+}

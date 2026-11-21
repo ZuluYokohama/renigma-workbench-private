@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "network-engine"
+version = "0.2.0"
+description = "Turns streams of measurements into a living network of how things relate and when that changes."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [{ name = "Blake Jones" }]
+classifiers = ["Private :: Do Not Upload", "License :: Other/Proprietary License"]
+dependencies = ["numpy>=1.26", "scipy>=1.11"]
+
+[project.optional-dependencies]
+test = ["jsonschema>=4.20"]
+
+[project.scripts]
+network-engine = "network_engine.kernel.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+network_engine = ["*.json", "examples/*.json", "viewer/*.html", "viewer/*.js", "viewer/*.css", "viewer/vendor/*"]

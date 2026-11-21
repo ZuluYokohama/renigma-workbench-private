@@ -1,0 +1,107 @@
+degree 66: steps=50 t=1.616772823
+degree 66: steps=100 t=2.039892766
+degree 66: steps=150 t=2.176488635
+degree 66: steps=200 t=2.32526859
+degree 66: steps=250 t=2.797128974
+degree 66: steps=300 t=4.535519208
+degree 66: steps=350 t=6.076643474
+degree 66: steps=400 t=6.476259773
+degree 66: steps=450 t=6.593133789
+degree 66: steps=500 t=6.684405956
+degree 66: steps=550 t=6.944563379
+degree 66: steps=600 t=7.904460418
+degree 66: steps=650 t=9.998343188
+degree 66: steps=700 t=10.70128157
+degree 66: steps=750 t=10.88943499
+degree 66: steps=800 t=10.972987
+degree 66: steps=850 t=11.13395741
+degree 66: steps=900 t=11.70485997
+degree 66: steps=950 t=13.66717584
+degree 66: steps=1000 t=14.87641934
+degree 66: steps=1050 t=15.18871354
+degree 66: steps=1100 t=15.28010379
+degree 66: steps=1150 t=15.35311977
+degree 66: steps=1200 t=15.56434331
+degree 66: steps=1250 t=16.34756926
+degree 66: steps=1300 t=18.53270208
+degree 66: steps=1350 t=19.45698072
+degree 66: steps=1400 t=19.69205397
+degree 66: steps=1450 t=19.75384603
+degree 66: steps=1500 t=19.78150827
+degree 66: steps=1550 t=19.8371756
+degree 66: steps=1600 t=20.03932668
+degree 66: steps=1650 t=20.80595595
+degree 66: steps=1700 t=22.98986334
+degree 66: steps=1750 t=23.9306001
+degree 66: steps=1800 t=24.16927977
+degree 66: steps=1850 t=24.22938623
+degree 66: steps=1900 t=24.24648471
+degree 66: steps=1950 t=24.26007126
+degree 66: steps=2000 t=24.30045627
+degree 66: steps=2050 t=24.45389683
+degree 66: steps=2100 t=25.03916105
+degree 66: steps=2150 t=27.03469616
+degree 66: steps=2200 t=28.19479342
+degree 66: steps=2250 t=28.49027375
+degree 66: steps=2300 t=28.56489424
+degree 66: steps=2350 t=28.58577693
+degree 66: steps=2400 t=28.60087313
+degree 66: steps=2450 t=28.64381974
+degree 66: steps=2500 t=28.80598594
+degree 66: steps=2550 t=29.42325252
+degree 66: steps=2600 t=31.45305547
+degree 66: steps=2650 t=32.54496829
+degree 66: steps=2700 t=32.82178326
+degree 66: steps=2750 t=32.89112827
+degree 66: steps=2800 t=32.90917497
+degree 66: steps=2850 t=32.91765229
+degree 66: steps=2900 t=32.93603505
+degree 66: steps=2950 t=33.00433226
+degree 66: steps=3000 t=33.26705359
+degree 66: steps=3050 t=34.26668801
+degree 66: steps=3100 t=36.44570989
+degree 66: steps=3150 t=37.1570292
+degree 66: steps=3200 t=37.33309029
+degree 66: steps=3250 t=37.3761988
+degree 66: steps=3300 t=37.38666243
+degree 66: steps=3350 t=37.38921395
+degree 66: steps=3400 t=37.39006878
+degree 66: steps=3450 t=37.39133658
+degree 66: steps=3500 t=37.39597376
+degree 66: steps=3550 t=37.4144473
+degree 66: steps=3600 t=37.48728446
+degree 66: steps=3650 t=37.77320718
+degree 66: steps=3700 t=38.87417275
+degree 66: steps=3750 t=41.02707166
+degree 66: steps=3800 t=41.68282223
+degree 66: steps=3850 t=41.8463394
+degree 66: steps=3900 t=41.88641721
+degree 66: steps=3950 t=41.89607035
+degree 66: steps=4000 t=41.8983959
+degree 66: steps=4050 t=41.89904964
+degree 66: steps=4100 t=41.89966243
+degree 66: steps=4150 t=41.90169589
+degree 66: steps=4200 t=41.90980543
+degree 66: steps=4250 t=41.94215952
+degree 66: steps=4300 t=42.06981712
+degree 66: steps=4350 t=42.56437608
+degree 66: steps=4400 t=44.40327457
+{
+  "working_dps": 106,
+  "taylor_degree": 66,
+  "metrics": {
+    "working_dps": 106,
+    "taylor_degree": 66,
+    "local_coefficient_target": "1.0e-102",
+    "taylor_steps": 4415,
+    "min_taylor_step": "9.115191208685856e-6",
+    "wall_seconds": 315.43729470000835,
+    "max_relative_energy_drift": "1.7298172466545579976e-101",
+    "max_angular_momentum_drift": "2.5336916861605475415e-102"
+  },
+  "runner_sha256": "6b529908ac52012c19f7b8c87d989b6cd8f635c2cae06b005585c90c10cc1502",
+  "oracle_sha256": "18f49f7d67290520d6cfdb280f71b0fcdfba7bcc1b892c0c533e7c3d4d889b90",
+  "final_position_error": "1.41442574204402823042037e-12",
+  "max_position_error": "3.42042650367355860049342e-10",
+  "passed": true
+}

@@ -1,0 +1,2 @@
+# CRITERIA_v2.json lock. Never edited; changes go in an addendum with its own lock line.
+0ec3eaa921bab733361fd52618db50cb0ff823af78af25ed97d8dbd0819f7410  CRITERIA_v2.json  locked 2026-11-03T13:36:56-06:00 by Blake (card answer t48s7, 1:32 PM CT 3 Nov 2026); post hoc amendments

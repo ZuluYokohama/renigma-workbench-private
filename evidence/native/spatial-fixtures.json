@@ -1,0 +1,45 @@
+{
+  "engine": "RWP-BGN Spatial 3D Symplectic 3-Body C11 Engine (4D KS Spinors v3.0)",
+  "sram_footprint_bytes": 15616,
+  "slot_descriptor_bytes": 64,
+  "wall_time_ms": 1096.31,
+  "figure8_planar_slice": {
+    "one_period_closure_pos_err": 4.102e-08,
+    "ten_period_max_rel_energy_err": 5.227e-14,
+    "ten_period_max_L_vec_err": 2.615e-14,
+    "spurious_n2_promotions": 0
+  },
+  "kozai_lidov_3d_close_encounter": {
+    "initial_inclination_deg": 88.50,
+    "min_inclination_deg": 47.73,
+    "max_inclination_deg": 88.50,
+    "max_excited_eccentricity": 0.997344,
+    "min_3d_pericenter_r": 0.006047,
+    "ks_4d_l2g_max_rel_energy_err": 1.604e-12,
+    "ungated_3d_yoshida6_max_rel_energy_err": 5.486e+00,
+    "energy_accuracy_gain_factor": 3.420e+12,
+    "max_3d_angular_momentum_err": 9.809e-14,
+    "max_ks_bilinear_hopf_err": 8.465e-16,
+    "peak_out_of_plane_spinor_u34_norm": 1.067853,
+    "ks_n2_promotions": 10,
+    "fatou_lease_evictions": 10,
+    "peak_active_slots": 7,
+    "recovered_final_slots": 6
+  },
+  "hierarchical_coplanar_e0996": {
+    "ks_l2g_max_rel_energy_err": 3.561e-12,
+    "ungated_yoshida6_max_rel_energy_err": 6.689e+02
+  },
+  "pythagorean_345_chaotic_scattering": {
+    "min_encounter_r": 0.000415,
+    "max_rel_energy_err": 8.345e-11,
+    "ks_n2_promotions": 11,
+    "n3_logh_triad_promotions": 2,
+    "tautology_violations": 0
+  },
+  "q48_3d_integer_lattice_reversibility": {
+    "steps_forward_plus_backward": 8000,
+    "q16_48_max_ulp_error_18d": 0,
+    "ieee754_f64_verlet_3d_pos_drift": 4.879e-13
+  }
+}

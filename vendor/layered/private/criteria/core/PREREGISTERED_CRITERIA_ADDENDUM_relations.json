@@ -1,0 +1,11 @@
+{
+  "title": "Addendum after design steer (relation-first core). Written and locked BEFORE any test run.",
+  "data_policy": "SYNTHETIC only, fixed seeds.",
+  "criteria": {
+    "C15_energy_identity": "For linear relation blocks, x^T L x equals sum over edges of ||r_e / sigma_e||^2 within 1e-9 relative; L is symmetric and its smallest eigenvalue on a <=600-node test graph is >= -1e-9.",
+    "C16_consistency_radius_localizes": "Consistency radius <= 1e-12 when the data is a global section (time-adjacency on constant channels plus derived relations whose outputs equal the map). After perturbing one channel at one node, radius > 0 and the set of edges with nonzero residual is exactly the set of edges incident to that node (on the perturbed relation kinds).",
+    "C17_index_relations_match_segmentation": "On the synthetic selected-index curve, edges of kind 'selected_index' with nonzero monotonicity residual coincide exactly (100%) with intervals flagged by SelectedIndex.segment().",
+    "C18_relation_dimension_guard": "A linear relation whose restriction map combines channels of different dimensions into one edge row raises UnitError; a relation on a channel with no declared sigma and no declared range raises SchemaError.",
+    "C19_smooth_limit_SYNTHETIC": "For s(t) = sin(t) on [0, 2 pi], time-adjacency residual divided by dt approximates ds/dt at interval midpoints; max error ratio err(dt)/err(dt/2) lies in [3.5, 4.5] (second-order convergence) for dt = 0.01."
+  }
+}

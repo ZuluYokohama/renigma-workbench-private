@@ -1,0 +1,481 @@
+{
+  "performed": true,
+  "scope": "same Windows account; developer PATH and system CUDA toolkit hidden for execution",
+  "clean_machine": false,
+  "installer_sha256": "233401745bf6a96ace29ff752328f7c71ee7ab420f8c778c9a60efba995c2d0e",
+  "steps": [
+    {
+      "passed": true,
+      "name": "CPU-only installation and full payload hashes"
+    },
+    {
+      "passed": true,
+      "name": "Twelve CPU workflows without optional GPU runtime"
+    },
+    {
+      "passed": true,
+      "name": "Installed EdgeChromium desktop and local service"
+    },
+    {
+      "passed": true,
+      "name": "Upgrade at remembered location with optional GPU runtime"
+    },
+    {
+      "passed": true,
+      "name": "Twenty installed CPU and dual-GPU workflows"
+    },
+    {
+      "passed": true,
+      "name": "CPU-only upgrade deselected the optional GPU runtime"
+    },
+    {
+      "passed": true,
+      "name": "Uninstall removed application and preserved external results"
+    }
+  ],
+  "passed": true,
+  "cpu_workflows": {
+    "executable": "D:\\renigma-workbench\\.cache\\installed-smoke\\RenigmaWorkbench.exe",
+    "sha256": "72938d04ca389b401cb742dabf7ef9c48a34a793ce984a9cb2ef0b7ca3dd14eb",
+    "developer_paths_hidden": true,
+    "system_toolkit_hidden": true,
+    "cpu_only": true,
+    "cases": [
+      {
+        "engine": "layered",
+        "operation": "run",
+        "backend": {
+          "requested": "cpu",
+          "used": "cpu",
+          "precision": "float64"
+        },
+        "seconds": 1.3415099000558257,
+        "passed": true
+      },
+      {
+        "engine": "analysis",
+        "operation": "analyze",
+        "backend": {
+          "requested": "cpu",
+          "used": "cpu",
+          "precision": "float64"
+        },
+        "seconds": 0.4835194000042975,
+        "passed": true
+      },
+      {
+        "engine": "analysis",
+        "operation": "precision",
+        "backend": {
+          "requested": "cpu",
+          "used": "cpu",
+          "precision": "float64"
+        },
+        "seconds": 0.47095280000939965,
+        "passed": true
+      },
+      {
+        "engine": "analysis",
+        "operation": "diffusion",
+        "backend": {
+          "requested": "cpu",
+          "used": "cpu",
+          "precision": "float64"
+        },
+        "seconds": 0.4558835999923758,
+        "passed": true
+      },
+      {
+        "engine": "analysis",
+        "operation": "multiscale",
+        "backend": {
+          "requested": "cpu",
+          "used": "cpu",
+          "precision": "float64"
+        },
+        "seconds": 0.4747272999957204,
+        "passed": true
+      },
+      {
+        "engine": "analysis",
+        "operation": "sheaf",
+        "backend": {
+          "requested": "cpu",
+          "used": "cpu",
+          "precision": "float64"
+        },
+        "seconds": 0.5957019999623299,
+        "passed": true
+      },
+      {
+        "engine": "analysis",
+        "operation": "involvement",
+        "backend": {
+          "requested": "cpu",
+          "used": "cpu",
+          "precision": "float64"
+        },
+        "seconds": 0.4775220000301488,
+        "passed": true
+      },
+      {
+        "engine": "renigma",
+        "operation": "walkforward",
+        "backend": {
+          "requested": "cpu",
+          "used": "cpu",
+          "precision": "float64"
+        },
+        "seconds": 0.2885041999979876,
+        "passed": true
+      },
+      {
+        "engine": "renigma",
+        "operation": "orbitlock",
+        "backend": {
+          "requested": "cpu",
+          "used": "cpu",
+          "precision": "float64"
+        },
+        "seconds": 0.28252989996690303,
+        "passed": true
+      },
+      {
+        "engine": "renigma",
+        "operation": "veriseam",
+        "backend": {
+          "requested": "cpu",
+          "used": "cpu",
+          "precision": "float64"
+        },
+        "seconds": 0.285913800005801,
+        "passed": true
+      },
+      {
+        "engine": "spatial",
+        "operation": "run",
+        "backend": {
+          "requested": "cpu",
+          "used": "cpu",
+          "precision": "float64"
+        },
+        "seconds": 0.3343477000016719,
+        "passed": true
+      },
+      {
+        "engine": "planar",
+        "operation": "run",
+        "backend": {
+          "requested": "cpu",
+          "used": "cpu",
+          "precision": "float64",
+          "library": "SciPy DOP853"
+        },
+        "seconds": 0.7595616000471637,
+        "passed": true
+      }
+    ],
+    "passed": true
+  },
+  "desktop": {
+    "passed": true,
+    "renderer": "edgechromium",
+    "document": {
+      "title": "Renigma Workbench",
+      "headings": [
+        "Network analysis"
+      ],
+      "buttons": 19,
+      "body": "Skip to workbench\nRenigma\nWorkbench\nANALYSIS\nNetwork engine\nGraph laboratory\nAdaptive search\nEXPERIMENTS\nOrbitLock\nVeriSeam\nSpatial dynamics\nPlanar dynamics\nRECENT RUNS\n\nRuns appear here after submission.\n\nLocal service connected\nWorkspace\nNetwork engine\nNVIDIA GeForce RTX 5070\nv0.1.0\nRelational signals\nNetwork analysis\n\nConnect asynchronous measurements and see where their relationships change.\n\nRun setup\nInput\nExample\nUpload\nSynthetic measurements with gaps\nCompute\nAuto\nCPU\nRequire GPU\n\nUses the supported backend for this operation. The result records which one ran.\n\nMethod settings\n\nChange detection, variance networks, and scale alignment are exploratory. View validation results\n\nRun analysis\nResults\nInput preview\nEvidence\nReady for a run\n\nChoose an input and run the analysis to view its results here.\n\nReview input"
+    }
+  },
+  "gpu_workflows": {
+    "executable": "D:\\renigma-workbench\\.cache\\installed-smoke\\RenigmaWorkbench.exe",
+    "sha256": "72938d04ca389b401cb742dabf7ef9c48a34a793ce984a9cb2ef0b7ca3dd14eb",
+    "developer_paths_hidden": true,
+    "system_toolkit_hidden": true,
+    "cpu_only": false,
+    "cases": [
+      {
+        "engine": "layered",
+        "operation": "run",
+        "backend": {
+          "requested": "cpu",
+          "used": "cpu",
+          "precision": "float64"
+        },
+        "seconds": 1.2415200999821536,
+        "passed": true
+      },
+      {
+        "engine": "analysis",
+        "operation": "analyze",
+        "backend": {
+          "requested": "cpu",
+          "used": "cpu",
+          "precision": "float64"
+        },
+        "seconds": 0.45116759999655187,
+        "passed": true
+      },
+      {
+        "engine": "analysis",
+        "operation": "precision",
+        "backend": {
+          "requested": "cpu",
+          "used": "cpu",
+          "precision": "float64"
+        },
+        "seconds": 0.4594400000059977,
+        "passed": true
+      },
+      {
+        "engine": "analysis",
+        "operation": "diffusion",
+        "backend": {
+          "requested": "cpu",
+          "used": "cpu",
+          "precision": "float64"
+        },
+        "seconds": 0.45827389997430146,
+        "passed": true
+      },
+      {
+        "engine": "analysis",
+        "operation": "multiscale",
+        "backend": {
+          "requested": "cpu",
+          "used": "cpu",
+          "precision": "float64"
+        },
+        "seconds": 0.4569693999947049,
+        "passed": true
+      },
+      {
+        "engine": "analysis",
+        "operation": "sheaf",
+        "backend": {
+          "requested": "cpu",
+          "used": "cpu",
+          "precision": "float64"
+        },
+        "seconds": 0.5675228000036441,
+        "passed": true
+      },
+      {
+        "engine": "analysis",
+        "operation": "involvement",
+        "backend": {
+          "requested": "cpu",
+          "used": "cpu",
+          "precision": "float64"
+        },
+        "seconds": 0.46491770003922284,
+        "passed": true
+      },
+      {
+        "engine": "renigma",
+        "operation": "walkforward",
+        "backend": {
+          "requested": "cpu",
+          "used": "cpu",
+          "precision": "float64"
+        },
+        "seconds": 0.2755782000022009,
+        "passed": true
+      },
+      {
+        "engine": "renigma",
+        "operation": "orbitlock",
+        "backend": {
+          "requested": "cpu",
+          "used": "cpu",
+          "precision": "float64"
+        },
+        "seconds": 0.27383370004827157,
+        "passed": true
+      },
+      {
+        "engine": "renigma",
+        "operation": "veriseam",
+        "backend": {
+          "requested": "cpu",
+          "used": "cpu",
+          "precision": "float64"
+        },
+        "seconds": 0.27647459995932877,
+        "passed": true
+      },
+      {
+        "engine": "spatial",
+        "operation": "run",
+        "backend": {
+          "requested": "cpu",
+          "used": "cpu",
+          "precision": "float64"
+        },
+        "seconds": 0.31713440001476556,
+        "passed": true
+      },
+      {
+        "engine": "planar",
+        "operation": "run",
+        "backend": {
+          "requested": "cpu",
+          "used": "cpu",
+          "precision": "float64",
+          "library": "SciPy DOP853"
+        },
+        "seconds": 0.7323825000203215,
+        "passed": true
+      },
+      {
+        "engine": "analysis",
+        "operation": "precision",
+        "backend": {
+          "requested": "gpu",
+          "used": "gpu",
+          "precision": "float64",
+          "device": 0,
+          "name": "NVIDIA GeForce RTX 5070",
+          "compute_capability": "12.0",
+          "library": "CuPy",
+          "accelerated_operations": [
+            "precision"
+          ]
+        },
+        "seconds": 7.603426199988462,
+        "passed": true
+      },
+      {
+        "engine": "analysis",
+        "operation": "diffusion",
+        "backend": {
+          "requested": "gpu",
+          "used": "gpu",
+          "precision": "float64",
+          "device": 0,
+          "name": "NVIDIA GeForce RTX 5070",
+          "compute_capability": "12.0",
+          "library": "CuPy",
+          "accelerated_operations": [
+            "precision",
+            "diffusion"
+          ]
+        },
+        "seconds": 2.5748366999905556,
+        "passed": true
+      },
+      {
+        "engine": "planar",
+        "operation": "run",
+        "backend": {
+          "requested": "gpu",
+          "used": "gpu",
+          "precision": "float64",
+          "device": 0,
+          "name": "NVIDIA GeForce RTX 5070",
+          "compute_capability": "12.0",
+          "library": "CUDA native solver",
+          "accelerated_operations": [
+            "run"
+          ]
+        },
+        "seconds": 0.8957934000063688,
+        "passed": true
+      },
+      {
+        "engine": "planar",
+        "operation": "verify",
+        "backend": {
+          "requested": "gpu",
+          "used": "gpu",
+          "precision": "float64",
+          "device": 0,
+          "name": "NVIDIA GeForce RTX 5070",
+          "compute_capability": "12.0",
+          "library": "CUDA native solver",
+          "accelerated_operations": [
+            "verify"
+          ]
+        },
+        "seconds": 0.8052941999631003,
+        "passed": true
+      },
+      {
+        "engine": "analysis",
+        "operation": "precision",
+        "backend": {
+          "requested": "gpu",
+          "used": "gpu",
+          "precision": "float64",
+          "device": 1,
+          "name": "NVIDIA GeForce GTX 1660 Ti",
+          "compute_capability": "7.5",
+          "library": "CuPy",
+          "accelerated_operations": [
+            "precision"
+          ]
+        },
+        "seconds": 4.167685299995355,
+        "passed": true
+      },
+      {
+        "engine": "analysis",
+        "operation": "diffusion",
+        "backend": {
+          "requested": "gpu",
+          "used": "gpu",
+          "precision": "float64",
+          "device": 1,
+          "name": "NVIDIA GeForce GTX 1660 Ti",
+          "compute_capability": "7.5",
+          "library": "CuPy",
+          "accelerated_operations": [
+            "precision",
+            "diffusion"
+          ]
+        },
+        "seconds": 2.504570999997668,
+        "passed": true
+      },
+      {
+        "engine": "planar",
+        "operation": "run",
+        "backend": {
+          "requested": "gpu",
+          "used": "gpu",
+          "precision": "float64",
+          "device": 1,
+          "name": "NVIDIA GeForce GTX 1660 Ti",
+          "compute_capability": "7.5",
+          "library": "CUDA native solver",
+          "accelerated_operations": [
+            "run"
+          ]
+        },
+        "seconds": 1.0320306000066921,
+        "passed": true
+      },
+      {
+        "engine": "planar",
+        "operation": "verify",
+        "backend": {
+          "requested": "gpu",
+          "used": "gpu",
+          "precision": "float64",
+          "device": 1,
+          "name": "NVIDIA GeForce GTX 1660 Ti",
+          "compute_capability": "7.5",
+          "library": "CUDA native solver",
+          "accelerated_operations": [
+            "verify"
+          ]
+        },
+        "seconds": 0.8736258000135422,
+        "passed": true
+      }
+    ],
+    "passed": true
+  }
+}

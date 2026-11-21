@@ -1,0 +1,4 @@
+# SPEC lock (step S8). Never edited; any change goes in a new addendum lock.
+locked_at_ct: 2026-11-03T12:54:13-06:00
+approver: Blake (message pt48u, 12:50 PM CT 3 Nov 2026)
+sha256 c0717e8284255221148a0a7a99e5a2490979baa4030fcb6babe97328c82e2dc4  SPEC.md

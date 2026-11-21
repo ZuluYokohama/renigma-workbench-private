@@ -1,0 +1,18 @@
+{
+  "title": "Addendum 5 after design steer (range-normalized weights with explicit basis; per-channel variance-scale network coupled to relations). Written and locked BEFORE any test run.",
+  "data_policy": "SYNTHETIC only, fixed seeds.",
+  "definitions": {
+    "weight": "w = (x - lo)/(hi - lo) per component. Basis 'physical' uses declared bounds (with units); basis 'observed' uses the observed min/max, recomputed dynamically as the expanding range up to each sample (or per window).",
+    "physical_flag": "Raw value outside declared physical bounds (beyond range_tol) is flagged, not silently clipped.",
+    "relation_node_weight": "Mean of the two endpoint tuples' mean channel weights (modeling choice).",
+    "haar_exponent": "alpha = slope of log2 Var(Haar coefficients) vs log2 scale, scales 2..64 samples (dyadic). White noise: alpha = -1; random walk: alpha = +1.",
+    "aligned": "Regime changes (pre-registered detector, delta_min = 0.5) in the channel's alpha(t) series and in the relation's F(t) series: aligned iff both report >= 1 change and the nearest pair is within 30 s; not aligned iff exactly one side reports a change."
+  },
+  "criteria": {
+    "C34_weights": "On a SYNTHETIC raw array with 7 injected out-of-bound values: physical flags = exactly those 7; physical weights of in-bound values in [0,1] and equal (x-lo)/(hi-lo) within 1e-15; observed expanding range is non-decreasing in width, observed weights in [0,1]; relation-node weights equal brute-force mean of endpoint weights within 1e-12.",
+    "C35_haar": "Full-record alpha: white noise (n=30000) |alpha + 1| <= 0.1; random walk |alpha - 1| <= 0.15.",
+    "C36_agree": "x white noise for t < 150 s and a random walk after; y = g x + 0.1 noise with g = 1 before and 2 after; windows 30 s step 10 s: classified aligned.",
+    "C36_disagree_relation_only": "x white throughout, g 1 -> 2 at 150 s: classified not aligned (F changes, alpha does not).",
+    "C36_disagree_scale_only": "x white -> random walk at 150 s, g = 1 throughout: classified not aligned (alpha changes, F does not)."
+  }
+}

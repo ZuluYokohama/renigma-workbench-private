@@ -1,0 +1,18 @@
+{
+ "id": "C24_crossing_events",
+ "version": 2,
+ "supersedes": {
+  "file": "private/criteria/core/PREREGISTERED_CRITERIA_ADDENDUM_intervals.json",
+  "sha256": "de4a545cd781942c9a02f802aadfa0eb3a126338786b3b05be48348864c03f03",
+  "criterion": "C24_crossing_events"
+ },
+ "criterion": "Threshold-crossing events of sin(2 pi f t), f = 1.3 Hz, sampled irregularly (dt in [0.5, 1.5] ms) over 10 s: the number of up-crossings of level 0 equals the number of k with t_first < k/f < t_last (12 for this test; a crossing needs a sample on each side, so crossings exactly at the first sample or beyond the last sample are not events); crossing times within 1e-6 s of k/f (linear interpolation error bound for this sampling).",
+ "change": "The count states the edge rule: interior crossings only (12), instead of 13. The timing bound is unchanged.",
+ "rationale": "k = 0 (t = 0, the first sample) and k = 13 (t = 10.0 s, past the last sample) have no sample pair around them. See plan/evidence/P1/DR_C24_crossings.md.",
+ "status": "draft, inactive",
+ "active": false,
+ "post_hoc": true,
+ "post_hoc_note": "Written on 3 Nov 2026 (CT) AFTER seeing the P0 result. Not active: the locked original stays the rule until Blake approves this version in his own words; it would then get its own lock line.",
+ "label": "SYNTHETIC test data only",
+ "confidential": "Proprietary to Blake Jones. Do not publish."
+}

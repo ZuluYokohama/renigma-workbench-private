@@ -1,0 +1,25 @@
+# environments
+.venv/
+venv/
+env/
+
+# Python build and cache
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# run outputs and test results
+outputs/
+out/
+*.npz
+
+# PRIVATE: technical notes, criteria and locks stay local and untracked
+private/
+
+# editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

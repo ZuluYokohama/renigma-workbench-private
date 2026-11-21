@@ -1,0 +1,143 @@
+{
+  "executable": "D:\\renigma-workbench\\dist\\RenigmaWorkbench\\RenigmaWorkbench.exe",
+  "sha256": "72938d04ca389b401cb742dabf7ef9c48a34a793ce984a9cb2ef0b7ca3dd14eb",
+  "developer_paths_hidden": true,
+  "system_toolkit_hidden": true,
+  "cpu_only": true,
+  "cases": [
+    {
+      "engine": "layered",
+      "operation": "run",
+      "backend": {
+        "requested": "cpu",
+        "used": "cpu",
+        "precision": "float64"
+      },
+      "seconds": 1.1882878000033088,
+      "passed": true
+    },
+    {
+      "engine": "analysis",
+      "operation": "analyze",
+      "backend": {
+        "requested": "cpu",
+        "used": "cpu",
+        "precision": "float64"
+      },
+      "seconds": 0.475960900017526,
+      "passed": true
+    },
+    {
+      "engine": "analysis",
+      "operation": "precision",
+      "backend": {
+        "requested": "cpu",
+        "used": "cpu",
+        "precision": "float64"
+      },
+      "seconds": 0.45168549998197705,
+      "passed": true
+    },
+    {
+      "engine": "analysis",
+      "operation": "diffusion",
+      "backend": {
+        "requested": "cpu",
+        "used": "cpu",
+        "precision": "float64"
+      },
+      "seconds": 0.45659640000667423,
+      "passed": true
+    },
+    {
+      "engine": "analysis",
+      "operation": "multiscale",
+      "backend": {
+        "requested": "cpu",
+        "used": "cpu",
+        "precision": "float64"
+      },
+      "seconds": 0.46910960000241175,
+      "passed": true
+    },
+    {
+      "engine": "analysis",
+      "operation": "sheaf",
+      "backend": {
+        "requested": "cpu",
+        "used": "cpu",
+        "precision": "float64"
+      },
+      "seconds": 0.5781276000197977,
+      "passed": true
+    },
+    {
+      "engine": "analysis",
+      "operation": "involvement",
+      "backend": {
+        "requested": "cpu",
+        "used": "cpu",
+        "precision": "float64"
+      },
+      "seconds": 0.45704840001417324,
+      "passed": true
+    },
+    {
+      "engine": "renigma",
+      "operation": "walkforward",
+      "backend": {
+        "requested": "cpu",
+        "used": "cpu",
+        "precision": "float64"
+      },
+      "seconds": 0.2987268000142649,
+      "passed": true
+    },
+    {
+      "engine": "renigma",
+      "operation": "orbitlock",
+      "backend": {
+        "requested": "cpu",
+        "used": "cpu",
+        "precision": "float64"
+      },
+      "seconds": 0.28542500000912696,
+      "passed": true
+    },
+    {
+      "engine": "renigma",
+      "operation": "veriseam",
+      "backend": {
+        "requested": "cpu",
+        "used": "cpu",
+        "precision": "float64"
+      },
+      "seconds": 0.2792104000109248,
+      "passed": true
+    },
+    {
+      "engine": "spatial",
+      "operation": "run",
+      "backend": {
+        "requested": "cpu",
+        "used": "cpu",
+        "precision": "float64"
+      },
+      "seconds": 0.29828660003840923,
+      "passed": true
+    },
+    {
+      "engine": "planar",
+      "operation": "run",
+      "backend": {
+        "requested": "cpu",
+        "used": "cpu",
+        "precision": "float64",
+        "library": "SciPy DOP853"
+      },
+      "seconds": 0.7361675000283867,
+      "passed": true
+    }
+  ],
+  "passed": true
+}

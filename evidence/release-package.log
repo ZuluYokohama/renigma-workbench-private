@@ -1,0 +1,21 @@
+{
+  "release": "D:\\renigma-workbench\\dist\\RenigmaWorkbench-0.1.0-Private-Release.zip",
+  "sha256": "84367b61e55cda5b508726e4b57b6b54963483f815753dde722901465f02b39f",
+  "artifacts": [
+    {
+      "file": "RenigmaWorkbench-0.1.0-Source.zip",
+      "bytes": 15790756,
+      "sha256": "deb03938caa57ed470e28a242668c0d53bbf9ada74b8b8564c130da3f35b1f11"
+    },
+    {
+      "file": "RenigmaWorkbench-0.1.0-Portable.zip",
+      "bytes": 1285106380,
+      "sha256": "7e9587c9e863260a9cf2286435d74faf2fce52346e741a4d6adcf48dd7a58851"
+    },
+    {
+      "file": "RenigmaWorkbench-0.1.0-Setup.exe",
+      "bytes": 1278764468,
+      "sha256": "233401745bf6a96ace29ff752328f7c71ee7ab420f8c778c9a60efba995c2d0e"
+    }
+  ]
+}

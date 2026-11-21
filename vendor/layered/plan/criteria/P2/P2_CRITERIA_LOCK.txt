@@ -1,0 +1,2 @@
+# P2_CRITERIA.json lock. Never edited; changes go in an addendum with its own lock line.
+518413b15e37e0747e109d268cc78b5d421684b181a507f8b8d27c7ce93f2ce4  P2_CRITERIA.json  locked 2026-11-03T13:41:52-06:00 by pre-registered before any tuning run (P2 task relayed from Blake t48s7, 1:32 PM CT); addendum approval by Blake still required before the held-out look

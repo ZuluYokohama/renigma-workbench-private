@@ -1,0 +1,55 @@
+{
+  "format": "jovin-harness.project.v1",
+  "project_id": "renigma-workbench-renigma-native",
+  "objective": "Bind renigma Linux C11 fixture execution to the exact workbench source snapshot.",
+  "exclude": [
+    ".jovin"
+  ],
+  "partitions": [
+    {
+      "depends_on": [],
+      "id": "native_c_inputs",
+      "paths": [
+        "src/renigma_adaptive_v4.c",
+        "src/orbitlock_cislunar_v6.c",
+        "src/veriseam_gate_v3.c",
+        "include/renigma_adaptive_v4.h",
+        "include/orbitlock_cislunar_v6.h",
+        "include/veriseam_gate_v3.h",
+        "tests/test_asan_ubsan.c"
+      ],
+      "language": "cpp"
+    },
+    {
+      "depends_on": [
+        "native_c_inputs"
+      ],
+      "id": "python_inputs",
+      "paths": [
+        "sdk/renigma_sdk.py",
+        "sdk/veriseam_sdk.py",
+        "tests/run_renigma_v4_suite.py",
+        "check_renigma_ffi.py"
+      ],
+      "language": "python"
+    },
+    {
+      "depends_on": [
+        "python_inputs"
+      ],
+      "id": "native_build",
+      "paths": [
+        "renigma.def",
+        "CMakeLists.txt",
+        "native_plan.json",
+        "source_hashes.json"
+      ],
+      "language": "build"
+    }
+  ],
+  "required_gates": [
+    "inventory",
+    "native_cpu",
+    "python_ffi"
+  ]
+}

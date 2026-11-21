@@ -1,0 +1,2 @@
+# P0_CRITERIA.json lock. Never edited; changes go in an addendum with its own lock line.
+e6564b1aec38e36e44cb7f45792a1888ca7c3a9c74d2d63afc53bde4bae4498f  P0_CRITERIA.json  locked 2026-11-03T12:58:26-06:00 by Blake (message pt48u, 12:50 PM CT 3 Nov 2026)

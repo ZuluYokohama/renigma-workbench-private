@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "actual_ast_without_trace_gates": {
+    "native_cpu": "passed",
+    "python_ffi": "passed",
+    "native_ast": "passed",
+    "process_trace": "blocked",
+    "network_trace": "blocked"
+  },
+  "genuine_receipt_chain_tamper_rejected": true,
+  "tamper_copy": ".cache\\hg-tamper-d24f0907e4b5487583ba7bb0921b498e",
+  "original_store_untouched": true
+}

@@ -1,0 +1,70 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-8.3.5, pluggy-1.7.0
+rootdir: D:\renigma-workbench\vendor\analysis
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collected 1179 items
+
+tests\e2e\test_parity_benchmarks.py ......................               [  1%]
+tests\e2e\test_tier1_features.py ....................................... [  5%]
+........................................................................ [ 11%]
+.............................................                            [ 15%]
+tests\e2e\test_tier2_boundaries.py ..................................... [ 18%]
+........................................................................ [ 24%]
+..............................................                           [ 28%]
+tests\e2e\test_tier3_interactions.py ......                              [ 28%]
+tests\e2e\test_tier4_scenarios.py ......                                 [ 29%]
+tests\test_adversarial_sheaf.py ...........................              [ 31%]
+tests\test_affinity.py .........                                         [ 32%]
+tests\test_challenger_m1.py .....................                        [ 34%]
+tests\test_challenger_m1_affinity_spectral.py .......................... [ 36%]
+........................................................................ [ 42%]
+........................................................................ [ 48%]
+......                                                                   [ 49%]
+tests\test_challenger_m2_hierarchy.py .................................. [ 51%]
+.................                                                        [ 53%]
+tests\test_challenger_m2_multiscale.py ................................. [ 56%]
+.....................................................                    [ 60%]
+tests\test_challenger_m3_barcodes_conditions.py ........................ [ 62%]
+................                                                         [ 64%]
+tests\test_challenger_m3_involvement.py .......................          [ 65%]
+tests\test_challenger_m4_meta_stress.py .......................          [ 67%]
+tests\test_challenger_m5_layouts.py ........................             [ 69%]
+tests\test_challenger_m5_playback.py ................................... [ 72%]
+.                                                                        [ 73%]
+tests\test_core_graph.py ......                                          [ 73%]
+tests\test_gui.py ...................................................... [ 78%]
+...........                                                              [ 79%]
+tests\test_hierarchy.py ........................                         [ 81%]
+tests\test_inbound.py .........                                          [ 81%]
+tests\test_involvement.py ....................................           [ 84%]
+tests\test_meta.py ....................................                  [ 87%]
+tests\test_multiscale.py .............................                   [ 90%]
+tests\test_sheaf.py .....................................                [ 93%]
+tests\test_tier5_core_adversarial.py ...................F............... [ 96%]
+........                                                                 [ 97%]
+tests\test_tier5_domain_adversarial.py ................................. [100%]
+
+================================== FAILURES ===================================
+_ TestTier5_AffinityAdversarial.test_precision_partial_rank_deficient_collinearity _
+tests\test_tier5_core_adversarial.py:543: in test_precision_partial_rank_deficient_collinearity
+    assert all(c.passed for c in checks)
+E   assert False
+E    +  where False = all(<generator object TestTier5_AffinityAdversarial.test_precision_partial_rank_deficient_collinearity.<locals>.<genexpr> at 0x000001B6375E9C00>)
+============================== warnings summary ===============================
+tests/e2e/test_tier2_boundaries.py::TestF06_SyntheticBenchmarkBoundaries::test_f06_b01_zero_sample_dataset
+  D:\renigma-workbench\.venv\Lib\site-packages\numpy\_core\_methods.py:223: RuntimeWarning: Degrees of freedom <= 0 for slice
+    ret = _var(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+
+tests/e2e/test_tier2_boundaries.py::TestF06_SyntheticBenchmarkBoundaries::test_f06_b01_zero_sample_dataset
+  D:\renigma-workbench\.venv\Lib\site-packages\numpy\_core\_methods.py:181: RuntimeWarning: invalid value encountered in divide
+    arrmean = um.true_divide(arrmean, div, out=arrmean,
+
+tests/e2e/test_tier2_boundaries.py::TestF06_SyntheticBenchmarkBoundaries::test_f06_b01_zero_sample_dataset
+  D:\renigma-workbench\.venv\Lib\site-packages\numpy\_core\_methods.py:215: RuntimeWarning: invalid value encountered in scalar divide
+    ret = ret.dtype.type(ret / rcount)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_tier5_core_adversarial.py::TestTier5_AffinityAdversarial::test_precision_partial_rank_deficient_collinearity
+================= 1 failed, 1178 passed, 3 warnings in 10.71s =================

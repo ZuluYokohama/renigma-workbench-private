@@ -1,0 +1,20 @@
+{
+  "title": "Addendum 4 after design steer (dynamic relations: F_e(t), snapshots with validity windows, evolution as first-class output). Written and locked BEFORE any test run.",
+  "data_policy": "SYNTHETIC only, fixed seeds.",
+  "definitions": {
+    "snapshot": "Relations estimated on a sliding window [t0, t1) (times relative to the first sample, so shift-invariant); every snapshot carries its validity window.",
+    "F_e(t)": "Per-window least-squares linear map dst ~ F src (+ offset) for a declared channel pair; unit of F = unit(dst)/unit(src).",
+    "dF_dt": "Central differences of F across snapshot mid-times (one-sided at ends).",
+    "presence": "Relation present in a window iff |corr(src,dst)| >= 0.5; appearance/disappearance = presence switching.",
+    "energy_drift": "Per-window energy sum((dst - F_ref src - b_ref)/sigma)^2 / n with F_ref, b_ref from the FIRST window; drift = its time series.",
+    "regime_change": "For a series x_k with step g = ceil(width/step), segment m = 5: c_k = mean(x[k+g : k+g+m]) - (linear fit of x[k-m:k] extrapolated to the after-segment mean index). Noise s = 1.4826*median(|second differences|)/sqrt(6). Detected iff |c_k| >= max(delta_min, 6*s); detections within g+m indices are merged into one at argmax |c_k|; location = (t_mid[k-1] + t_mid[k+g]) / 2.",
+    "scaling_exponent": "Per window: slope beta of log Var(N(Delta)) vs log Delta, event counts N in bins Delta in {0.05, 0.1, 0.2, 0.4, 0.8} s (beta = 1 for Poisson)."
+  },
+  "criteria": {
+    "C29_smooth_drift": "y = g(t) x + 0.1 noise, x ~ N(0,1), g = 1 + 0.5 sin(2 pi t / 100), t in [0, 200] s, dt = 0.01 s +/- 10%, windows 5 s step 1 s: max |F - g(t_mid)| <= 0.05; RMS(dF/dt - g'(t_mid)) <= 0.01 /s; zero regime changes (delta_min = 0.5); relation present in every window.",
+    "C30_abrupt": "Same but g = 1.5 for t < 100 s and y independent of x afterwards (g = 0): exactly one regime change, located within 5 s of 100 s; exactly one disappearance, located within 5 s of 100 s; no appearance; mean energy_drift after 105 s > 10x mean before 95 s.",
+    "C31_scaling_stable": "Stationary Poisson (20/s, 300 s), windows 30 s step 10 s: every |beta - 1| <= 0.15, std(beta) across windows <= 0.10, zero regime changes (delta_min = 0.5).",
+    "C32_scaling_regime": "Poisson (20/s) for 0-150 s then jittered periodic (period 37 ms, jitter sd 1 ms) for 150-300 s, same windows: exactly one regime change in beta, located within 30 s of 150 s.",
+    "C33_dynamic_shift": "Shifting all times of the C30 data by +1000 s: identical validity windows (relative), F series within 1e-9 absolute, identical detected changes and presence switches."
+  }
+}

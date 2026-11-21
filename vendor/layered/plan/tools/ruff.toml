@@ -1,0 +1,8 @@
+# SPEC S4 rules filter applied to these helper tools.
+[lint]
+select = ["C901", "PLR0913", "PLR0915", "S", "B", "BLE", "PLW0603", "E702", "DTZ", "A", "NPY"]
+[lint.mccabe]
+max-complexity = 10
+[lint.pylint]
+max-args = 6
+max-statements = 50

@@ -1,0 +1,22 @@
+{
+  "title": "Addendum 3 after design steer ('the nodes are the restriction maps'): relation-node graph (line graph), dual, iterated L^k, self-similarity. Written and locked BEFORE any test run.",
+  "data_policy": "SYNTHETIC only, fixed seeds.",
+  "definitions": {
+    "relation_node_graph": "One node per relation (edge of the tuple/event graph) carrying kind, endpoints, interval (t_v - t_u, s) and discrepancy (||r/sigma||). Two relation nodes are adjacent iff they share an endpoint tuple/event (parallel relations sharing both endpoints are adjacent once). This is the line graph L(G).",
+    "level_stats": "Per level: n_nodes, n_edges, degree mean, degree CV, normalized degree k/<k>.",
+    "REPEAT_graph(l -> l+1)": "Two-sample KS distance between normalized degree distributions (k/<k>) of levels l and l+1 <= 0.10 AND |CV_{l+1} - CV_l| <= 0.05.",
+    "REPEAT_time(level j -> j+1)": "KS distance between ISI/mean ISI distributions of consecutive coarsening levels <= 0.10 AND |CV_{j+1} - CV_j| <= 0.05.",
+    "size_cap": "Iteration stops (and records capped=true) before building a level whose edge count sum_v C(d_v,2) would exceed the cap; no level above the cap is ever built."
+  },
+  "criteria": {
+    "C25a_cycle": "C_64: L, L^2, L^3 each have 64 nodes, all degree 2; REPEAT_graph true at every step (known: L(C_n) is isomorphic to C_n).",
+    "C25b_regular": "Random 3-regular graph, n=64 (seed fixed): degrees of L, L^2, L^3 are exactly 4, 6, 10 (d -> 2d-2); REPEAT_graph true (disclosed as trivially expected for regular graphs).",
+    "C25c_star_negative": "Star K_{1,30}: L has 30 nodes, 435 edges, all degree 29 (L(K_{1,n}) = K_n); REPEAT_graph false at 0 -> 1.",
+    "C25d_identities": "G(n=300, p=0.02, seed fixed): each L-node degree equals d_u + d_v - 2 and |E(L)| = sum_v C(d_v, 2) (simple graph).",
+    "C25e_cap": "With cap 20000 edges on G(n=300,p=0.02): no built level exceeds the cap and the run reports capped=true.",
+    "C26_dual": "From relation-node data alone (stored endpoints), the original tuple/event graph edge multiset is reconstructed exactly, for (i) the 9-axis SYNTHETIC RelationGraph and (ii) an EventGraph.",
+    "C27a_coarsen_positive": "Poisson process (rate 10/s, n=20000, seed fixed) quantized to bins of 1,2,4,8,16 ms (coincident events merged): REPEAT_time true at all 4 steps and |CV-1| <= 0.1 at every level.",
+    "C27b_coarsen_negative": "Same Poisson process decimated (keep every 2nd event) 3 times (expected CV ~ 1, 0.71, 0.5, 0.35): REPEAT_time false at all 3 steps.",
+    "C28_exploratory": "Line-graph iteration and coarsening statistics on the two SYNTHETIC examples are REPORTED ONLY (no pass/fail): there is no known ground truth for them."
+  }
+}

@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools==84.2.1", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "renigma-workbench-private"
+version = "0.1.0"
+description = "Private local research workbench with isolated numerical engines"
+requires-python = ">=3.12,<3.13"
+classifiers = ["Private :: Do Not Upload"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.setuptools]
+packages = ["backend"]

@@ -1,0 +1,21 @@
+{
+  "title": "Pre-registered pass/fail criteria for the domain-agnostic core (v0.1)",
+  "written_before_any_test_run": true,
+  "data_policy": "All test data is SYNTHETIC, generated in-process with fixed seeds. No real data.",
+  "criteria": {
+    "C1_reindex_roundtrip": "On every strictly monotone span of the synthetic selected-index curve: max|t(s(t_k)) - t_k| < 1e-9 s over span samples AND max|s(t(s_q)) - s_q| < 1e-9 (index units) over 1000 uniform random queries per span.",
+    "C2_invalid_spans_flagged": "Noiseless synthetic curve with known ground truth: interval-level classification (increasing/flat/decreasing) agrees with ground truth on 100% of sample intervals; 100% of ground-truth flat and reversal intervals lie in flagged (non-primary) spans; 0 ground-truth increasing intervals are flagged.",
+    "C3_time_axis_preserved": "Every re-index result carries source time t(s) for each output point; re-indexed channel values equal linear interpolation of the channel at t(s) within 1e-12; the source stream's t array is unchanged (bitwise) after all operations.",
+    "C4_quaternion_norm": "Fused orientation channel: max | ||q|| - 1 | < 1e-6 over all samples.",
+    "C5_manifold_violation_raises": "Constructing a stream whose unit-quaternion channel has a sample with ||q|| = 1.001 raises ManifoldError.",
+    "C6_unit_mismatch_raises": "Binding a channel with dimensions kg s^-2 A^-1 to a map slot requiring s^-1 raises UnitError; a sum map over channels in m and s raises UnitError.",
+    "C7_unit_scale_conversion": "Fusion run with angular-rate input declared in deg/s (values scaled accordingly) equals the rad/s run within 1e-12 max abs difference on the quaternion output.",
+    "C8_range_and_saturation": "A value beyond a declared bound by more than tolerance raises RangeError. On the synthetic 9-axis set with clipped bursts: saturation flags have recall = 1.0 and precision = 1.0 against samples whose unclipped synthetic truth exceeds the bound.",
+    "C9_time_and_finiteness": "A non-strictly-increasing time array raises TimeAxisError; a NaN or inf in time or in any channel raises FiniteError; a time step below the declared resolution floor raises TimeAxisError.",
+    "C10_causal_order": "An acyclic cross-stream relation set validates; adding a relation that closes a cycle raises CausalOrderError; a same-stream relation from a later index to an earlier index raises CausalOrderError; precedes() agrees with brute-force transitive closure on 200 random queries.",
+    "C11_clock_guard": "Aligning or combining channels from streams with different clock ids, without a declared clock relation, raises ClockError.",
+    "C12_fusion_accuracy_SYNTHETIC": "On the synthetic 9-axis set (gyro bias present): complementary-filter RMS angular error over the last 80% of samples < 2.0 degrees AND strictly less than gyro-only integration RMS error over the same samples.",
+    "C13_json_schema": "Exported schema passes Draft 2020-12 check_schema; serialized instances from both examples validate; an instance with a channel missing its unit fails validation.",
+    "C14_domain_agnostic_api": "Regex word-boundary search of core/*.py (not examples/, not tests/) for [depth, drill, drilling, bore, imu, accel, accelerometer, gyro, gyroscope, magnetometer, golf, swing, club, wellbore] is case-insensitive and returns 0 matches."
+  }
+}

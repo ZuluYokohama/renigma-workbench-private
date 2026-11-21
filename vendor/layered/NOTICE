@@ -1,0 +1,13 @@
+NOTICE: CONFIDENTIAL
+
+network-engine
+Copyright (c) 2026 Blake Jones. All rights reserved.
+
+This repository holds confidential, proprietary work of Blake Jones. It is
+intended for local use only. It has no remote and must not be pushed,
+published, shared, or disclosed without written permission from Blake Jones.
+
+All example data in this repository is SYNTHETIC (generated with fixed seeds).
+It contains no real measurements and no client data.
+
+Technical method notes are intentionally kept outside version control.

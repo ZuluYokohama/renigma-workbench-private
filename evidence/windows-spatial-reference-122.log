@@ -1,0 +1,118 @@
+degree 74: steps=50 t=1.524290097
+degree 74: steps=100 t=1.985897535
+degree 74: steps=150 t=2.139757563
+degree 74: steps=200 t=2.242303808
+degree 74: steps=250 t=2.461441458
+degree 74: steps=300 t=3.142097882
+degree 74: steps=350 t=5.064661122
+degree 74: steps=400 t=6.147778714
+degree 74: steps=450 t=6.474645696
+degree 74: steps=500 t=6.583466178
+degree 74: steps=550 t=6.65677205
+degree 74: steps=600 t=6.815438667
+degree 74: steps=650 t=7.310656832
+degree 74: steps=700 t=8.904537684
+degree 74: steps=750 t=10.33154401
+degree 74: steps=800 t=10.76149499
+degree 74: steps=850 t=10.89845529
+degree 74: steps=900 t=10.97113545
+degree 74: steps=950 t=11.10034859
+degree 74: steps=1000 t=11.49175115
+degree 74: steps=1050 t=12.75401704
+degree 74: steps=1100 t=14.50817177
+degree 74: steps=1150 t=15.05937815
+degree 74: steps=1200 t=15.22721984
+degree 74: steps=1250 t=15.29180787
+degree 74: steps=1300 t=15.36229607
+degree 74: steps=1350 t=15.55342087
+degree 74: steps=1400 t=16.16682469
+degree 74: steps=1450 t=18.02890232
+degree 74: steps=1500 t=19.25361897
+degree 74: steps=1550 t=19.6182082
+degree 74: steps=1600 t=19.72666538
+degree 74: steps=1650 t=19.76250087
+degree 74: steps=1700 t=19.78749881
+degree 74: steps=1750 t=19.84386401
+degree 74: steps=1800 t=20.02309775
+degree 74: steps=1850 t=20.61027524
+degree 74: steps=1900 t=22.43452545
+degree 74: steps=1950 t=23.71121632
+degree 74: steps=2000 t=24.09092171
+degree 74: steps=2050 t=24.20270522
+degree 74: steps=2100 t=24.23599384
+degree 74: steps=2150 t=24.24826157
+degree 74: steps=2200 t=24.2610022
+degree 74: steps=2250 t=24.29573029
+degree 74: steps=2300 t=24.4092102
+degree 74: steps=2350 t=24.78358993
+degree 74: steps=2400 t=26.00723332
+degree 74: steps=2450 t=27.78926396
+degree 74: steps=2500 t=28.35319902
+degree 74: steps=2550 t=28.52003929
+degree 74: steps=2600 t=28.56946859
+degree 74: steps=2650 t=28.58613008
+degree 74: steps=2700 t=28.59906094
+degree 74: steps=2750 t=28.63023527
+degree 74: steps=2800 t=28.73068271
+degree 74: steps=2850 t=29.06147697
+degree 74: steps=2900 t=30.14153069
+degree 74: steps=2950 t=32.01421522
+degree 74: steps=3000 t=32.64889072
+degree 74: steps=3050 t=32.83644286
+degree 74: steps=3100 t=32.8914189
+degree 74: steps=3150 t=32.90808447
+degree 74: steps=3200 t=32.91561168
+degree 74: steps=3250 t=32.9272083
+degree 74: steps=3300 t=32.96234387
+degree 74: steps=3350 t=33.07849607
+degree 74: steps=3400 t=33.46183988
+degree 74: steps=3450 t=34.71862825
+degree 74: steps=3500 t=36.5708549
+degree 74: steps=3550 t=37.15284519
+degree 74: steps=3600 t=37.32175548
+degree 74: steps=3650 t=37.37046091
+degree 74: steps=3700 t=37.38442364
+degree 74: steps=3750 t=37.38840286
+degree 74: steps=3800 t=37.38961576
+degree 74: steps=3850 t=37.39030708
+degree 74: steps=3900 t=37.39174096
+degree 74: steps=3950 t=37.39642607
+degree 74: steps=4000 t=37.41237789
+degree 74: steps=4050 t=37.46628952
+degree 74: steps=4100 t=37.64786961
+degree 74: steps=4150 t=38.25339762
+degree 74: steps=4200 t=40.12850745
+degree 74: steps=4250 t=41.3800859
+degree 74: steps=4300 t=41.74873274
+degree 74: steps=4350 t=41.8560423
+degree 74: steps=4400 t=41.8868723
+degree 74: steps=4450 t=41.89564352
+degree 74: steps=4500 t=41.89813513
+degree 74: steps=4550 t=41.89889167
+degree 74: steps=4600 t=41.89932434
+degree 74: steps=4650 t=41.90023011
+degree 74: steps=4700 t=41.90320384
+degree 74: steps=4750 t=41.91335873
+degree 74: steps=4800 t=41.94795342
+degree 74: steps=4850 t=42.064777
+degree 74: steps=4900 t=42.45413415
+degree 74: steps=4950 t=43.73726451
+{
+  "working_dps": 122,
+  "taylor_degree": 74,
+  "metrics": {
+    "working_dps": 122,
+    "taylor_degree": 74,
+    "local_coefficient_target": "1.0e-118",
+    "taylor_steps": 4980,
+    "min_taylor_step": "8.038100356459882e-6",
+    "wall_seconds": 453.592944300035,
+    "max_relative_energy_drift": "3.2789984830199884671e-117",
+    "max_angular_momentum_drift": "1.1533961969179869356e-118"
+  },
+  "runner_sha256": "6b529908ac52012c19f7b8c87d989b6cd8f635c2cae06b005585c90c10cc1502",
+  "oracle_sha256": "18f49f7d67290520d6cfdb280f71b0fcdfba7bcc1b892c0c533e7c3d4d889b90",
+  "final_position_error": "1.41442574204402823042037e-12",
+  "max_position_error": "3.42042650367355860049342e-10",
+  "passed": true
+}

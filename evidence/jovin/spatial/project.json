@@ -1,0 +1,113 @@
+{
+  "status": "passed",
+  "passed": true,
+  "acceptance_status": "passed",
+  "gates": [
+    {
+      "id": "baseline_binding",
+      "status": "passed",
+      "reason": "Current source/configuration matches the enrollment snapshot."
+    },
+    {
+      "id": "cli",
+      "status": "passed",
+      "reason": "Current snapshot passed supervised native checks: spatial_cli",
+      "native_receipt_id": "20261120T230345Z-0da9694df030",
+      "integrity": "native_exit_checks"
+    },
+    {
+      "id": "inventory",
+      "status": "passed",
+      "reason": "All scoped files are hashed and assigned."
+    },
+    {
+      "id": "native_cpu",
+      "status": "passed",
+      "reason": "Current snapshot passed supervised native checks: spatial_fixtures, spatial_regression",
+      "native_receipt_id": "20261120T230345Z-0da9694df030",
+      "integrity": "native_exit_checks"
+    }
+  ],
+  "drift": {
+    "added": [],
+    "removed": [],
+    "modified": []
+  },
+  "native_receipt_id": "20261120T230345Z-0da9694df030",
+  "grant_receipt_id": null,
+  "ast_receipt_id": null,
+  "trace_receipt_id": null,
+  "project_id": "renigma-workbench-spatial-native",
+  "source_manifest_sha256": "349d095d93a76d8a3c2ca19c856e806c86a1241ab72bd879c3a8885916f7e1c0",
+  "receipt_id": "20261120T230346Z-90cb8c982b98",
+  "receipt_sha256": "26072a6108b586df12de7bc89b0c73a8800a013fa3913e57ebe023dcad73536b",
+  "file_count": 9,
+  "snapshot": {
+    "files": [
+      {
+        "path": "CMakeLists.txt",
+        "sha256": "f7c1ae3eca31fbebf4f9c916dd7844e9b2abc004c672e9b795c2c2f1951d4767",
+        "bytes": 760,
+        "partition": "native_build",
+        "language": "build"
+      },
+      {
+        "path": "check_spatial_cli.py",
+        "sha256": "6a2561adff18ef34dcbd568fe0163ee850ab013412011d2202a8838a5f76be5d",
+        "bytes": 1240,
+        "partition": "python_inputs",
+        "language": "python"
+      },
+      {
+        "path": "driver/regression.c",
+        "sha256": "f1f9d138f3c07bc3a01a196995390752fa65e50394833bf40e2ce167ea1211af",
+        "bytes": 7900,
+        "partition": "native_c_inputs",
+        "language": "cpp"
+      },
+      {
+        "path": "driver/runner.c",
+        "sha256": "b0216591b22deeea3820949ccb4b3b1a4dac2ddcdf4b38124e6caf65379b8b5f",
+        "bytes": 13995,
+        "partition": "native_c_inputs",
+        "language": "cpp"
+      },
+      {
+        "path": "include/nodal_platform_clock.h",
+        "sha256": "8a46bd207de16387cd2622e158830eae9cbbe1fbc23c8e9e72b377b244dfe5c9",
+        "bytes": 1040,
+        "partition": "native_c_inputs",
+        "language": "cpp"
+      },
+      {
+        "path": "include/nodal_symplectic_abi.h",
+        "sha256": "e3e6be472c3c8da9e4de3e113ecc548f788d5ab0a50a496982c230d21bac7787",
+        "bytes": 7593,
+        "partition": "native_c_inputs",
+        "language": "cpp"
+      },
+      {
+        "path": "native_plan.json",
+        "sha256": "b1b3bf09d44e0e586bdc40b2cbb9fd6880345c15d22d52201939f9537a79eddb",
+        "bytes": 1049,
+        "partition": "native_build",
+        "language": "build"
+      },
+      {
+        "path": "source_hashes.json",
+        "sha256": "35c1edb9bef2c9b9224ba51b241d2aee11910191b550270335230970e4ab24e1",
+        "bytes": 1333,
+        "partition": "native_build",
+        "language": "build"
+      },
+      {
+        "path": "src_c/nodal_symplectic_3body.c",
+        "sha256": "5240587fa346ac3e817f4dc61bedcc670883946c4a0ce71dcc257b87b0bba4d0",
+        "bytes": 86295,
+        "partition": "native_c_inputs",
+        "language": "cpp"
+      }
+    ]
+  },
+  "note": "This project inspection did not execute source or artifacts. Static projections and historical evidence do not establish functional or hardware acceptance; linked runtime evidence must satisfy required gates."
+}

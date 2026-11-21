@@ -1,0 +1,183 @@
+{
+ "id": "P2R_CRITERIA",
+ "version": "P2R-v1",
+ "status": "locked",
+ "approved": "Blake, card answer t52s2, 2:04 PM CT 3 Nov 2026: 'I approve the P2R draft criteria and your defaults. Lock them and start building.'",
+ "from_draft": {
+  "file": "criteria/P2R/P2R_CRITERIA.draft.json",
+  "sha256": "ceb78432fd319ce2b20011eb181073d9788d43b0e3bf7501f7b9a76d366444d0",
+  "note": "Every limit is copied unchanged from the approved draft. Only the seed-set choice (approved default) and the operational protocol below were added at lock time, before any P2R run."
+ },
+ "defaults_approved_t52s2": [
+  "state 'rescoped' added (rca -> rescoped -> drafted, FAIL kept on record)",
+  "FRESH sealed held-out set for P2R; the old P2 sealed set stays untouched, on record, never opened",
+  "ruptures and astropy allowed only as optional cross-checks in tests/tools, never as engine dependencies"
+ ],
+ "post_hoc": true,
+ "post_hoc_note": "Written after the P2 FAIL and after seeing practice results; it is a NEW versioned set, not a re-labelling. Originals stay on record.",
+ "trigger": "evidence/P2/BLAKE_DIRECTION_t49u.json",
+ "design": "evidence/P2/P2R_DESIGN.md (copy: criteria/P2R/P2R_DESIGN.md)",
+ "values_note": "All numeric limits below are PROPOSED by Grok, not taken from phases.json; Blake may change them before lock. Synthetic test families use observed/generator ranges from the P2 practice runs (noted per the specs rule). All synthetic data is labelled synthetic.",
+ "units_rule": "Every limit is dimensionless or in the stream's own units (item count n, own median gap u, own robust scale s). No limit or engine parameter is in seconds.",
+ "families": {
+  "change": [
+   "C30w_relation_abrupt",
+   "C32w_gap_regularity",
+   "C36w_agree",
+   "C36w_relation_only",
+   "C36w_scale_only"
+  ],
+  "no_change": [
+   "N1_stationary_poisson (C31b-type)",
+   "N2_white_noise",
+   "N3_random_walk",
+   "N4_constant_relation",
+   "N5_irregular_sampling_white"
+  ]
+ },
+ "criteria": {
+  "P2R.1_detection": {
+   "rule": "Per change family, fraction of seeds with exactly the expected number of changes, each correctly localised (P2R.3)",
+   "limit": ">= 0.95 per family"
+  },
+  "P2R.2_false_alarm": {
+   "rule": "Per no-change family, fraction of seeds with one or more reported changes",
+   "limit": "<= 0.05 per family"
+  },
+  "P2R.3_localisation": {
+   "rule": "|i_hat - i_true| / n, location as item index",
+   "limit": "<= 0.01 per seed; median <= 0.005 per family"
+  },
+  "P2R.4_reconstruction": {
+   "rule": "Rebuild from slice only, errors in stream's own scale (design 2.3)",
+   "limits": {
+    "R_count": "<= 0.02",
+    "R_scale": "<= 0.25 (log2 units, i.e. within a factor 1.19)",
+    "R_value": "within +/-10% of the generator's true ratio",
+    "R_relation": "<= 0.10"
+   }
+  },
+  "P2R.5_invariance": {
+   "rule": "Rerun every seed under t -> a*t + b for a in {1e-3, 1, 60, 3600}, b in {0, 1e6 * u}, and x -> c*x + d for c in {1e-3, 2.54, 1e3}, d in {0, 10*s}",
+   "limit": "Changepoint indices identical (exact); reconstruction metrics equal to relative 1e-9; extends the C33 precedent"
+  },
+  "P2R.6_agnostic": {
+   "rule": "Same detector code path for event-only, regularly sampled and irregularly sampled streams",
+   "limit": "all three stream types run with no type-specific parameter"
+  },
+  "P2R.7_no_seconds": {
+   "rule": "Static check of the new detector modules: no function argument or module constant in time units (names ending _s, or literals passed as seconds); windows only in viewer view parameters",
+   "limit": "0 findings"
+  },
+  "P2R.8_no_regression": {
+   "rule": "All v2 checks other than C30, C31b, C32, C36* give identical results; kernel 15/15, ingest 57/57, viewer smoke 10/10",
+   "limit": "no change; any K3/K5 reference re-baseline only with Blake's approval"
+  },
+  "P2R.9_ratchet": {
+   "rule": "Rule counts versus evidence/P0/RULES_BASELINE.json",
+   "limit": "no count goes up; new files mypy-strict and ruff clean"
+  },
+  "P2R.10_determinism": {
+   "rule": "Two runs, PYTHONHASHSEED=0, CPU only",
+   "limit": "byte-identical outputs"
+  },
+  "P2R.11_block_roundtrip": {
+   "rule": "For every node and relation block of every test seed: write, load, compare; then rebuild the relation (segments, coefficients, reconstruction metrics) from the loaded block alone",
+   "limit": "loaded arrays bit-identical to in-memory; rebuilt results identical (exact) to the in-memory rebuild; every buffer 64-byte aligned"
+  },
+  "P2R.12_single_relation_load": {
+   "rule": "Load one relation block by relation_id from a multi-relation container through a read-tracking wrapper",
+   "limit": "bytes read <= that block's byte length + footer length; no source-stream or other-block bytes read; result identical to P2R.11"
+  },
+  "P2R.13_stable_ids": {
+   "rule": "Rebuild the container twice and after reordering input streams",
+   "limit": "same stream_id and relation_id sets; ids independent of file names and input order"
+  }
+ },
+ "reexpressed_tests": {
+  "C30w_relation_abrupt": {
+   "original": "C30_abrupt (one regime change within 5 s of 100 s, windowed)",
+   "window_free": "Exactly one change in the relation slice, |i_hat - i_true|/n <= 0.01; the disappearance co-located with it (same index rule); no appearance; energy-drift ratio after vs before > 10 kept, measured on segments not windows"
+  },
+  "C31bw_no_change": {
+   "original": "C31b (zero regime changes with 30 s / 10 s windows, delta_min 0.5)",
+   "window_free": "Zero changes in the gap slice of stationary Poisson streams (family N1), false-alarm limit P2R.2"
+  },
+  "C32w_gap_regularity": {
+   "original": "C32_scaling_regime (one change within 30 s of 150 s)",
+   "window_free": "Exactly one change in the gap slice (Poisson -> jittered periodic), |i_hat - i_true|/n <= 0.01"
+  },
+  "C36w": {
+   "original": "C36_agree / C36_disagree_relation_only / C36_disagree_scale_only (couple with tol_s = 30 s)",
+   "window_free": "aligned iff a scale-slice change and a relation-slice change are within 0.01*n items of each other; agree -> aligned; relation-only -> not aligned with relation change present; scale-only -> not aligned with scale change present (right-reason rule kept from v2)"
+  },
+  "C31a_note": "C31a (window beta) is not re-expressed in this draft; it passes under v2 and stays as is."
+ },
+ "originals_on_record": {
+  "PREREGISTERED_CRITERIA_ADDENDUM_dynamics.json": "f58f411ac0bdb9bfa8c1ddbfa1cc74af30e09f53ad622ab7055b173b633a0f8e",
+  "PREREGISTERED_CRITERIA_ADDENDUM_weights_multiscale.json": "4876270dd9804e9e6b9ffad41a5e31f7d07c7d3d73451bfd3d489b29df437d1f",
+  "criteria/v2/CRITERIA_v2.json": "0ec3eaa921bab733361fd52618db50cb0ff823af78af25ed97d8dbd0819f7410",
+  "criteria/P2/P2_CRITERIA.json": "518413b15e37e0747e109d268cc78b5d421684b181a507f8b8d27c7ce93f2ce4"
+ },
+ "scope": {
+  "no_tuning_until_locked": true,
+  "no_engine_change_until_locked": true,
+  "cpu_only": true,
+  "remote": "none"
+ },
+ "block_layout": {
+  "source": "Blake t50u (2:00 PM CT, relayed)",
+  "design": "P2R_DESIGN.md section 2.6",
+  "p3_input": "Block kinds, columns, id scheme and footer are proposed inputs to P3 (Network contract v1); criteria/P3 not touched"
+ },
+ "held_out": {
+  "rule": "Single look. Tuning (penalty multiplier calibration only) on practice seeds only; freeze by sha; then one held-out run; no change after the look; a FAIL goes to failed -> rca and is never re-labelled.",
+  "seed_set": "FRESH (approved default t52s2): 60 seeds from Python secrets.randbits(63), checked against the P2R practice seeds, the P2 practice seeds and all seeds below 100000 (no overlap). The old P2 sealed file was not opened for this check.",
+  "file": "outside the repo: C:\\Users\\DEVn-1\\MathPhysicsLab\\p2r_sealed\\HELDOUT_SEEDS.json (read-only; never displayed, committed or synced)",
+  "file_sha256": "c79d378322bfdede7e043497a10facfa9296e330f42ab153988b09e4c26871da",
+  "seed_list_sha256": "297ce0529f845ce30df0a1de3f03f8ab62b92b77cb52fea3ac6b4b1dae2f82da",
+  "n": 60,
+  "old_p2_sealed_set": {
+   "file_sha256": "454286d59176a801e524549251f970e4b0ff2d622eacce3579c92cb5094ab12c",
+   "seed_list_sha256": "4a7821d8393c35139e04fd50739d888fdf6cbcea96fd6853cb3d80665102ba5e",
+   "status": "untouched, on record, never opened"
+  },
+  "seeds_never_displayed_committed_or_synced": true
+ },
+ "practice": {
+  "file": "criteria/P2R/PRACTICE_SEEDS.json",
+  "n": 60,
+  "rule": "open list 200001-200060; the only seeds used for penalty tuning",
+  "seed_list_sha256": "244aa7ee6cfa02e7c81ee510ad15df8f5cd86c703d6e998f6dcd894e7f426def",
+  "file_sha256": "134659131ee18185cef69601a4e9b82bbe25a497816007d57752ec806eb3f848"
+ },
+ "seed_list_sha256_definition": "sha256 of json.dumps(seeds, separators=(',', ':')) as UTF-8",
+ "protocol": {
+  "note": "Operational definitions fixed at lock time, before any P2R run. They define how each approved limit is measured; no limit value is changed.",
+  "families_module": {
+   "file": "tools/p2r_families.py",
+   "sha256": "7515c02510c6920ac334cac4134a598e8727a84b8d4def1ef72c6de22a5d4d15",
+   "label": "SYNTHETIC data only; generator constants are the P2 suite's observed ranges (specs-use-observed-ranges rule)"
+  },
+  "slice_parts": "gaps (every stream), scale (value channel x when present), relation (y on x on the shared index when y is present). Each family's 'expect' gives the exact change count per part that is run.",
+  "detection": "P2R.1: a seed counts as detected when every run part reports exactly its expected count and every expected change meets the P2R.3 per-seed bound. Rate = detected seeds / seeds, per change family.",
+  "false_alarm": "P2R.2: a seed is a false alarm when any run part reports one or more changes. Rate per no-change family.",
+  "localisation": "P2R.3: i_hat is the first stream item index of the new segment; i_true is the first item at or after the generator change time; n is the stream's item count. Per-seed bound on every expected change; median over all expected changes of the family.",
+  "reconstruction": {
+   "applies": "Every seed of every family where the metric is defined; each limit must hold on every such seed (no rate).",
+   "R_count": "gaps part, all families: max_i |N_hat(t_i) - i| / n, N_hat linear in time inside each gap segment between its first and last item.",
+   "R_scale": "scale part, families with x: max over dyadic levels j of |log2 E_hat_j - log2 E_j|, E_j = mean squared Haar detail of the whole standardized series at level j (details fully inside the stream), E_hat_j = item-weighted mean of the per-segment energies (details fully inside each segment).",
+   "R_value": "families N2 and N5: residual variance of standardized x around its per-segment means, compared with the generator's true ratio 1.0; bound |ratio/1.0 - 1| <= 0.10.",
+   "R_relation": "relation part: per segment with a nonzero true coefficient, |g_hat - g_true| / |g_true| (C30w segment 1; C36w_agree and C36w_relation_only both segments; C36w_scale_only and N4 the single segment). Applied when the relation segmentation matches the expected count."
+  },
+  "c30w_extra": "Relation present before and absent after the change (presence: segment BIC prefers the slope model, k*log(var(y)/var(resid)) > log k); no appearance; energy-drift ratio (pre-change model residual energy after vs before, per item) > 10.",
+  "c36w_alignment": "aligned iff a scale change and a relation change lie within 0.01*n items of each other.",
+  "invariance": "P2R.5: every seed of every family is rerun under each time transform t -> a*t + b (a in {1e-3,1,60,3600}, b in {0, 1e6*u}; values unchanged) and each value transform x,y -> c*v + d (c in {1e-3,2.54,1e3}, d in {0, 10*s}; times unchanged). u = own median positive gap and s = 1.4826*MAD of the untransformed series. Change indices must equal the untransformed run exactly; R_count, R_scale, R_value and R_relation equal to relative 1e-9 (absolute 1e-12 where the reference is 0).",
+  "agnostic": "P2R.6: N1/C32w (event-only), N2 (regular grid), N5 and the pair families (irregular) go through the same public detector call with no type-specific argument.",
+  "no_seconds_check": "P2R.7: AST scan of the new detector, slice, rebuild, online and block modules: function arguments and module-level names ending _s/_sec/_seconds or named window/width/step, and keyword arguments with those names: 0 findings.",
+  "determinism": "P2R.10: the practice evaluation outputs and the block containers of the first 3 practice seeds of every family, produced twice in separate processes with PYTHONHASHSEED=0 and CUDA_VISIBLE_DEVICES='', are byte-identical.",
+  "blocks": "P2R.11 on every seed of every family; P2R.12 on the pair families with a container holding the node blocks and both relations (y on x, x on y); bytes counted through a read-tracking wrapper, the footer length includes the fixed trailer; P2R.13 by rebuilding twice and with the input streams renamed and reordered.",
+  "tuning": "Penalty beta = m_part * p_part * log(n) per part (gaps, scale, relation). Only m_part is tuned, on practice seeds, over the grid {0.5, 0.75, 1, 1.5, 2, 3, 4, 6, 8}; every trial is recorded. Selection: for each part, the passing multipliers are those for which P2R.1-P2R.3 hold on practice for every family where the part is judged; choose the median of the passing set (lower median if even). If a part has no passing value: no held-out look, P2R goes failed -> rca.",
+  "freeze": "Before the held-out look: sha256 of the engine detector modules and the chosen multipliers are written to a FREEZE file and committed; the held-out runner refuses any mismatch and refuses to run twice."
+ }
+}

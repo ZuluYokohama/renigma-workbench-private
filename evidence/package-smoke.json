@@ -1,0 +1,289 @@
+{
+  "executable": "D:\\renigma-workbench\\dist\\RenigmaWorkbench\\RenigmaWorkbench.exe",
+  "sha256": "72938d04ca389b401cb742dabf7ef9c48a34a793ce984a9cb2ef0b7ca3dd14eb",
+  "developer_paths_hidden": true,
+  "system_toolkit_hidden": true,
+  "cpu_only": false,
+  "cases": [
+    {
+      "engine": "layered",
+      "operation": "run",
+      "backend": {
+        "requested": "cpu",
+        "used": "cpu",
+        "precision": "float64"
+      },
+      "seconds": 6.391462900035549,
+      "passed": true
+    },
+    {
+      "engine": "analysis",
+      "operation": "analyze",
+      "backend": {
+        "requested": "cpu",
+        "used": "cpu",
+        "precision": "float64"
+      },
+      "seconds": 0.5772587000392377,
+      "passed": true
+    },
+    {
+      "engine": "analysis",
+      "operation": "precision",
+      "backend": {
+        "requested": "cpu",
+        "used": "cpu",
+        "precision": "float64"
+      },
+      "seconds": 0.45054490002803504,
+      "passed": true
+    },
+    {
+      "engine": "analysis",
+      "operation": "diffusion",
+      "backend": {
+        "requested": "cpu",
+        "used": "cpu",
+        "precision": "float64"
+      },
+      "seconds": 0.4486287999898195,
+      "passed": true
+    },
+    {
+      "engine": "analysis",
+      "operation": "multiscale",
+      "backend": {
+        "requested": "cpu",
+        "used": "cpu",
+        "precision": "float64"
+      },
+      "seconds": 0.46288130001630634,
+      "passed": true
+    },
+    {
+      "engine": "analysis",
+      "operation": "sheaf",
+      "backend": {
+        "requested": "cpu",
+        "used": "cpu",
+        "precision": "float64"
+      },
+      "seconds": 0.6955384999746457,
+      "passed": true
+    },
+    {
+      "engine": "analysis",
+      "operation": "involvement",
+      "backend": {
+        "requested": "cpu",
+        "used": "cpu",
+        "precision": "float64"
+      },
+      "seconds": 0.5007559999939986,
+      "passed": true
+    },
+    {
+      "engine": "renigma",
+      "operation": "walkforward",
+      "backend": {
+        "requested": "cpu",
+        "used": "cpu",
+        "precision": "float64"
+      },
+      "seconds": 0.3229579000035301,
+      "passed": true
+    },
+    {
+      "engine": "renigma",
+      "operation": "orbitlock",
+      "backend": {
+        "requested": "cpu",
+        "used": "cpu",
+        "precision": "float64"
+      },
+      "seconds": 0.2723475999664515,
+      "passed": true
+    },
+    {
+      "engine": "renigma",
+      "operation": "veriseam",
+      "backend": {
+        "requested": "cpu",
+        "used": "cpu",
+        "precision": "float64"
+      },
+      "seconds": 0.27047440002206713,
+      "passed": true
+    },
+    {
+      "engine": "spatial",
+      "operation": "run",
+      "backend": {
+        "requested": "cpu",
+        "used": "cpu",
+        "precision": "float64"
+      },
+      "seconds": 0.3142907000146806,
+      "passed": true
+    },
+    {
+      "engine": "planar",
+      "operation": "run",
+      "backend": {
+        "requested": "cpu",
+        "used": "cpu",
+        "precision": "float64",
+        "library": "SciPy DOP853"
+      },
+      "seconds": 0.7252924999920651,
+      "passed": true
+    },
+    {
+      "engine": "analysis",
+      "operation": "precision",
+      "backend": {
+        "requested": "gpu",
+        "used": "gpu",
+        "precision": "float64",
+        "device": 0,
+        "name": "NVIDIA GeForce RTX 5070",
+        "compute_capability": "12.0",
+        "library": "CuPy",
+        "accelerated_operations": [
+          "precision"
+        ]
+      },
+      "seconds": 3.6800094000063837,
+      "passed": true
+    },
+    {
+      "engine": "analysis",
+      "operation": "diffusion",
+      "backend": {
+        "requested": "gpu",
+        "used": "gpu",
+        "precision": "float64",
+        "device": 0,
+        "name": "NVIDIA GeForce RTX 5070",
+        "compute_capability": "12.0",
+        "library": "CuPy",
+        "accelerated_operations": [
+          "precision",
+          "diffusion"
+        ]
+      },
+      "seconds": 1.1216312000178732,
+      "passed": true
+    },
+    {
+      "engine": "planar",
+      "operation": "run",
+      "backend": {
+        "requested": "gpu",
+        "used": "gpu",
+        "precision": "float64",
+        "device": 0,
+        "name": "NVIDIA GeForce RTX 5070",
+        "compute_capability": "12.0",
+        "library": "CUDA native solver",
+        "accelerated_operations": [
+          "run"
+        ]
+      },
+      "seconds": 0.8832456999807619,
+      "passed": true
+    },
+    {
+      "engine": "planar",
+      "operation": "verify",
+      "backend": {
+        "requested": "gpu",
+        "used": "gpu",
+        "precision": "float64",
+        "device": 0,
+        "name": "NVIDIA GeForce RTX 5070",
+        "compute_capability": "12.0",
+        "library": "CUDA native solver",
+        "accelerated_operations": [
+          "verify"
+        ]
+      },
+      "seconds": 0.8039631000137888,
+      "passed": true
+    },
+    {
+      "engine": "analysis",
+      "operation": "precision",
+      "backend": {
+        "requested": "gpu",
+        "used": "gpu",
+        "precision": "float64",
+        "device": 1,
+        "name": "NVIDIA GeForce GTX 1660 Ti",
+        "compute_capability": "7.5",
+        "library": "CuPy",
+        "accelerated_operations": [
+          "precision"
+        ]
+      },
+      "seconds": 1.250709799991455,
+      "passed": true
+    },
+    {
+      "engine": "analysis",
+      "operation": "diffusion",
+      "backend": {
+        "requested": "gpu",
+        "used": "gpu",
+        "precision": "float64",
+        "device": 1,
+        "name": "NVIDIA GeForce GTX 1660 Ti",
+        "compute_capability": "7.5",
+        "library": "CuPy",
+        "accelerated_operations": [
+          "precision",
+          "diffusion"
+        ]
+      },
+      "seconds": 1.1952906000078656,
+      "passed": true
+    },
+    {
+      "engine": "planar",
+      "operation": "run",
+      "backend": {
+        "requested": "gpu",
+        "used": "gpu",
+        "precision": "float64",
+        "device": 1,
+        "name": "NVIDIA GeForce GTX 1660 Ti",
+        "compute_capability": "7.5",
+        "library": "CUDA native solver",
+        "accelerated_operations": [
+          "run"
+        ]
+      },
+      "seconds": 1.0676971999928355,
+      "passed": true
+    },
+    {
+      "engine": "planar",
+      "operation": "verify",
+      "backend": {
+        "requested": "gpu",
+        "used": "gpu",
+        "precision": "float64",
+        "device": 1,
+        "name": "NVIDIA GeForce GTX 1660 Ti",
+        "compute_capability": "7.5",
+        "library": "CUDA native solver",
+        "accelerated_operations": [
+          "verify"
+        ]
+      },
+      "seconds": 0.9249014999950305,
+      "passed": true
+    }
+  ],
+  "passed": true
+}

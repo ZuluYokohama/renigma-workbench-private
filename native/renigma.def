@@ -1,0 +1,17 @@
+LIBRARY renigma
+EXPORTS
+    renigma_ctx_sizeof
+    renigma_default_objective
+    renigma_engine_init
+    renigma_engine_step
+    renigma_run_walkforward
+    renigma_run_walkforward_ex
+    orbitlock_default_env
+    orbitlock_moon_ephem
+    orbitlock_propagate_ks
+    orbitlock_propagate_cowell_rk4
+    orbitlock_ctx_init
+    orbitlock_step_angles_od
+    veriseam_default_cfg
+    veriseam_ctx_init
+    veriseam_solve_v3

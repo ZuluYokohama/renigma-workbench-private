@@ -1,0 +1,2 @@
+# P2R_CRITERIA.json lock. Never edited; changes go in an addendum with its own lock line.
+daa05adaebe6437077c4f21a00dbac56771361052caae318171575ddc51ccc71  P2R_CRITERIA.json  locked 2026-11-03T14:14:57-06:00 by Blake (card answer t52s2, 2:04 PM CT 3 Nov 2026)

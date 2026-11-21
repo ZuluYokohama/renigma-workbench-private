@@ -1,0 +1,51 @@
+{
+  "runtime": "podman",
+  "command": [
+    "podman"
+  ],
+  "image": "sha256:9e1fa3183ce71070a422e13121a49eab4ada0ce6d0be22a3a57e4439b090ad4a",
+  "profile": "native-cpu-v1",
+  "packaged_runner_sha256": "3b07dab6b21163e3fb74b84bd1b99260717809f7c200e7e0444c1775d613bbab",
+  "limits": {
+    "timeout_s": 10,
+    "memory_bytes": 536870912,
+    "pids": 64,
+    "cpus": 1.0,
+    "tmpfs_bytes": 16777216,
+    "nofile": 64,
+    "fsize_bytes": 16777216,
+    "max_input_bytes": 262144,
+    "max_output_bytes": 65536
+  },
+  "packaged_tracer_sha256": "32ae6dddb8bc75461c0724d1607453340d7831a96555f5482bff2b90aa29bafd",
+  "packaged_native_ast_sha256": "fb31996785e1db3a959f956ff20e5597071e667bba5d70ef740c3cf2dd8e6d30",
+  "ready": true,
+  "problems": [],
+  "engine": {
+    "kind": "podman",
+    "server_version": "5.8.9",
+    "engine_id": null,
+    "os_type": "linux",
+    "cgroup_version": "v2",
+    "security_options": [
+      "name=seccomp,profile=/usr/share/containers/seccomp.json"
+    ],
+    "docker_host": null,
+    "docker_host_local": true
+  },
+  "image_info": {
+    "id": "sha256:9e1fa3183ce71070a422e13121a49eab4ada0ce6d0be22a3a57e4439b090ad4a",
+    "runner_sha256": "3b07dab6b21163e3fb74b84bd1b99260717809f7c200e7e0444c1775d613bbab",
+    "profile": "native-cpu-v1",
+    "native_ast_sha256": "fb31996785e1db3a959f956ff20e5597071e667bba5d70ef740c3cf2dd8e6d30",
+    "tracer_sha256": "32ae6dddb8bc75461c0724d1607453340d7831a96555f5482bff2b90aa29bafd",
+    "harness_version": "0.2.0.dev0",
+    "architecture": "amd64",
+    "entrypoint": [
+      "python",
+      "-I",
+      "/opt/jovin-harness/native_runner.py"
+    ],
+    "native_attempt": null
+  }
+}

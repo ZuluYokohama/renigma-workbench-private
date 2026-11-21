@@ -1,0 +1,59 @@
+PASS las tab: split on TAB as declared  TAB
+PASS las tab: repeated names made unique  ['Hole', 'DATE', 'TIME', 'Flow', 'Flow_2', 'Note', 'Mud']
+PASS las tab: text column kept, spaces intact
+PASS las tab: NULL is missing (numeric)
+PASS las tab: a real 0.0 stays 0.0
+PASS las tab: NULL / empty is missing (text)
+PASS las tab: clock from DATE + TIME text  DATE + TIME columns
+PASS las wrapped: 3 rows x 5 curves  3
+PASS las wrapped: values in place, NULL missing
+PASS las mismatch: 2 bad rows skipped  bad=2
+PASS las mismatch: reported as unsure  ['2 data lines did not have 3 columns and were skipped (seen widths [(4, 1), (2, 1)])']
+PASS las mismatch: NULL missing
+PASS time las: clock from numeric DATE + TIME  [np.float64(0.0), np.float64(1.0), np.float64(2.0), np.float64(2.0), np.float64(3.0), np.float64(5.0)]
+PASS time las: auto picks time axis  clock built from DATE + TIME columns ['DATE', 'TIME']
+PASS time las: repeated second dropped, DEPT kept as channel
+PASS time las: t from clock  [np.float64(0.0), np.float64(1.0), np.float64(2.0), np.float64(3.0), np.float64(5.0)]
+PASS time las: NULL stays missing after prepare
+PASS time las: engine runs
+PASS no-time las: index mode, reason given  no clock found in the file
+PASS no-time las: repeats dropped
+PASS no-time las: engine runs (index_default)
+PASS forced --axis index on a time file
+PASS .dat: header block detected (8 lines + blank)  {'preamble_lines': 9, 'header_line': None, 'units_line': None, 'data_start_line': 9}
+PASS .dat: 6 readings, in order
+PASS .dat: header-block labels only (no values)  ['Receiver Version', 'Pressure Transducer Max', 'Pulse Width', 'ModeNumber', 'SSN', 'TSN', 'Data Type', 'Start Time']
+PASS .dat: no clock -> row order, single column is a channel (nothing dropped)  6
+PASS .dat: row-number guide declared as the index, noted
+PASS .dat: engine runs (index_default, row-number guide)
+PASS clock set forward by years: later stretch used, reported  ['the clock jumps forward by more than 30 days 1 time(s) (for example a tool clock that was reset); only the longest stretch where it runs forward was used: file rows 2 to 7 of 8, 2 rows left out']
+PASS constant channel: no lo/hi declared, said so  {'description': 'constant in the rows used; no observed range declared', 'name': 'FLAG', 'unit': '1'}
+PASS constant channel: engine runs
+PASS csv units: header + units row found  {'preamble_lines': 4, 'header_line': 4, 'units_line': 5, 'data_start_line': 6}
+PASS csv units: names and units
+PASS csv units: empty cells are missing, 0.0 stays
+PASS csv units: clock from text Time (month first, sure since day 31)  []
+PASS csv no units: header is the line right before data
+PASS csv no units: day/month order reported as unsure
+PASS csv: prepare uses the time axis
+PASS csv: engine runs
+PASS records: pivoted into columns
+PASS records: absent key is missing
+PASS records: 'key: value' header lines are not records  {'preamble_lines': 4, 'data_start_line': 4}['Tool', 'Operator', 'Job', 'Comments']
+PASS records: a key repeated inside a record is reported  ['1 keys appeared twice inside one record; only the later reading was kept']
+PASS sql copy: tables found  ['public.T0001', 'public.timedata', 'public.witsidcfg']
+PASS sql copy: CREATE columns read
+PASS sql copy: \N is missing
+PASS sql copy: escapes decoded
+PASS sql copy: id=value lists spread  ['timedate', 'realtime:0001', 'realtime:0002']
+PASS sql copy: prepare one table on its clock
+PASS sql: unordered rows sorted by the clock, repeated stamp dropped  ["the table's rows have no set order, so they were sorted by the clock", '1 rows repeating an earlier time stamp were dropped']
+PASS clock that jumps back: longest forward stretch used and reported  ['UNSURE: day/month order cannot be told from the data; month-first assumed', 'the clock jumps back 1 time(s) (for example a tool clock that was reset); only the longest stretch where it runs forward was used: file rows 2 to 7 of 8, 2 rows left out']6
+PASS sql copy: several tables -> streams on one clock
+PASS sql copy: engine runs on the multi-stream input
+PASS sql insert: rows incl. multi-line and column-less INSERT  3
+PASS sql insert: quoted comma / parens / '' kept
+PASS sql insert: NULL is missing
+PASS inventory: every fixture parsed  []
+
+ALL PASS  (0 failing)

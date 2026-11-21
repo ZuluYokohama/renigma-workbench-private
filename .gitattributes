@@ -1,0 +1,7 @@
+# Preserve the exact bytes enrolled by Jovin, including source line endings.
+* -text
+*.zip binary
+*.png binary
+*.npz binary
+*.dll binary
+*.exe binary

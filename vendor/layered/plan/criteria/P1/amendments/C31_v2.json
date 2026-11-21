@@ -1,0 +1,18 @@
+{
+ "id": "C31_scaling_stable",
+ "version": 2,
+ "supersedes": {
+  "file": "private/criteria/core/PREREGISTERED_CRITERIA_ADDENDUM_dynamics.json",
+  "sha256": "f58f411ac0bdb9bfa8c1ddbfa1cc74af30e09f53ad622ab7055b173b633a0f8e",
+  "criterion": "C31_scaling_stable"
+ },
+ "criterion": "Stationary Poisson (20/s, 300 s), windows 30 s step 10 s: every |beta - 1| <= 0.31 (4 x the analytic single-window sd of 0.077), |mean beta - 1| <= 0.10, std(beta) across windows <= 0.10, zero regime changes (delta_min = 0.5).",
+ "change": "Per-window bound 0.15 -> 0.31 (4 analytic sd); a mean-beta check is added; std(beta) <= 0.10 and 'zero regime changes' are unchanged. The zero-changes part stays a failure until the P2 method fix.",
+ "rationale": "Analytic sd of one 30 s window's beta is about 0.077 (Var log s^2 ~ (2 + 1/lam)/(nb - 1), least-squares weights on log Delta; nested-bin correlation ignored). 0.15 is 1.94 sd, so about 10 independent windows all pass with probability about 0.59 even for a perfect method. Alternative for Blake: retire the per-window bound and keep only the mean and std checks. See plan/evidence/P1/DR_C31_scaling_stable.md.",
+ "status": "draft, inactive",
+ "active": false,
+ "post_hoc": true,
+ "post_hoc_note": "Written on 3 Nov 2026 (CT) AFTER seeing the P0 result. Not active: the locked original stays the rule until Blake approves this version in his own words; it would then get its own lock line.",
+ "label": "SYNTHETIC test data only",
+ "confidential": "Proprietary to Blake Jones. Do not publish."
+}

@@ -1,0 +1,18 @@
+{
+ "id": "C23_isi_statistics_SYNTHETIC",
+ "version": 2,
+ "supersedes": {
+  "file": "private/criteria/core/PREREGISTERED_CRITERIA_ADDENDUM_intervals.json",
+  "sha256": "de4a545cd781942c9a02f802aadfa0eb3a126338786b3b05be48348864c03f03",
+  "criterion": "C23_isi_statistics_SYNTHETIC"
+ },
+ "criterion": "Poisson process (rate 10/s, n=20000): |CV-1| < 0.03, |B| < 0.02, |LV-1| < 0.05. Strictly periodic events: CV < 1e-6 and |B+1| < 1e-6. Alternating short/long ISI process (0.01 s, 1.0 s, with n=2000): |B - B_exact| < 1e-6 and |LV - LV_exact| < 1e-6, where B_exact = -0.0102451 and LV_exact = 2.8823645 are the closed-form values for the exact test sequence (1999 intervals: 1000 of 1.0 s and 999 of 0.01 s, population sd), and LV > 1.5.",
+ "change": "Alternating part only: 'B > 0.3' replaced by the analytic B; LV > 1.5 kept and an exact LV check added.",
+ "rationale": "B = (sd - mean)/(sd + mean) is about -0.01 for two equally frequent intervals 0.01 s and 1.0 s, so 'B > 0.3' was a wrong expectation. Values are computed from the process definition, not fitted. See plan/evidence/P1/DR_C23_isi_controls.md.",
+ "status": "draft, inactive",
+ "active": false,
+ "post_hoc": true,
+ "post_hoc_note": "Written on 3 Nov 2026 (CT) AFTER seeing the P0 result. Not active: the locked original stays the rule until Blake approves this version in his own words; it would then get its own lock line.",
+ "label": "SYNTHETIC test data only",
+ "confidential": "Proprietary to Blake Jones. Do not publish."
+}

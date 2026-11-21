@@ -1,0 +1,461 @@
+{
+ "lock_verified": {
+  "KERNEL_CRITERIA.json": true,
+  "KERNEL_CRITERIA_ADDENDUM_availability.json": true
+ },
+ "n_fail": 2,
+ "n_pass": 13,
+ "results": {
+  "K10_null_vs_zero": {
+   "detail": {
+    "i_samples": [
+     55,
+     55
+    ],
+    "ii_edges": [
+     51,
+     51,
+     "no edge touches a null"
+    ],
+    "iii_energy": [
+     2647.9294339199387,
+     2647.929433919938
+    ],
+    "iv_weights": true,
+    "v_zero_filled_edges": [
+     59,
+     59
+    ],
+    "vi_crossings": [
+     9,
+     9
+    ]
+   },
+   "pass": true
+  },
+  "K11_conditional_gating": {
+   "detail": {
+    "i_y_spans": {
+     "got": [
+      [
+       0.1,
+       15.0
+      ],
+      [
+       40.1,
+       59.9
+      ]
+     ],
+     "pred": [
+      [
+       0.1,
+       15.0
+      ],
+      [
+       40.1,
+       59.9
+      ]
+     ]
+    },
+    "ii": {
+     "check": true,
+     "gate": true,
+     "strict_refused": true
+    },
+    "iii_activity_events": true,
+    "iv_y_edges_inside_spans": [
+     true,
+     347
+    ],
+    "v_cross_stream_refused": true
+   },
+   "pass": true
+  },
+  "K12_async_interval_alignment": {
+   "detail": {
+    "equal_time_refused": true,
+    "msg": "relations[0]: equal_time needs both sides present on identical samples, but presence is asynchronous; use an interval relation (Δ); the kernel never resamples",
+    "pairs": [
+     179,
+     179
+    ],
+    "present_counts_preserved": true
+   },
+   "pass": true
+  },
+  "K1_reproduce_example1": {
+   "detail": {
+    "fields": {
+     "0:time_adjacency:series->series.edges": [
+      323,
+      323
+     ],
+     "0:time_adjacency:series->series.edges_nonzero": [
+      323,
+      323
+     ],
+     "0:time_adjacency:series->series.energy": [
+      0.0020046382192108947,
+      0.0020046382192108947
+     ],
+     "0:time_adjacency:series->series.radius": [
+      0.00494317587459264,
+      0.00494317587459264
+     ],
+     "1:selected_index:series->series.edges": [
+      323,
+      323
+     ],
+     "1:selected_index:series->series.edges_nonzero": [
+      64,
+      64
+     ],
+     "1:selected_index:series->series.energy": [
+      40.65187904046617,
+      40.65187904046617
+     ],
+     "1:selected_index:series->series.radius": [
+      1.0,
+      1.0
+     ]
+    },
+    "n_spans": 9,
+    "total_energy": [
+     40.65388367868538,
+     40.65388367868538
+    ]
+   },
+   "pass": true
+  },
+  "K2_reproduce_example2": {
+   "detail": {
+    "energies": {
+     "0:derived:unit0->fused": [
+      9.007110809624324e-27,
+      9.007110809624324e-27
+     ],
+     "1:time_adjacency:fused->fused": [
+      1672.1341564512652,
+      1672.1341564512652
+     ],
+     "2:equal_time:rate_path->reference_path": [
+      8918.599341990392,
+      8918.599341990392
+     ]
+    },
+    "event_graph": {
+     "n_edges": [
+      9094,
+      9094
+     ],
+     "n_events": [
+      2006,
+      2006
+     ],
+     "tau_s": [
+      0.009958039,
+      0.009958039
+     ]
+    }
+   },
+   "pass": true
+  },
+  "K3_reproduce_dynamics_variance_linegraph": {
+   "detail": {
+    "dyn_keys_equal": {
+     "F": true,
+     "appear": true,
+     "dF_dt": true,
+     "disappear": true,
+     "energy_vs_first_snapshot": true,
+     "present": true,
+     "regime": true
+    },
+    "iterate_equal": true,
+    "variance_x": true,
+    "variance_y": true
+   },
+   "pass": true
+  },
+  "K4_operator_properties": {
+   "detail": {
+    "K1": {
+     "all_hold": true,
+     "checks": [
+      "L.energy_identity_linear_blocks",
+      "L.psd_random_forms",
+      "L.symmetric",
+      "V.constant_invariance",
+      "V.quadratic_scaling",
+      "W.observed_span_nondecreasing",
+      "W.physical_in_unit_interval",
+      "Δ.shift_invariance",
+      "Λ.dual_reconstruction",
+      "Λ.node_weight_is_endpoint_mean",
+      "δ.linear"
+     ]
+    },
+    "K2": {
+     "all_hold": true,
+     "checks": [
+      "L.psd_random_forms",
+      "L.symmetric",
+      "V.constant_invariance",
+      "V.quadratic_scaling",
+      "W.observed_span_nondecreasing",
+      "W.physical_in_unit_interval",
+      "Δ.shift_invariance",
+      "Λ.dual_reconstruction",
+      "Λ.node_weight_is_endpoint_mean",
+      "δ.linear"
+     ]
+    },
+    "K3": {
+     "all_hold": true,
+     "checks": [
+      "L.energy_identity_linear_blocks",
+      "L.psd_random_forms",
+      "L.symmetric",
+      "V.constant_invariance",
+      "V.quadratic_scaling",
+      "W.observed_span_nondecreasing",
+      "W.physical_in_unit_interval",
+      "Λ.dual_reconstruction",
+      "Λ.node_weight_is_endpoint_mean",
+      "δ.linear"
+     ]
+    },
+    "ex1_index": {
+     "all_hold": true,
+     "checks": [
+      "L.energy_identity_linear_blocks",
+      "L.psd_random_forms",
+      "L.symmetric",
+      "P.carrier_increasing_time_preserved",
+      "V.constant_invariance",
+      "V.quadratic_scaling",
+      "W.physical_in_unit_interval",
+      "Δ.shift_invariance",
+      "Λ.dual_reconstruction",
+      "Λ.node_weight_is_endpoint_mean",
+      "δ.linear"
+     ]
+    },
+    "missing": []
+   },
+   "pass": true
+  },
+  "K5_determinism_and_mode_hash": {
+   "detail": {
+    "changed": {
+     "event_kind": true,
+     "relation_nodes": true,
+     "weight_basis": true,
+     "window_basis": true
+    },
+    "preset_expansion_equal": true,
+    "presets_distinct": false,
+    "summary_sha": [
+     "f490c113d6f898d855fad501f7f7af9b0eb27617e7d2cd7bcba38a8d123f66c7",
+     "f490c113d6f898d855fad501f7f7af9b0eb27617e7d2cd7bcba38a8d123f66c7"
+    ]
+   },
+   "pass": false
+  },
+  "K6_cli_roundtrip": {
+   "detail": {
+    "dir": "<TEMP>/kernel_k6_fixed",
+    "exit": [
+     0,
+     0
+    ],
+    "mode_json_hash_equal": true,
+    "preset_override": true,
+    "stderr": "",
+    "summary_equal": true
+   },
+   "pass": true
+  },
+  "K7a_two_modes_index_vs_clock": {
+   "detail": {
+    "clock_pairs": 812,
+    "n_carriers": [
+     5,
+     5
+    ],
+    "pairs": [
+     155,
+     264,
+     68,
+     68,
+     110
+    ]
+   },
+   "pass": true
+  },
+  "K7b_two_modes_weight_basis": {
+   "detail": {
+    "observed": {
+     "max_err": 0.0,
+     "nan_positions_equal": true,
+     "relation_node_weights_exact": true
+    },
+    "physical": {
+     "max_err": 0.0,
+     "nan_positions_equal": true,
+     "relation_node_weights_exact": true
+    }
+   },
+   "pass": true
+  },
+  "K7c_two_modes_events": {
+   "detail": {
+    "crossings": [
+     1,
+     1
+    ],
+    "samples": [
+     324,
+     324
+    ]
+   },
+   "pass": true
+  },
+  "K7d_two_modes_windows": {
+   "detail": {
+    "data_step": [
+     50.97574099389277,
+     50.97574099389277
+    ],
+    "data_width": [
+     203.90296397557108,
+     203.90296397557108
+    ]
+   },
+   "pass": true
+  },
+  "K8_invalid_modes_refused": {
+   "detail": {
+    "1_no_monotone_span": {
+     "msg": "primary_index: r.s has no strictly monotone span in direction -1 with >= 3 samples; re-indexing is undefined",
+     "names_field": true,
+     "refused": true,
+     "stage": "validation (before operators)"
+    },
+    "2_scope_all": {
+     "msg": "primary_index.scope must be 'valid_spans': inversion t(s) exists only on strictly monotone spans; got 'all'",
+     "names_field": true,
+     "refused": true,
+     "stage": "mode construction"
+    },
+    "3_index_with_derived": {
+     "msg": "relation_types 'derived'/'equal_time' are defined on identical clock-time arrays and cannot run on selected-index carriers; remove them or use primary_index.kin",
+     "names_field": true,
+     "refused": true,
+     "stage": "mode construction"
+    },
+    "4_physical_without_bounds": {
+     "msg": "weights: physical basis needs declared bounds; series.s has none (use 'observed' or 'auto', or declare lo/hi)",
+     "names_field": true,
+     "refused": true,
+     "stage": "validation (before operators)"
+    },
+    "5_coupling_without_dynamics": {
+     "msg": "levels.coupling needs levels.dynamics and levels.variance",
+     "names_field": true,
+     "refused": true,
+     "stage": "mode construction"
+    },
+    "6_crossings_without_level": {
+     "msg": "events[0] (crossings) needs 'level' (a number or 'median')",
+     "names_field": true,
+     "refused": true,
+     "stage": "mode construction"
+    },
+    "7_unknown_key": {
+     "msg": "unknown mode key 'bogus'; allowed: ['availability_enforcement', 'caps', 'check_properties', 'events', 'levels', 'out_of_bounds', 'primary_index', 'relation_type",
+     "names_field": true,
+     "refused": true,
+     "stage": "mode construction"
+    },
+    "8_window_wider_than_span": {
+     "msg": "windows.width=50.0 exceeds the longest valid index span (11.8907 m); no window fits",
+     "names_field": true,
+     "refused": true,
+     "stage": "validation (before operators)"
+    },
+    "9_unknown_preset": {
+     "msg": "unknown preset 'nope'; available: ['clock_default', 'clock_structure', 'events_crossings', 'index_default', 'structural_involvement']",
+     "names_field": true,
+     "refused": true,
+     "stage": "mode construction"
+    }
+   },
+   "pass": true
+  },
+  "K9_core_untouched": {
+   "detail": {
+    "changed": [
+     "channel.py",
+     "dynamics.py",
+     "errors.py",
+     "index.py",
+     "intervals.py",
+     "linegraph.py",
+     "manifold.py",
+     "maps.py",
+     "multiscale.py",
+     "order.py",
+     "relations.py",
+     "schema_export.py",
+     "stream.py",
+     "units.py",
+     "weights.py"
+    ],
+    "checked": 16,
+    "new": [
+     "cayley_dickson.py",
+     "crypto_mining_fiber_manifold_dse.py",
+     "deep_forensic_discoveries.py",
+     "dse_ml_nn_architecture.py",
+     "fast_kernels.py",
+     "fractal_engine.py",
+     "fractal_relationship_search.py",
+     "full_context_omnibus_engine.py",
+     "general_involvement_mode.py",
+     "headless_container_node.py",
+     "las_drilling_bridge.py",
+     "markov_ito_projection.py",
+     "master_dse_handoff_stack.py",
+     "maximally_oriented_knowledge_map.py",
+     "ml_search_bridge.py",
+     "multi_client_examples_bridge.py",
+     "nasa_cmapss_aerospace_vv.py",
+     "nodal_elements_tell_all.py",
+     "nodal_frontier_horizons.py",
+     "options_manifold.py",
+     "phases_p3_p8.py",
+     "pinpoint_log_and_autopilot_loop.py",
+     "recursive_maps_on_maps_tower.py",
+     "sheaf_hodge.py",
+     "sheaf_signal_processing.py",
+     "spy_network_map.py",
+     "spy_relational_tuples.py",
+     "spy_trace_cli_and_vv.py",
+     "spy_transformer_forecast.py",
+     "strict_audit_patch.py",
+     "subenv_policy_allocator.py",
+     "subsurface_mpd_bridge.py",
+     "subsystem_involvement.py",
+     "tokamak_mast_prereg_engine.py",
+     "tooling_bridge.py",
+     "trading_horizon.py",
+     "universal_visual_container.py",
+     "vv_verification_studio.py",
+     "witsml_opcua_live_rig_simulator.py"
+    ]
+   },
+   "pass": false
+  }
+ }
+}

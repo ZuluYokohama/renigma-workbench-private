@@ -1,0 +1,49 @@
+{
+  "format": "jovin-harness.native-plan.v1",
+  "objective": "Compile spatial as C11 and run its enrolled fixture and interface checks.",
+  "configure_args": [
+    "-GNinja",
+    "-DCMAKE_BUILD_TYPE=Release"
+  ],
+  "artifacts": [
+    "build/spatial-fixtures",
+    "build/spatial-regression",
+    "build/spatial-runner"
+  ],
+  "checks": [
+    {
+      "id": "spatial_fixtures",
+      "argv": [
+        "{project}/build/spatial-fixtures"
+      ],
+      "expected_exit": 0
+    },
+    {
+      "id": "spatial_regression",
+      "argv": [
+        "{project}/build/spatial-regression"
+      ],
+      "expected_exit": 0
+    },
+    {
+      "id": "spatial_cli",
+      "argv": [
+        "/usr/local/bin/python",
+        "-I",
+        "-B",
+        "{project}/check_spatial_cli.py",
+        "{project}/build/spatial-runner"
+      ],
+      "expected_exit": 0
+    }
+  ],
+  "gate_checks": {
+    "native_cpu": [
+      "spatial_fixtures",
+      "spatial_regression"
+    ],
+    "cli": [
+      "spatial_cli"
+    ]
+  }
+}

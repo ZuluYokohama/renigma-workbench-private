@@ -1,0 +1,22 @@
+# PROPOSED, NOT APPLIED (P0 deliverable). Blake decides whether these go into
+# C:\Users\DEVn-1\MathPhysicsLab\network-engine\pyproject.toml. Same rules as plan/tools/ruff.toml (SPEC S4).
+# Baseline counts to ratchet down from: plan/evidence/P0/RULES_BASELINE.json.
+
+[tool.ruff]
+target-version = "py310"          # pyproject requires-python >= 3.10
+
+[tool.ruff.lint]
+select = ["C901", "PLR0913", "PLR0915", "S", "B", "BLE", "PLW0603", "E702", "DTZ", "A", "NPY"]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10
+
+[tool.ruff.lint.pylint]
+max-args = 6
+max-statements = 50
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+warn_unreachable = true           # not part of --strict (SPEC S4 R10)
+files = ["src/network_engine"]

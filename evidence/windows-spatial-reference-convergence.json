@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "checkpoints": 4501,
+  "max_reference_difference": "3.08169228462617849759713e-100",
+  "final_native_position_error": "1.41442574204402823042037e-12",
+  "max_native_position_error": "3.42042650367355860049342e-10",
+  "exact_windows_initial_state": true
+}

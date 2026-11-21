@@ -1,0 +1,1000 @@
+{
+ "title": "Network engine: gated phases",
+ "version": "0.3",
+ "written_ct": "2026-11-03 (CT), revised for SPEC/PLAN sequences",
+ "confidential": "Proprietary to Blake Jones. Do not publish.",
+ "scope": "Headless engine only; front end is a separate project.",
+ "current_state": "P2 passed (Blake t55s5, 6:26 PM CT 3 Nov 2026, accepted the P2R held-out results; D12, tag p2-passed). Next phases P3 and DQ1 (drafted, not locked) await Blake's approval; nothing started.",
+ "states": [
+  {
+   "id": "planned",
+   "meaning": "Phase defined; criteria not yet written"
+  },
+  {
+   "id": "drafted",
+   "meaning": "Pass/fail criteria written as a JSON file, not yet locked"
+  },
+  {
+   "id": "locked",
+   "meaning": "Criteria sha256 + CT timestamp recorded in a LOCK file BEFORE any run; the file is never edited again"
+  },
+  {
+   "id": "in_progress",
+   "meaning": "Building/running against the locked criteria"
+  },
+  {
+   "id": "gated",
+   "meaning": "Results written with lock_hashes_match; waiting for gate review"
+  },
+  {
+   "id": "passed",
+   "meaning": "Every exit-gate check passed and any required approval recorded"
+  },
+  {
+   "id": "failed",
+   "meaning": "At least one locked check failed; the FAIL stays on record permanently"
+  },
+  {
+   "id": "rca",
+   "meaning": "Root-cause analysis written for each failed check"
+  },
+  {
+   "id": "amended",
+   "meaning": "A NEW addendum with the amended method is drafted and locked; the original lock is untouched"
+  },
+  {
+   "id": "rescoped",
+   "meaning": "Superseded by a new addendum at Blake's direction; the FAIL stays on record"
+  },
+  {
+   "id": "rerun",
+   "meaning": "Run again against the amended, locked criteria (a fresh single look)"
+  },
+  {
+   "id": "on_hold",
+   "meaning": "Paused by Blake; nothing runs until he releases it"
+  },
+  {
+   "id": "stopped",
+   "meaning": "Closed without passing (negative result kept on record)"
+  }
+ ],
+ "transitions": [
+  [
+   "planned",
+   "drafted"
+  ],
+  [
+   "drafted",
+   "locked"
+  ],
+  [
+   "locked",
+   "in_progress"
+  ],
+  [
+   "in_progress",
+   "gated"
+  ],
+  [
+   "gated",
+   "passed"
+  ],
+  [
+   "gated",
+   "failed"
+  ],
+  [
+   "failed",
+   "rca"
+  ],
+  [
+   "rca",
+   "amended"
+  ],
+  [
+   "amended",
+   "locked"
+  ],
+  [
+   "locked",
+   "rerun"
+  ],
+  [
+   "rerun",
+   "gated"
+  ],
+  [
+   "rca",
+   "rescoped"
+  ],
+  [
+   "rescoped",
+   "drafted"
+  ],
+  [
+   "rca",
+   "stopped"
+  ],
+  [
+   "*",
+   "on_hold"
+  ],
+  [
+   "on_hold",
+   "<previous>"
+  ]
+ ],
+ "rules": [
+  "Criteria are written and sha256-locked before any run (pattern already used in private/criteria/*/CRITERIA_LOCK.txt).",
+  "A locked file is never edited. Changes go in a new addendum with its own lock line; the original lock is kept (pattern: KERNEL_CRITERIA_LOCK.original.txt).",
+  "Every results file carries lock_hashes_match / lock_verified; a mismatch fails the gate automatically.",
+  "A FAIL is never deleted or re-labelled; amendments are labelled post hoc.",
+  "Tuning happens on a tuning seed set; acceptance is one frozen single look on a held-out seed set.",
+  "Synthetic data only on the box; real/client data is validated by Blake on his PC.",
+  "Each state change = one commit, message prefixed with the phase id (e.g. 'P2: lock criteria'); HANDOFF.md updated, timestamped (CT) and signed last.",
+  "Verify step must report 0 sha256 mismatches before anything is copied or shipped.",
+  "Never print or store keys; secret scan fails closed."
+ ],
+ "phases": [
+  {
+   "id": "H1",
+   "name": "Core v0.2 (done)",
+   "track": "main",
+   "state": "gated",
+   "goal": "Domain-agnostic stream core with pre-registered criteria C1–C36.",
+   "entry_conditions": [
+    "Criteria locked 3 Nov 2026 08:20–08:34 CT"
+   ],
+   "deliverables": [
+    "src/network_engine/*.py",
+    "outputs/test_results/preregistered_results.json"
+   ],
+   "criteria": {
+    "file": "criteria/H1/H1_CRITERIA.json",
+    "status": "see evidence",
+    "sha256_lock": null,
+    "locked_at_ct": null,
+    "checks": [
+     {
+      "id": "core_suite",
+      "rule": "All locked core criteria pass",
+      "result": "38 pass / 5 fail (C23, C24, C30, C31, C36_disagree_relation_only)"
+     }
+    ]
+   },
+   "exit_gate": "Cannot pass as-is: 5 locked checks fail. Carried into P1.",
+   "approval_required": {
+    "needed": true,
+    "what": "Blake decides each failure's disposition in P1"
+   },
+   "depends_on": [],
+   "evidence": [
+    "private/criteria/core/CRITERIA_LOCK.txt (sha256 cc034faf…7862)",
+    "outputs/test_results/preregistered_results.json (sha256 343b3cab…b725)",
+    "private/docs/DESIGN.md §7"
+   ],
+   "act": "I",
+   "act_title": "Ground truth",
+   "chapter": 2,
+   "spec_layers": [
+    "L2 Kernel",
+    "L3 Dynamics"
+   ]
+  },
+  {
+   "id": "H2",
+   "name": "Kernel 0.1 (done)",
+   "track": "main",
+   "state": "passed",
+   "goal": "Mode-wrapped run(data, spec, mode) with CLI, presets, availability rules.",
+   "entry_conditions": [
+    "KERNEL_CRITERIA.json locked 08:48:11 CT; availability addendum locked 08:49:18 CT"
+   ],
+   "deliverables": [
+    "src/network_engine/kernel/",
+    "outputs/test_results/kernel_results.json"
+   ],
+   "criteria": {
+    "file": "criteria/H2/H2_CRITERIA.json",
+    "status": "see evidence",
+    "sha256_lock": null,
+    "locked_at_ct": null,
+    "checks": [
+     {
+      "id": "kernel_suite",
+      "rule": "K1–K12 pass with locks verified",
+      "result": "15/15 pass, lock_verified true"
+     }
+    ]
+   },
+   "exit_gate": "Passed. K9 (core untouched) and export equivalence verified.",
+   "approval_required": {
+    "needed": false
+   },
+   "depends_on": [],
+   "evidence": [
+    "private/criteria/kernel/KERNEL_CRITERIA_LOCK.txt (sha256 f2fd7c83…d948)",
+    "outputs/test_results/kernel_results.json (sha256 9ec03be5…13e2)",
+    "private/verify_export_equivalence.py"
+   ],
+   "act": "I",
+   "act_title": "Ground truth",
+   "chapter": 1,
+   "spec_layers": [
+    "L1 Data",
+    "L2 Kernel",
+    "L6 Export & API (v0)"
+   ]
+  },
+  {
+   "id": "P0",
+   "name": "Baseline freeze",
+   "track": "main",
+   "state": "passed",
+   "goal": "Record exactly where the engine stands so every later phase can prove it changed only what it meant to.",
+   "entry_conditions": [
+    "H1 results and H2 results present",
+    "Uncommitted work identified (git status)"
+   ],
+   "deliverables": [
+    "Commit of current working tree (Blake, on his PC)",
+    "BASELINE_LOCK.txt: sha256 of every module, criteria file, lock file and results file",
+    "HANDOFF.md v1 (signed, CT)",
+    "RULES_BASELINE.json (SPEC S4.2 counts) and proposed ruff/mypy settings for pyproject.toml"
+   ],
+   "criteria": {
+    "file": "criteria/P0/P0_CRITERIA.json",
+    "status": "locked: Blake (message pt48u, 12:50 PM CT 3 Nov 2026); P0.B passed: Blake (card answer t48s3, 1:07 PM CT 3 Nov 2026)",
+    "sha256_lock": "e6564b1aec38e36e44cb7f45792a1888ca7c3a9c74d2d63afc53bde4bae4498f",
+    "locked_at_ct": "2026-11-03T12:58:26-06:00",
+    "checks": [
+     {
+      "id": "P0.1",
+      "rule": "Re-run of all four suites reproduces the recorded results byte-for-byte in their summaries",
+      "proposed": true
+     },
+     {
+      "id": "P0.2",
+      "rule": "lock_hashes_match true and kernel lock_verified true",
+      "proposed": true
+     },
+     {
+      "id": "P0.3",
+      "rule": "git status clean after the baseline commit",
+      "proposed": true
+     },
+     {
+      "id": "P0.R",
+      "rule": "RULES_BASELINE.json recorded and hashed; counts match a re-run of ruff, mypy and tools/p10_scan.py",
+      "proposed": true
+     }
+    ]
+   },
+   "exit_gate": "All P0 checks pass and Blake confirms the baseline.",
+   "approval_required": {
+    "needed": true,
+    "what": "Blake commits the working tree and confirms the baseline"
+   },
+   "depends_on": [],
+   "evidence": [
+    "plan/criteria/P0/P0_CRITERIA_LOCK.txt",
+    "plan/evidence/P0/P0_RESULTS.json",
+    "plan/evidence/P0/BASELINE_LOCK.txt",
+    "plan/evidence/P0/MANIFEST.sha256",
+    "plan/evidence/P0/RULES_BASELINE.json",
+    "plan/proposals/P0_pyproject_tools.toml",
+    "plan/HANDOFF.md",
+    "plan/evidence/P0/P0B_CONFIRMATION.json"
+   ],
+   "act": "I",
+   "act_title": "Ground truth",
+   "chapter": 3,
+   "spec_layers": [
+    "L2 Kernel"
+   ],
+   "rules_gate": "ruff check + mypy --strict --warn-unreachable on new/touched files: zero new findings; tools/p10_scan.py counts (recursion, unbounded while, >60-line functions, >6 params) do not rise vs RULES_BASELINE.json (SPEC S4, R10 ratchet)"
+  },
+  {
+   "id": "P1",
+   "name": "Failure triage (no tuning)",
+   "track": "main",
+   "state": "passed",
+   "goal": "Give each of the 5 failing checks a written disposition before anything is changed.",
+   "entry_conditions": [
+    "P0 passed"
+   ],
+   "deliverables": [
+    "FAILURE_REGISTER.md: per failure — evidence, root cause, proposed disposition (fix code / amend criterion as post hoc / accept as limitation)",
+    "Draft addendum for criterion amendments (C23 expectation, C24 edge convention), clearly labelled post hoc"
+   ],
+   "criteria": {
+    "file": "criteria/P1/P1_CRITERIA.json",
+    "status": "locked by Blake (card answer t48s3, 1:07 PM CT 3 Nov 2026)",
+    "sha256_lock": "462a5d726768e3b17e2f3bed82e371d192465ff890b995e60857ea56bf156fb5",
+    "locked_at_ct": "2026-11-03T13:24:31-06:00",
+    "checks": [
+     {
+      "id": "P1.1",
+      "rule": "Each of C23, C24, C30, C31, C36_disagree_relation_only has a disposition with cited evidence",
+      "proposed": true
+     },
+     {
+      "id": "P1.2",
+      "rule": "Original locked criteria files remain byte-identical (hash check)",
+      "proposed": true
+     }
+    ]
+   },
+   "exit_gate": "Register complete and every disposition approved by Blake.",
+   "approval_required": {
+    "needed": true,
+    "what": "Approve each disposition; approve any criterion amendment"
+   },
+   "depends_on": [
+    "P0"
+   ],
+   "evidence": [
+    "evidence/P1/FAILURE_REGISTER.md",
+    "evidence/P1/P1_RESULTS.json",
+    "evidence/P1/P1_DIAG.json",
+    "criteria/P1/P1_CRITERIA_LOCK.txt",
+    "evidence/P1/P1B_CONFIRMATION.json"
+   ],
+   "act": "II",
+   "act_title": "Make it honest",
+   "chapter": 4,
+   "spec_layers": [
+    "L3 Dynamics"
+   ],
+   "rules_gate": "ruff check + mypy --strict --warn-unreachable on new/touched files: zero new findings; tools/p10_scan.py counts (recursion, unbounded while, >60-line functions, >6 params) do not rise vs RULES_BASELINE.json (SPEC S4, R10 ratchet)"
+  },
+  {
+   "id": "P2",
+   "name": "Change-detector tuning",
+   "track": "main",
+   "state": "passed",
+   "goal": "Fix the regime-change detector's late location and false changes under a fresh pre-registration.",
+   "entry_conditions": [
+    "P1 passed",
+    "Tuning and held-out synthetic seed sets chosen and their seeds hashed"
+   ],
+   "deliverables": [
+    "Addendum: candidate detector variants (first-crossing location; step-model fit; delta_min scaled with window)",
+    "Tuning report (tuning seeds only)",
+    "One frozen single-look run on held-out seeds",
+    "Re-baselined K3 reference values (if dynamics output changes)"
+   ],
+   "criteria": {
+    "file": "criteria/P2/P2_CRITERIA.json",
+    "status": "proposed — fixed by Blake at lock time",
+    "sha256_lock": null,
+    "locked_at_ct": null,
+    "checks": [
+     {
+      "id": "P2.1",
+      "rule": "C30: located change within 5 s of the true change (existing tolerance)",
+      "proposed": false
+     },
+     {
+      "id": "P2.2",
+      "rule": "C31: zero false changes in the stable series",
+      "proposed": true
+     },
+     {
+      "id": "P2.3",
+      "rule": "C36_disagree_relation_only classified not_aligned",
+      "proposed": false
+     },
+     {
+      "id": "P2.4",
+      "rule": "Held-out seeds: location and false-change rates meet thresholds fixed at lock time",
+      "proposed": true
+     },
+     {
+      "id": "P2.5",
+      "rule": "No regression: C29, C32, C33, C36_agree, C36_disagree_scale_only and K1–K12 still pass",
+      "proposed": true
+     }
+    ]
+   },
+   "exit_gate": "All P2 checks pass on the single held-out look; otherwise failed → rca.",
+   "approval_required": {
+    "needed": true,
+    "what": "Approve the locked addendum before the run; approve K3 re-baseline; accept results"
+   },
+   "depends_on": [
+    "P1"
+   ],
+   "evidence": [
+    "evidence/P2/TUNING_SUMMARY.json",
+    "evidence/P2/TUNING_REPORT.md",
+    "evidence/P2/RCA_P2.md",
+    "evidence/P2/P2_RESULTS.json",
+    "evidence/P2/BLAKE_DIRECTION_t49u.json",
+    "evidence/P2/P2R_DESIGN.md",
+    "criteria/P2R/P2R_CRITERIA.draft.json",
+    "PLAN_LOCK_ADDENDUM_1.txt",
+    "criteria/P2R/P2R_CRITERIA_A1.json",
+    "evidence/P2R/RCA_N1_RCOUNT.md",
+    "evidence/P2R/P2R_PRACTICE_EVAL_A1.md",
+    "evidence/P2R/RCA_C36W_RSCALE_A1.json",
+    "criteria/P2R/P2R_CRITERIA_A2.json",
+    "evidence/P2R/P2R_PRACTICE_EVAL_A2.md",
+    "evidence/P2R/P2R_FREEZE.json",
+    "evidence/P2R/P2R_HELDOUT_EVAL.started",
+    "evidence/P2R/P2R_HELDOUT_EVAL.json",
+    "evidence/P2R/P2R_HELDOUT_EVAL.md",
+    "evidence/P2R/P2R_HELDOUT_INCIDENT.md",
+    "evidence/P2/BLAKE_ACCEPTANCE_t55s5.json"
+   ],
+   "act": "II",
+   "act_title": "Make it honest",
+   "chapter": 5,
+   "spec_layers": [
+    "L3 Dynamics"
+   ],
+   "rules_gate": "ruff check + mypy --strict --warn-unreachable on new/touched files: zero new findings; tools/p10_scan.py counts (recursion, unbounded while, >60-line functions, >6 params) do not rise vs RULES_BASELINE.json (SPEC S4, R10 ratchet)",
+   "addenda": [
+    {
+     "id": "P2R",
+     "title": "Window-free slice, exact penalized change search, block layout",
+     "criteria_file": "criteria/P2R/P2R_CRITERIA.json",
+     "lock_file": "criteria/P2R/P2R_CRITERIA_LOCK.txt",
+     "design": "criteria/P2R/P2R_DESIGN.md",
+     "trigger": "evidence/P2/BLAKE_DIRECTION_t49u.json",
+     "approved": "Blake t52s2 (2:04 PM CT 3 Nov 2026): approve P2R draft criteria and defaults; lock and build",
+     "original_criteria_kept": "criteria/P2/P2_CRITERIA.json (FAIL on record, never re-labelled)"
+    }
+   ]
+  },
+  {
+   "id": "P3",
+   "name": "Network contract v1",
+   "track": "main",
+   "state": "planned",
+   "goal": "One versioned contract every module reads and writes; move ingest into the engine.",
+   "entry_conditions": [
+    "P2 passed or on_hold with Blake's OK to proceed in parallel"
+   ],
+   "deliverables": [
+    "contract schema v1 (element ids, topology revisions, tables, change events, null rule, mode hash, versions)",
+    "ingest moved from viewer/ to an engine module",
+    "compatibility tests"
+   ],
+   "criteria": {
+    "file": "criteria/P3/P3_CRITERIA.json",
+    "status": "proposed — fixed by Blake at lock time",
+    "sha256_lock": null,
+    "locked_at_ct": null,
+    "checks": [
+     {
+      "id": "P3.1",
+      "rule": "Kernel outputs round-trip through the contract unchanged (arrays bitwise equal)",
+      "proposed": true
+     },
+     {
+      "id": "P3.2",
+      "rule": "Null stays null through every contract table (K10 style)",
+      "proposed": true
+     },
+     {
+      "id": "P3.3",
+      "rule": "All existing suites still pass",
+      "proposed": true
+     },
+     {
+      "id": "P3.S",
+      "rule": "Contract versioned by SemVer 2.0.0: released versions never modified; v1.0.0 frozen by Blake",
+      "proposed": true
+     }
+    ]
+   },
+   "exit_gate": "All checks pass; Blake freezes contract v1.",
+   "approval_required": {
+    "needed": true,
+    "what": "Freeze contract v1"
+   },
+   "depends_on": [
+    "P2"
+   ],
+   "evidence": [],
+   "act": "III",
+   "act_title": "One shared language",
+   "chapter": 6,
+   "spec_layers": [
+    "L0 Contract",
+    "L1 Data"
+   ],
+   "rules_gate": "ruff check + mypy --strict --warn-unreachable on new/touched files: zero new findings; tools/p10_scan.py counts (recursion, unbounded while, >60-line functions, >6 params) do not rise vs RULES_BASELINE.json (SPEC S4, R10 ratchet)"
+  },
+  {
+   "id": "P4",
+   "name": "Precision and provenance",
+   "track": "main",
+   "state": "planned",
+   "goal": "Float64 reference run with propagated error bounds (the uncertainty ellipse) and bit-depth provenance per channel.",
+   "entry_conditions": [
+    "P3 passed"
+   ],
+   "deliverables": [
+    "provenance fields in the contract (storage encoding, quantisation step, conversions)",
+    "bound propagation through weights, maps, relations",
+    "per-relation uncertainty ellipse"
+   ],
+   "criteria": {
+    "file": "criteria/P4/P4_CRITERIA.json",
+    "status": "proposed — fixed by Blake at lock time",
+    "sha256_lock": null,
+    "locked_at_ct": null,
+    "checks": [
+     {
+      "id": "P4.1",
+      "rule": "Monte Carlo perturbation reruns fall inside the propagated bounds at a coverage rate fixed at lock time",
+      "proposed": true
+     },
+     {
+      "id": "P4.2",
+      "rule": "A float32 run lands inside the float64 reference bounds",
+      "proposed": true
+     },
+     {
+      "id": "P4.3",
+      "rule": "A channel without declared encoding is refused or flagged, per mode",
+      "proposed": true
+     }
+    ]
+   },
+   "exit_gate": "All checks pass.",
+   "approval_required": {
+    "needed": true,
+    "what": "Approve coverage and tolerance targets at lock"
+   },
+   "depends_on": [
+    "P3"
+   ],
+   "evidence": [],
+   "act": "III",
+   "act_title": "One shared language",
+   "chapter": 7,
+   "spec_layers": [
+    "Precision & provenance"
+   ],
+   "rules_gate": "ruff check + mypy --strict --warn-unreachable on new/touched files: zero new findings; tools/p10_scan.py counts (recursion, unbounded while, >60-line functions, >6 params) do not rise vs RULES_BASELINE.json (SPEC S4, R10 ratchet)"
+  },
+  {
+   "id": "P5",
+   "name": "Network as telemetry",
+   "track": "main",
+   "state": "planned",
+   "goal": "Publish the network's life as a stream of change events that replays exactly.",
+   "entry_conditions": [
+    "P3 passed"
+   ],
+   "deliverables": [
+    "event stream writer (format chosen at lock)",
+    "snapshot every N events",
+    "replay reader"
+   ],
+   "criteria": {
+    "file": "criteria/P5/P5_CRITERIA.json",
+    "status": "proposed — fixed by Blake at lock time",
+    "sha256_lock": null,
+    "locked_at_ct": null,
+    "checks": [
+     {
+      "id": "P5.1",
+      "rule": "Replay reproduces every snapshot bitwise",
+      "proposed": true
+     },
+     {
+      "id": "P5.2",
+      "rule": "Event order deterministic across reruns; mode hash on every event",
+      "proposed": true
+     }
+    ]
+   },
+   "exit_gate": "All checks pass.",
+   "approval_required": {
+    "needed": false
+   },
+   "depends_on": [
+    "P3"
+   ],
+   "evidence": [],
+   "act": "IV",
+   "act_title": "The network goes live",
+   "chapter": 8,
+   "spec_layers": [
+    "L4 Telemetry"
+   ],
+   "rules_gate": "ruff check + mypy --strict --warn-unreachable on new/touched files: zero new findings; tools/p10_scan.py counts (recursion, unbounded while, >60-line functions, >6 params) do not rise vs RULES_BASELINE.json (SPEC S4, R10 ratchet)"
+  },
+  {
+   "id": "P6",
+   "name": "Memory vs surface alignment with drift",
+   "track": "main",
+   "state": "planned",
+   "goal": "Align two views of the same system and report network disagreement and its drift.",
+   "entry_conditions": [
+    "P4 and P5 passed"
+   ],
+   "deliverables": [
+    "offset/drift/reset estimator from interval structure",
+    "network-to-network comparison report"
+   ],
+   "criteria": {
+    "file": "criteria/P6/P6_CRITERIA.json",
+    "status": "proposed — fixed by Blake at lock time",
+    "sha256_lock": null,
+    "locked_at_ct": null,
+    "checks": [
+     {
+      "id": "P6.1",
+      "rule": "Synthetic pairs with injected offset, drift and resets: recovered within tolerances fixed at lock",
+      "proposed": true
+     },
+     {
+      "id": "P6.2",
+      "rule": "Unidentifiable cases are refused, not guessed",
+      "proposed": true
+     },
+     {
+      "id": "P6.3",
+      "rule": "Real-data validation done by Blake on his PC (no client data on the box)",
+      "proposed": true
+     }
+    ]
+   },
+   "exit_gate": "Synthetic checks pass; Blake signs off the real-data check.",
+   "approval_required": {
+    "needed": true,
+    "what": "Real-data validation run and sign-off on Blake's PC"
+   },
+   "depends_on": [
+    "P4",
+    "P5"
+   ],
+   "evidence": [],
+   "act": "IV",
+   "act_title": "The network goes live",
+   "chapter": 9,
+   "spec_layers": [
+    "L4 Telemetry"
+   ],
+   "rules_gate": "ruff check + mypy --strict --warn-unreachable on new/touched files: zero new findings; tools/p10_scan.py counts (recursion, unbounded while, >60-line functions, >6 params) do not rise vs RULES_BASELINE.json (SPEC S4, R10 ratchet)"
+  },
+  {
+   "id": "P7",
+   "name": "Encryption, signing, key rotation",
+   "track": "main",
+   "state": "planned",
+   "goal": "Protect packages at rest and prove they were not altered.",
+   "entry_conditions": [
+    "P3 passed",
+    "Key-handling policy approved"
+   ],
+   "deliverables": [
+    "AES-256-GCM container (AAD = path, as in swinglogic)",
+    "manifest signature",
+    "key ids and rotation procedure",
+    "fail-closed secret scan"
+   ],
+   "criteria": {
+    "file": "criteria/P7/P7_CRITERIA.json",
+    "status": "proposed — fixed by Blake at lock time",
+    "sha256_lock": null,
+    "locked_at_ct": null,
+    "checks": [
+     {
+      "id": "P7.1",
+      "rule": "Any flipped byte or moved blob fails verification",
+      "proposed": true
+     },
+     {
+      "id": "P7.2",
+      "rule": "Wrong key fails closed with no partial output",
+      "proposed": true
+     },
+     {
+      "id": "P7.3",
+      "rule": "After rotation, old packages still verify; new ones use the new key id",
+      "proposed": true
+     },
+     {
+      "id": "P7.4",
+      "rule": "Secret scan finds no key material in repo, logs or outputs",
+      "proposed": true
+     }
+    ]
+   },
+   "exit_gate": "All checks pass.",
+   "approval_required": {
+    "needed": true,
+    "what": "Approve key-handling policy; Blake holds the keys"
+   },
+   "depends_on": [
+    "P3"
+   ],
+   "evidence": [],
+   "act": "V",
+   "act_title": "Protect and hand off",
+   "chapter": 10,
+   "spec_layers": [
+    "L5 Security"
+   ],
+   "rules_gate": "ruff check + mypy --strict --warn-unreachable on new/touched files: zero new findings; tools/p10_scan.py counts (recursion, unbounded while, >60-line functions, >6 params) do not rise vs RULES_BASELINE.json (SPEC S4, R10 ratchet)"
+  },
+  {
+   "id": "P8",
+   "name": "Export, model handoff and API v1",
+   "track": "main",
+   "state": "planned",
+   "goal": "Stable exports and a frozen API surface for the future front end and models.",
+   "entry_conditions": [
+    "P5 and P7 passed"
+   ],
+   "deliverables": [
+    ".netpkg (Parquet + JSON manifest with hashes)",
+    "GEXF dynamic, GraphML, PyG arrays with validity mask",
+    "API v1: run, stream, export, verify, align"
+   ],
+   "criteria": {
+    "file": "criteria/P8/P8_CRITERIA.json",
+    "status": "proposed — fixed by Blake at lock time",
+    "sha256_lock": null,
+    "locked_at_ct": null,
+    "checks": [
+     {
+      "id": "P8.1",
+      "rule": "Export then import equals the original, nulls included",
+      "proposed": true
+     },
+     {
+      "id": "P8.2",
+      "rule": "Exports validate against their published formats",
+      "proposed": true
+     },
+     {
+      "id": "P8.3",
+      "rule": "API compatibility tests pass",
+      "proposed": true
+     }
+    ]
+   },
+   "exit_gate": "All checks pass; Blake freezes API v1.",
+   "approval_required": {
+    "needed": true,
+    "what": "Freeze API v1"
+   },
+   "depends_on": [
+    "P5",
+    "P7"
+   ],
+   "evidence": [],
+   "act": "V",
+   "act_title": "Protect and hand off",
+   "chapter": 11,
+   "spec_layers": [
+    "L6 Export & API"
+   ],
+   "rules_gate": "ruff check + mypy --strict --warn-unreachable on new/touched files: zero new findings; tools/p10_scan.py counts (recursion, unbounded while, >60-line functions, >6 params) do not rise vs RULES_BASELINE.json (SPEC S4, R10 ratchet)"
+  },
+  {
+   "id": "R1",
+   "name": "Spectral single-band representation (research)",
+   "track": "research",
+   "state": "planned",
+   "goal": "Test whether a one-band spectral picture (primes/zeros-style map) helps compare or detect change. A representation, not a proof.",
+   "entry_conditions": [
+    "P3 passed",
+    "Blake approves starting the track"
+   ],
+   "deliverables": [
+    "exploratory addendum",
+    "representation module behind a flag",
+    "comparison against a plain baseline"
+   ],
+   "criteria": {
+    "file": "criteria/R1/R1_CRITERIA.json",
+    "status": "proposed — fixed by Blake at lock time",
+    "sha256_lock": null,
+    "locked_at_ct": null,
+    "checks": [
+     {
+      "id": "R1.1",
+      "rule": "Pre-registered usefulness test vs baseline (metric fixed at lock); otherwise stopped",
+      "proposed": true
+     }
+    ]
+   },
+   "exit_gate": "Pass → may be promoted; fail → stopped, kept on record.",
+   "approval_required": {
+    "needed": true,
+    "what": "Approve start and the locked test"
+   },
+   "depends_on": [
+    "P3"
+   ],
+   "evidence": [],
+   "act": "VI",
+   "act_title": "Horizons",
+   "chapter": 12,
+   "spec_layers": [
+    "Spectral view"
+   ],
+   "rules_gate": "ruff check + mypy --strict --warn-unreachable on new/touched files: zero new findings; tools/p10_scan.py counts (recursion, unbounded while, >60-line functions, >6 params) do not rise vs RULES_BASELINE.json (SPEC S4, R10 ratchet)"
+  },
+  {
+   "id": "L1",
+   "name": "C core (later)",
+   "track": "later",
+   "state": "planned",
+   "goal": "Fast native core that reproduces the Python oracle.",
+   "entry_conditions": [
+    "P4 and P8 passed",
+    "Blake approves"
+   ],
+   "deliverables": [
+    "C core with bindings",
+    "equivalence report"
+   ],
+   "criteria": {
+    "file": "criteria/L1/L1_CRITERIA.json",
+    "status": "proposed — fixed by Blake at lock time",
+    "sha256_lock": null,
+    "locked_at_ct": null,
+    "checks": [
+     {
+      "id": "L1.1",
+      "rule": "Reproduces the locked test set inside the P4 bounds",
+      "proposed": true
+     }
+    ]
+   },
+   "exit_gate": "Equivalence passes.",
+   "approval_required": {
+    "needed": true,
+    "what": "Approve start"
+   },
+   "depends_on": [
+    "P4",
+    "P8"
+   ],
+   "evidence": [],
+   "act": "VI",
+   "act_title": "Horizons",
+   "chapter": 13,
+   "spec_layers": [
+    "L2 Kernel (C core)"
+   ],
+   "rules_gate": "ruff check + mypy --strict --warn-unreachable on new/touched files: zero new findings; tools/p10_scan.py counts (recursion, unbounded while, >60-line functions, >6 params) do not rise vs RULES_BASELINE.json (SPEC S4, R10 ratchet)"
+  },
+  {
+   "id": "L2",
+   "name": "LLM pilot (later)",
+   "track": "later",
+   "state": "planned",
+   "goal": "Language as time blocks: pre-registered pilot on the RTX 5070.",
+   "entry_conditions": [
+    "P8 passed",
+    "Blake approves"
+   ],
+   "deliverables": [
+    "pilot per the research report's pre-registration"
+   ],
+   "criteria": {
+    "file": "criteria/L2/L2_CRITERIA.json",
+    "status": "proposed — fixed by Blake at lock time",
+    "sha256_lock": null,
+    "locked_at_ct": null,
+    "checks": [
+     {
+      "id": "L2.1",
+      "rule": "Prototype bpb ≤ baseline × 1.02 and mean block ≥ 4 bytes (from the research report's draft pilot)",
+      "proposed": true
+     }
+    ]
+   },
+   "exit_gate": "Pilot passes or is stopped.",
+   "approval_required": {
+    "needed": true,
+    "what": "Approve start and GPU time"
+   },
+   "depends_on": [
+    "P8"
+   ],
+   "evidence": [],
+   "act": "VI",
+   "act_title": "Horizons",
+   "chapter": 14,
+   "spec_layers": [
+    "L6 Export & API (model handoff)"
+   ],
+   "rules_gate": "ruff check + mypy --strict --warn-unreachable on new/touched files: zero new findings; tools/p10_scan.py counts (recursion, unbounded while, >60-line functions, >6 params) do not rise vs RULES_BASELINE.json (SPEC S4, R10 ratchet)"
+  }
+ ],
+ "sequences": {
+  "spec": {
+   "file": "SPEC.md",
+   "steps": [
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8"
+   ]
+  },
+  "plan": {
+   "file": "PLAN.md",
+   "steps": [
+    "PL1",
+    "PL2",
+    "PL3",
+    "PL4",
+    "PL5",
+    "PL6",
+    "PL7",
+    "PL8"
+   ]
+  },
+  "step_log": "steps_log.jsonl",
+  "step_states": [
+   "drafted",
+   "checked",
+   "gated",
+   "locked",
+   "reopened"
+  ],
+  "naming_note": "Plan steps use PL so they never clash with phase IDs P0-P8."
+ },
+ "acts": [
+  {
+   "act": "I",
+   "title": "Ground truth"
+  },
+  {
+   "act": "II",
+   "title": "Make it honest"
+  },
+  {
+   "act": "III",
+   "title": "One shared language"
+  },
+  {
+   "act": "IV",
+   "title": "The network goes live"
+  },
+  {
+   "act": "V",
+   "title": "Protect and hand off"
+  },
+  {
+   "act": "VI",
+   "title": "Horizons"
+  }
+ ],
+ "system_picture": {
+  "svg": "system_network.svg",
+  "png": "system_network.png",
+  "layout": "system_network.json",
+  "generator": "tools/render_system_network.py"
+ },
+ "changelog": [
+  {
+   "version": "0.1",
+   "note": "14 phases, 12 states, 9 rules"
+  },
+  {
+   "version": "0.2",
+   "note": "No phase added, removed or renamed. Added act/chapter/spec_layers to every phase; rules_gate on every code phase (SPEC S4 R10); P0 rules baseline deliverable and check P0.R; P3 SemVer check P3.S."
+  },
+  {
+   "version": "0.3",
+   "note": "Amendment 1 (Blake t52s2, 2026-11-03T14:11:57-06:00): new state 'rescoped' with transitions rca->rescoped and rescoped->drafted; P2 gains addendum P2R. No phase added, removed or renamed; no goal, gate or dependency changed."
+  }
+ ]
+}

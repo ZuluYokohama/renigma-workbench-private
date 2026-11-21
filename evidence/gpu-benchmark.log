@@ -1,0 +1,9 @@
+Benchmarking 4096 � 64 on NVIDIA GeForce RTX 5070
+  median CUDA/CPU 2.094; parity 2.50e-16
+Benchmarking 4096 � 64 on NVIDIA GeForce GTX 1660 Ti
+  median CUDA/CPU 2.337; parity 2.91e-16
+Benchmarking 16384 � 256 on NVIDIA GeForce RTX 5070
+  median CUDA/CPU 1.279; parity 6.38e-16
+Benchmarking 16384 � 256 on NVIDIA GeForce GTX 1660 Ti
+  median CUDA/CPU 1.311; parity 8.12e-16
+D:\renigma-workbench\evidence\gpu-benchmark.json

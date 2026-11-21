@@ -1,0 +1,95 @@
+{
+  "suite": "Renigma_v4.2_All_Features_Verified",
+  "librenigma_v4_sha256": "801d0aa3a3741e70b8d64c1721ef93c58ae6a62c4c5fda5a963202f79099f2c7",
+  "zero_heap_verified": true,
+  "causality_zero_lookahead_verified": true,
+  "nan_dropout_contraction_verified": true,
+  "orthogonal_flow_100pct_verified": true,
+  "eta_8d_unit_norm_verified": 1.0,
+  "eta_64d_range": [
+    0.8952,
+    1.1143
+  ],
+  "singularity_spectrum_width_da": 1.0142,
+  "operator_depth_norms_k1_k4": [
+    0.10112,
+    0.01122,
+    0.00143,
+    0.00023
+  ],
+  "adaptive_ctx_bytes": 7672,
+  "step_latency_26streams_full_64d_us": 17.326,
+  "six_tier_progression_ladder": {
+    "tier_1": {
+      "final_index": 78.002,
+      "total_return_pct": -21.998,
+      "annualized_sharpe": -2.339,
+      "max_drawdown_pct": -28.936
+    },
+    "tier_2": {
+      "final_index": 174.25,
+      "total_return_pct": 74.25,
+      "annualized_sharpe": 6.928,
+      "max_drawdown_pct": -1.622
+    },
+    "tier_3": {
+      "final_index": 173.99,
+      "total_return_pct": 73.99,
+      "annualized_sharpe": 6.899,
+      "max_drawdown_pct": -1.537
+    },
+    "tier_4": {
+      "final_index": 183.79,
+      "total_return_pct": 83.79,
+      "annualized_sharpe": 7.504,
+      "max_drawdown_pct": -1.536
+    },
+    "tier_5": {
+      "final_index": 183.818,
+      "total_return_pct": 83.818,
+      "annualized_sharpe": 7.504,
+      "max_drawdown_pct": -1.533
+    },
+    "tier_6": {
+      "final_index": 183.832,
+      "total_return_pct": 83.832,
+      "annualized_sharpe": 7.506,
+      "max_drawdown_pct": -1.531
+    }
+  },
+  "top_forward_4step_rank_ic": 0.5698,
+  "orbitlock_probe": {
+    "status": 0,
+    "orbitlock_ctx_bytes": 480,
+    "dt_sec": 3600.0,
+    "steps_taken": 14,
+    "state_out_km_kms": [
+      379190.69474,
+      17022.242933,
+      4659.123212,
+      -0.228818,
+      0.798099,
+      0.114463
+    ]
+  },
+  "veriseam_probes": {
+    "poison_quarantine": {
+      "status": 0,
+      "veriseam_ctx_bytes": 72,
+      "decision_code": 3,
+      "held_for_human": true,
+      "paraphrase_clones_collapsed": 2,
+      "template_coherence": 1.0,
+      "receipt_hex": "0x88cfde9cc50f48a2"
+    },
+    "clean_pass": {
+      "status": 0,
+      "veriseam_ctx_bytes": 72,
+      "decision_code": 0,
+      "held_for_human": false,
+      "paraphrase_clones_collapsed": 0,
+      "template_coherence": 0.2727,
+      "receipt_hex": "0x21a4d74988ced916"
+    }
+  }
+}
