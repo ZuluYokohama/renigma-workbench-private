@@ -104,6 +104,10 @@ class ActivityDecoderConfig:
     connection_max_swob_klbf: float = 2.0
 
 
+# Frozen numeric thresholds are safe to share across scalar ticks.
+_DEFAULT_ACTIVITY_DECODER_CONFIG = ActivityDecoderConfig()
+
+
 @dataclass
 class ActivityTimeline:
     """Interface contract: ActivityTimeline representing 1-Hz rig activity barcodes."""
@@ -154,7 +158,7 @@ def decode_rig_activity_sample(
         - "Connection Make/Break"
         - "Tripping / Standby"
     """
-    cfg = config or ActivityDecoderConfig()
+    cfg = config or _DEFAULT_ACTIVITY_DECODER_CONFIG
 
     # Branch 1: Active Mud Pumping / Circulation (Flow > 200 gpm)
     if tflo > cfg.flow_active_gpm:
