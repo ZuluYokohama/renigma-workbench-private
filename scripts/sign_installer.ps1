@@ -5,7 +5,8 @@ if($TimestampUrl.Scheme -notin @('http','https')){throw 'An RFC3161 HTTP(S) time
 $store=if($MachineStore){'Cert:\LocalMachine\My'}else{'Cert:\CurrentUser\My'}
 $cert=Get-Item -LiteralPath "$store\$Thumbprint" -ErrorAction Stop
 if(!$cert.HasPrivateKey -or $cert.NotAfter -le (Get-Date) -or $cert.NotBefore -gt (Get-Date)){throw 'Signing certificate is unavailable or outside its validity period.'}
-if(!(@($cert.EnhancedKeyUsageList|ForEach-Object {$_.ObjectId.Value}) -contains '1.3.6.1.5.5.7.3.3')){throw 'Certificate does not permit code signing.'}
+$usages=@($cert.Extensions|Where-Object {$_.Oid.Value -eq '2.5.29.37'}|ForEach-Object {$_.EnhancedKeyUsages}|ForEach-Object {$_.Value})
+if($usages -notcontains '1.3.6.1.5.5.7.3.3'){throw 'Certificate does not permit code signing.'}
 $tool=Get-ChildItem "${env:ProgramFiles(x86)}\Windows Kits\10\bin\*\x64\signtool.exe" | Sort-Object FullName -Descending | Select-Object -First 1
 if(!$tool){throw 'Windows SDK SignTool is required.'}
 $path=(Resolve-Path -LiteralPath $Installer).Path
